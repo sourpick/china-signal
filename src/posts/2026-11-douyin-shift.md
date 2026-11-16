@@ -13,6 +13,8 @@ coverBg: #E8B13A
 coverFg: #141414
 source: WPIC 2026 보고서(ChoZan 인용)
 keywords: 抖音 더우인, 天猫 티몰, 兴趣电商 흥미 커머스, 千问 첸원
+image: douyin-shift.jpg
+imageCredit: 사진 [N509FZ](https://commons.wikimedia.org/wiki/File:Sunlon_crew_livestreaming_marketing_its_products_at_CIFTIS_%2820260910105604%29.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 무엇이 바뀌었나

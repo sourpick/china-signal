@@ -13,6 +13,8 @@ coverBg: #DDEBDD
 coverFg: #24502A
 source: 아이보스(차이커마케팅)
 keywords: 便利店 편의점, 官方账号 공식 계정, 入境游 인바운드
+image: cu-xiaohongshu.jpg
+imageCredit: 사진 [Choi Kwang-mo](https://commons.wikimedia.org/wiki/File:2020-03-21_12.36.32_CU_%EC%9B%90%EC%A3%BC%EB%8B%A8%EA%B5%AC2%EC%B0%A8%EC%A0%90.jpg) / CC0, Wikimedia Commons
 ---
 
 ## 01 무슨 일이 있었나

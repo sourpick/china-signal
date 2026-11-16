@@ -15,6 +15,8 @@ coverStat: 14억
 coverStatCap: 샤오홍슈 연간 구매의도 검색
 source: WalktheChat, 2026.04
 keywords: 小红书 샤오홍슈, 种草 종초, 搜索 검색, 群聊 그룹채팅
+image: xhs-search.jpg
+imageCredit: 사진 [N509FZ](https://commons.wikimedia.org/wiki/File:Passenger_waiting_at_L19_Ping%27anli_Station_with_smartphone_%2820220730114354%29.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 숫자로 보는 샤오홍슈 커머스

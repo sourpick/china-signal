@@ -16,6 +16,8 @@ stats: 1.8억 회 | 마르디 메크르디 샤오홍슈 콘텐츠 누적 조회 
 insight: 단기 매출은 크지만, 왕훙의 할인가 요구와 병행수입이 겹치면 가격 통제력을 잃는다. 진출 초기부터 공식 계정·가격 정책을 함께 설계해야 한다.
 source: 36Kr·하우웬 집계(인사이트 2026.07 재인용)
 keywords: 网红 왕훙, 直播带货 라이브커머스, 小红书店铺 샤오홍슈샵
+image: kfashion-wanghong.jpg
+imageCredit: 사진 [Republic of Korea](https://commons.wikimedia.org/wiki/File:Seoul_Fashion_Week_2027_SS.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 무슨 일이 있었나

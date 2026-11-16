@@ -13,6 +13,8 @@ coverBg: #DCE3F2
 coverFg: #1F3A6B
 source: KOTRA, 이코노미스트 2026.10
 keywords: 理性消费 이성 소비, 消费者信心 소비자신뢰지수, 功能性 기능성
+image: rational-consumption.jpg
+imageCredit: 사진 [維基小霸王](https://commons.wikimedia.org/wiki/File:Yogurt_on_an_refrigerator_in_a_supermarket.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 시장은 크는데 심리는 얼어 있다

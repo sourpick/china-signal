@@ -41,10 +41,26 @@ npm start
    - `category` 는 `site.json` 의 카테고리 id (`trend`, `beauty`, `fashion`, `fnb`, `retail`, `platform`, `inbound`)
    - `slug` 는 주소가 될 영문 이름 (예: `my-post` → `posts/my-post.html`)
 2. **월호 설정** — `src/issues/2026-11.json` 을 복사해 `2026-12.json` 으로 만들고,
-   `vol`, `label`, `theme`, `ticker`, `cover`, `heroSide`, `trending`, `featureCase`, `cases`, `numbers` 를 새 글의 slug와 숫자로 바꿉니다.
+   `vol`, `label`, `theme`, `ticker`, `cover`, `heroSide`, `trending`, `featureCase`, `cases`, `numbers`, `news` 를 새 글의 slug와 숫자로 바꿉니다.
    가장 최신 월호가 홈에 걸리고, 지난 호는 아카이브에 그대로 남습니다.
 3. **확인** — `npm start` 로 미리 봅니다.
 4. **발행** — GitHub에 올리면(push) 자동으로 사이트가 갱신됩니다.
+
+### 이달의 뉴스 (NEWS BRIEF)
+
+월호 json의 `news` 에 그달 중국 소비·한국 브랜드에 영향을 준 뉴스를 5개 안팎 적으면 홈의 K-BRAND CASE 아래에 표시됩니다. 비워두면(`[]`) 섹션이 숨겨집니다.
+
+```json
+"news": [
+  { "date": "11.05", "field": "정책", "title": "내 말로 쓴 한 줄 요약",
+    "view": "마케터의 시선 한 줄", "source": "매체명", "url": "https://..." }
+]
+```
+
+- `date`, `field`, `title`, `source` 는 필수, `view`·`url` 은 선택입니다. 빠지면 빌드가 멈추고 어디가 빠졌는지 알려줍니다.
+- `field` 는 정책 / 경제지표 / 플랫폼 / 한중 중 하나를 권장합니다.
+- `view` 가 `[작성 필요]` 이면 사이트에는 표시되지 않습니다(초안 상태로 둬도 안전).
+- 기사 문장을 그대로 옮기지 말고 내 말로 요약하고, 정치 뉴스는 소비·마케팅과 연결되는 것만 고릅니다.
 
 ### 글에서 쓸 수 있는 블록
 

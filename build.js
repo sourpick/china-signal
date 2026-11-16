@@ -63,6 +63,27 @@ function parsePost(file) {
     : [];
   meta.read = meta.read || '';
   meta.body = m[2];
+
+  // ---- 자동 썸네일: 비워 둔 항목은 카테고리와 본문에서 채운다 ----
+  const cat = catMap[meta.category];
+  if (!cat) throw new Error(`category '${meta.category}' 가 site.json 에 없습니다: ${path.basename(file)}`);
+  if (!meta.cover) meta.cover = cat.han;
+  if (!meta.coverBg) {
+    meta.coverBg = cat.color;
+    if (!meta.coverFg) meta.coverFg = '#141414';
+  }
+  // 카드 썸네일 숫자: coverStat 이 없으면 본문 첫 :::stats 의 첫 줄을 쓴다 (coverStat: none 이면 끔)
+  meta.autoStat = null;
+  if (meta.coverStat === 'none') {
+    meta.coverStat = '';
+  } else if (!meta.coverStat) {
+    const block = meta.body.match(/^:::stats[ \t]*\n([\s\S]*?)\n:::/m);
+    const first = block && block[1].split('\n').map((l) => l.trim()).find((l) => l.includes('|') && !l.startsWith('source:'));
+    if (first) {
+      const [v, t] = first.split('|');
+      meta.autoStat = { value: v.trim(), label: (t || '').trim() };
+    }
+  }
   return meta;
 }
 
@@ -276,10 +297,32 @@ ${body}
 `;
 }
 
+// ---------- 자동 표지형 썸네일 (사진이 없을 때) ----------
+// 위: 中 SIGNAL · VOL / 가운데: 큰 숫자(+설명) 또는 큰 한자 / 아래: 카테고리 영문·한글
+const CAT_EN = { fnb: 'F&B' };
+const volLabel = (p) => {
+  const is = issues.find((i) => i.id === p.issue);
+  return is ? `VOL.${String(is.vol).padStart(2, '0')} · ${is.label}` : p.issue;
+};
+function designThumb(p, stat) {
+  const cat = catMap[p.category];
+  const main = stat
+    ? `<span class="tile__char thumb__bgchar">${esc(p.cover || cat.han)}</span>
+    <span class="thumb__main"><span class="big${stat.value.length > 7 ? ' big--sm' : ''}">${esc(stat.value)}</span>${stat.label ? `<span class="cap">${esc(stat.label)}</span>` : ''}</span>`
+    : `<span class="thumb__main thumb__main--char"><span class="tile__char">${esc(p.cover || cat.han)}</span></span>`;
+  return `<div class="tile card__thumb card__thumb--design" style="${tileStyle(p)}" aria-hidden="true">
+    <span class="thumb__top"><b>中 SIGNAL</b><span>${esc(volLabel(p))}</span></span>
+    ${main}
+    <span class="thumb__bottom">${esc(CAT_EN[p.category] || p.category.toUpperCase())}<span>${esc(cat.name)}</span></span>
+  </div>`;
+}
+
 function card(p, root) {
-  const thumb = p.coverStat
-    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}<span class="big">${esc(p.coverStat)}</span><span class="cap">${esc(p.coverStatCap || '')}</span></div>`
-    : `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}<span class="tile__char">${esc(p.cover || '')}</span></div>`;
+  // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
+  const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
+  const thumb = p.image
+    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}</div>`
+    : designThumb(p, stat);
   return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}">
   ${thumb}
   <div class="card__body">
@@ -328,6 +371,36 @@ function subscribe() {
     <p class="form-msg" role="status" aria-live="polite"></p>
   </form>
 </section>`;
+}
+
+// ---------- 이달의 뉴스 (issues/*.json 의 news, 비어 있으면 섹션 숨김) ----------
+const TODO = /\[작성 필요\]/;
+function newsBrief() {
+  const items = issue.news || [];
+  if (!items.length) return '';
+  items.forEach((n, i) => {
+    const where = `issues/${issue.id}.json 의 news[${i}]`;
+    ['date', 'field', 'title', 'source'].forEach((k) => {
+      if (!n[k]) throw new Error(`${where}: '${k}' 가 비어 있습니다`);
+    });
+    if (n.url && !/^https?:\/\//.test(n.url)) throw new Error(`${where}: url 은 http(s):// 로 시작해야 합니다`);
+  });
+  return `<section class="section" id="news">
+    <div class="section-rule">
+      <h2>NEWS BRIEF</h2>
+      <p>${esc(issue.label)} 중국 소비와 한국 브랜드에 영향을 준 뉴스</p>
+    </div>
+    <ol class="news">
+      ${items.map((n) => `<li class="news__item">
+        <span class="news__meta"><span class="pill pill--soft">${esc(n.field)}</span><time>${esc(n.date)}</time></span>
+        <div class="news__body">
+          <h3>${esc(n.title)}</h3>
+          ${n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
+          <p class="source">출처: ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)}</a>` : esc(n.source)}</p>
+        </div>
+      </li>`).join('\n      ')}
+    </ol>
+  </section>`;
 }
 
 // ---------- 홈 ----------
@@ -403,6 +476,8 @@ function home() {
     </div>
   </section>
 
+  ${newsBrief()}
+
   <section class="section split">
     <div class="split__main">
       <h2 style="margin:0 0 16px"><span class="h-en">NUMBERS OF THE MONTH</span> <span class="h-ko">이달의 숫자</span></h2>
@@ -451,6 +526,7 @@ function postPage(p) {
     ${p.coverStat ? `<span class="tile__char" style="font-family:var(--font-display);letter-spacing:-.04em">${esc(p.coverStat)}</span>` : `<span class="tile__char">${esc(p.cover || '')}</span>`}
     ${p.coverLabel ? `<span class="label">${esc(p.coverLabel)}</span>` : ''}
   </div>
+  ${p.image && p.imageCredit ? `<p class="photo-credit">${inline(p.imageCredit)}</p>` : ''}
   <div class="post-layout">
     <article class="prose">
 ${markdown(p.body)}

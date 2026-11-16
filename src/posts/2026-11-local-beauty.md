@@ -15,6 +15,8 @@ coverStat: 57.4%
 coverStatCap: 중국 뷰티 시장 로컬 브랜드 점유율
 source: KOTRA, 이코노미스트 2026.10
 keywords: 国潮 궈차오, 国货 궈훠, 本土品牌 로컬 브랜드
+image: local-beauty.jpg
+imageCredit: 사진 [Shwangtianyuan](https://commons.wikimedia.org/wiki/File:Proya_at_Suzhou_People%27s_Department_Store-20260521.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 4년 만에 뒤집힌 판

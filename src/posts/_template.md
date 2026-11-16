@@ -15,8 +15,10 @@ coverFg: #7A1020
 source: 카드에 표시할 짧은 출처
 keywords: 中文 한국어, 中文 한국어
 # 선택 항목
+# ※ cover·coverBg·coverFg 를 비워 두면 카테고리 한자와 색이 자동으로 들어갑니다.
 # image: my-photo.jpg          (src/images/ 에 넣은 사진. 한자 커버 대신 사진이 보입니다)
-# coverStat: 57.4%             (카드 썸네일에 한자 대신 큰 숫자)
+# imageCredit: 사진 [작가 이름](사진 페이지 주소) / Unsplash   (글 커버 아래 작게 표시)
+# coverStat: 57.4%             (카드 썸네일 숫자. 비우면 본문 첫 :::stats 숫자가 자동으로 들어가고, none 이면 한자)
 # coverStatCap: 숫자 설명
 # coverLabel: 커버 하단 영문 라벨
 # stats: 1.8억 회 | 설명 ;; 3억 원+ | 설명     (케이스 카드용 숫자 2개)

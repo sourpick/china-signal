@@ -13,6 +13,8 @@ coverBg: #D9ECEE
 coverFg: #12484E
 source: 아이보스
 keywords: 入境游 인바운드, 个人色彩 퍼스널 컬러, 打卡 인증샷
+image: inbound-mz.jpg
+imageCredit: 사진 [CartoonChess](https://commons.wikimedia.org/wiki/File:Seongsu-dong_storefronts.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 누가 오고 있나
