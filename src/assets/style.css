@@ -196,6 +196,41 @@ img { max-width: 100%; display: block; }
 .news__body h3 { margin: 0; font-family: var(--font-serif); font-weight: 700; font-size: 19px; line-height: 1.45; }
 .news__body .source { margin: 0; }
 .news__body .source a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 데일리 ---------- */
+.daily { background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 22px 24px 8px; }
+.daily a:hover { color: #fff; }
+.daily__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(243,242,239,.25); }
+.daily__head h2 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.daily__head .en { font-family: var(--font-display); font-weight: 900; font-size: 24px; letter-spacing: -.01em; }
+.daily__head .en::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 999px; background: var(--accent); vertical-align: middle; }
+.daily__head .ko { font-size: 14px; color: #CFCDC7; }
+.daily .more { color: var(--paper); }
+.daily .arrow { background: var(--accent); width: 36px; height: 36px; }
+.daily__list { list-style: none; margin: 0; padding: 0; }
+.daily__list li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(243,242,239,.14); }
+.daily__list li:last-child { border-bottom: 0; }
+.daily__list .pill { flex: 0 0 76px; box-sizing: border-box; padding: 4px 6px; text-align: center; margin-top: 2px; color: #CFCDC7; border-color: rgba(243,242,239,.35); white-space: nowrap; }
+.daily__list li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.daily__title { font-family: var(--font-serif); font-weight: 700; font-size: 18px; line-height: 1.45; }
+.daily__title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.daily__list p { margin: 0; font-size: 14px; line-height: 1.6; color: #CFCDC7; }
+.daily__list .source { font-size: 12px; color: #A8A6A0; }
+.daily .insight { border-top-color: rgba(243,242,239,.2); }
+.daily .insight b { color: #FF8A8A; }
+.daily .insight p { color: var(--paper); }
+.daily--page { margin-top: 32px; }
+
+/* ---------- 이달의 중국 검색어 ---------- */
+.buzz { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.buzz__item { background: var(--card); border-radius: var(--radius); padding: 22px 22px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.buzz__item h3 { margin: 6px 0 0; font-weight: 900; font-size: 34px; line-height: 1.25; color: var(--accent); word-break: break-all; overflow-wrap: anywhere; }
+.buzz__item h3.buzz__long { font-size: 26px; }
+.buzz__ko { margin: 0; font-weight: 700; font-size: 16px; }
+.buzz__why { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.buzz__item .insight { align-self: stretch; }
+.buzz__item .source { margin-top: auto; padding-top: 6px; }
+.buzz__item .source a { text-decoration: underline; text-underline-offset: 2px; }
 .box { background: var(--card); border-radius: var(--radius); padding: 24px; }
 .box h2 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 900; font-size: 16px; letter-spacing: .06em; }
 .list { list-style: none; margin: 0; padding: 0; }

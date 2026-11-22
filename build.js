@@ -20,6 +20,7 @@ const P = {
   postsDir: NESTED ? path.join(SRC, 'posts') : SRC,
   issuesDir: NESTED ? path.join(SRC, 'issues') : SRC,
   imagesDir: path.join(SRC, 'images'),
+  dailyDir: path.join(SRC, 'daily'),
 };
 
 // ---------- 유틸 ----------
@@ -179,6 +180,29 @@ const pick = (slug) => {
   return p;
 };
 
+// ---------- 데일리 (src/daily/YYYY-MM-DD.json, 최신순) ----------
+const days = (fs.existsSync(P.dailyDir) ? fs.readdirSync(P.dailyDir) : [])
+  .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+  .map((f) => {
+    const d = readJSON(path.join(P.dailyDir, f));
+    const where = `daily/${f}`;
+    if (d.date !== f.replace('.json', '')) throw new Error(`${where}: date 가 파일 이름과 다릅니다`);
+    if (!Array.isArray(d.items) || !d.items.length) throw new Error(`${where}: items 가 비어 있습니다`);
+    d.items.forEach((n, i) => {
+      ['field', 'title', 'source', 'url'].forEach((k) => {
+        if (!n[k]) throw new Error(`${where} 의 items[${i}]: '${k}' 가 비어 있습니다`);
+      });
+      if (!/^https?:\/\//.test(n.url)) throw new Error(`${where} 의 items[${i}]: url 은 http(s):// 로 시작해야 합니다`);
+    });
+    return d;
+  })
+  .sort((a, b) => b.date.localeCompare(a.date));
+const dayLabel = (date) => {
+  const [y, m, d] = date.split('-').map(Number);
+  const w = '일월화수목금토'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${m}.${String(d).padStart(2, '0')} (${w})`;
+};
+
 const nextMonth = (id) => {
   let [y, m] = id.split('-').map(Number);
   m += 1; if (m > 12) { m = 1; y += 1; }
@@ -260,6 +284,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
     <a href="${postUrl(pick(issue.cover), root)}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트</a>
     <a href="${root}archive.html#trend">트렌드</a>
     <a href="${root}index.html#case">K-브랜드 케이스</a>
+    ${days.length ? `<a href="${root}daily.html"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
     <a href="${root}archive.html"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
     <a href="${root}brand.html"${active === 'brand' ? ' aria-current="page"' : ''}>브랜드 스토리</a>
     <a href="${root}about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
@@ -403,6 +428,76 @@ function newsBrief() {
   </section>`;
 }
 
+// ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
+function dailyList(d) {
+  return `<ol class="daily__list">
+      ${d.items.map((n) => `<li>
+        <span class="pill pill--soft">${esc(n.field)}</span>
+        <div>
+          <a class="daily__title" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
+          ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
+          ${n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
+          <p class="source">출처: ${esc(n.source)}</p>
+        </div>
+      </li>`).join('\n      ')}
+    </ol>`;
+}
+function dailyHome(root) {
+  if (!days.length) return '';
+  const d = days[0];
+  return `<section class="section daily" id="daily">
+    <div class="daily__head">
+      <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국 경제·소비 뉴스</span></h2>
+      <a class="more" href="${root}daily.html">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
+    </div>
+    ${dailyList(d)}
+  </section>`;
+}
+function dailyPage() {
+  if (!days.length) return;
+  const root = '';
+  const body = `<main class="wrap">
+  <section class="page-title">
+    <h1>DAILY</h1>
+    <p>매일 아침 고른 중국 경제·소비·플랫폼 뉴스입니다. 정치·연예 뉴스는 다루지 않습니다.</p>
+  </section>
+  ${days.map((d) => `<section class="section daily daily--page" id="d-${esc(d.date)}">
+    <div class="daily__head"><h2><span class="en">${esc(d.date.replace(/-/g, '.'))}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
+    ${dailyList(d)}
+  </section>`).join('\n  ')}
+</main>`;
+  write('daily.html', layout({ title: '데일리', description: '매일 고른 중국 경제·소비 뉴스', root, active: 'daily', body }));
+}
+
+// ---------- 이달의 중국 검색어 (issues/*.json 의 buzz, 비어 있으면 섹션 숨김) ----------
+function chinaBuzz() {
+  const items = issue.buzz || [];
+  if (!items.length) return '';
+  items.forEach((b, i) => {
+    const where = `issues/${issue.id}.json 의 buzz[${i}]`;
+    ['platform', 'keyword', 'ko', 'source'].forEach((k) => {
+      if (!b[k]) throw new Error(`${where}: '${k}' 가 비어 있습니다`);
+    });
+    if (b.url && !/^https?:\/\//.test(b.url)) throw new Error(`${where}: url 은 http(s):// 로 시작해야 합니다`);
+  });
+  return `<section class="section" id="buzz">
+    <div class="section-rule">
+      <h2>CHINA BUZZ</h2>
+      <p>${esc(issue.label)} 중국 온라인에서 화제가 된 말</p>
+    </div>
+    <ol class="buzz">
+      ${items.map((b) => `<li class="buzz__item">
+        <span class="pill pill--soft">${esc(b.platform)}</span>
+        <h3 class="han${[...b.keyword].length > 8 ? ' buzz__long' : ''}">${esc(b.keyword)}</h3>
+        <p class="buzz__ko">${esc(b.ko)}</p>
+        ${b.why ? `<p class="buzz__why">${esc(b.why)}</p>` : ''}
+        ${b.view && !TODO.test(b.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(b.view)}</p></div>` : ''}
+        <p class="source">출처: ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
+      </li>`).join('\n      ')}
+    </ol>
+  </section>`;
+}
+
 // ---------- 홈 ----------
 function home() {
   const root = '';
@@ -442,6 +537,8 @@ function home() {
 
   ${chips(root)}
 
+  ${dailyHome(root)}
+
   <section class="section" id="trend">
     <div class="section-bar">
       <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 놓치면 안 되는 신호</span></h2>
@@ -477,6 +574,8 @@ function home() {
   </section>
 
   ${newsBrief()}
+
+  ${chinaBuzz()}
 
   <section class="section split">
     <div class="split__main">
@@ -696,6 +795,7 @@ function sitemap() {
     { loc: base + 'archive.html', lastmod: today },
     { loc: base + 'about.html', lastmod: today },
     { loc: base + 'brand.html', lastmod: today },
+    ...(days.length ? [{ loc: base + 'daily.html', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}.html`, lastmod: p.date || today })),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -717,6 +817,7 @@ if (NESTED) {
 copyDir(P.imagesDir, path.join(OUT, 'images'));
 home();
 archive();
+dailyPage();
 about();
 brand();
 favicon();

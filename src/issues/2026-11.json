@@ -24,5 +24,10 @@
     { "date": "11.11", "field": "플랫폼", "title": "올해 광군제, 할인 폭보다 AI 쇼핑 도우미와 신제품 출시로 경쟁의 무게가 옮겨 가", "view": "[작성 필요]", "source": "WWD", "url": "https://wwd.com/business-news/retail/china-singles-day-2026-trends-ai-livestream-innovation-1239412549/" },
     { "date": "11.11", "field": "플랫폼", "title": "광군제 뷰티 시장 8.2% 성장 — K뷰티는 티몰·더우인 상위권 밖, 콰이쇼우에서만 더후·설화수가 1·2위", "view": "[작성 필요]", "source": "뷰티경제", "url": "https://www.thebk.co.kr/news/articleView.html?idxno=312803" },
     { "date": "11.08", "field": "정책", "title": "보조금·이자 지원 위주의 소비 부양책은 효과가 오래가기 어렵다는 분석 — 신용카드 할부 이자 지원은 12월 말 종료 예정", "view": "[작성 필요]", "source": "East Asia Forum", "url": "https://eastasiaforum.org/2026/11/08/chinas-consumption-problem-wont-be-solved-in-instalments/" }
+  ],
+  "buzz": [
+    { "platform": "광군제 화제어", "keyword": "囤Token", "ko": "AI 토큰(사용권)을 쟁여 두다", "why": "올해 광군제에서 처음 AI 서비스 사용권 패키지가 팔리며 생긴 말. 물건 대신 서비스를 미리 사 두는 소비를 상징한다.", "view": "[작성 필요]", "source": "신화통신", "url": "https://www.news.cn/fortune/20261113/4d493592ce2c4ae6b10a1e4c2c7ab047/c.html" },
+    { "platform": "광군제 화제어", "keyword": "囤服务", "ko": "서비스를 쟁여 두다", "why": "‘물건 쟁이기(囤货)’에서 방문 서비스·체험 상품을 미리 사 두는 쪽으로 옮겨 갔다는 올해 광군제 흐름.", "view": "[작성 필요]", "source": "21세기경제보도", "url": "https://m.21jingji.com/article/20261114/herald/844883a070dba3a08a8f27296f1c5c3d.html" },
+    { "platform": "웨이보", "keyword": "十几万一整套的家电卖爆了", "ko": "십수만 위안짜리 가전 풀세트가 불티나게 팔렸다", "why": "광군제 기간 웨이보 화제. 가전을 하나씩 사기보다 집 전체를 한 번에 꾸미는 ‘생활 솔루션’ 구매가 늘었다.", "view": "[작성 필요]", "source": "시나 가전 핫이슈(웨이보 화제 인용)", "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908umew.html" }
   ]
 }
