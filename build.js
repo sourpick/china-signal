@@ -711,7 +711,7 @@ function brand() {
     <div class="brand-hero__text">
       <p class="eyebrow">BRAND STORY</p>
       <h1>${WORDMARK}</h1>
-      <p class="brand-hero__tag">중국 시장의 신호를 읽고,<br>그 중심에서 변화의 의미를 정확히 짚어냅니다.</p>
+      <p class="brand-hero__tag">중국 시장의 신호를 읽고,<br>변화의 흐름 속에서 핵심을 짚어냅니다.</p>
       <p class="brand-hero__en">Read China First.</p>
     </div>
   </section>
