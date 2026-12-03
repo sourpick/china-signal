@@ -765,7 +765,8 @@ function brand() {
   <section class="brand-sec brand-mission">
     <div class="brand-sec__head"><span class="num">05</span><h2>왜 만들었나</h2></div>
     <p>본사의 메시지가 중국 소비자에게 제대로 전달되고,<br>중국 소비자의 목소리가 본사에 온전히 닿을 수 있도록.</p>
-    <p>그 사이에서 매달 시장의 신호를 읽고 기록하는 일,<br>그것이 中SIGNAL입니다.</p>
+    <p>그 사이에서 매달 중국 시장의 변화를 읽고,<br>의미 있는 신호를 찾아 기록합니다.</p>
+    <p>그것이 中SIGNAL이 존재하는 이유입니다.</p>
     <a class="btn" href="${root}archive">아카이브 보러 가기</a>
   </section>
 </main>`;
