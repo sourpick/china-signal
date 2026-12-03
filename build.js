@@ -759,8 +759,8 @@ function brandSections() {
   <section class="brand-sec">
     <div class="brand-sec__head"><span class="num">04</span><h2>로고 사용</h2></div>
     <div class="usage-grid">
-      <div class="usage" style="background:#C8102E;color:#FFF4E6">${symbol({ color: '#FFF4E6' })}<span class="usage__word">${WORDMARK}</span><small>기본 · 빨강 바탕</small></div>
-      <div class="usage" style="background:#FFFFFF">${symbol({ color: '#C8102E' })}<span class="usage__word" style="color:#141414">${WORDMARK}</span><small>밝은 바탕</small></div>
+      <div class="usage" style="background:#FFFFFF">${symbol({ color: '#C8102E' })}<span class="usage__word" style="color:#141414">${WORDMARK}</span><small>기본 · 밝은 바탕</small></div>
+      <div class="usage" style="background:#C8102E;color:#FFF4E6">${symbol({ color: '#FFF4E6' })}<span class="usage__word">${WORDMARK}</span><small>빨강 바탕</small></div>
       <div class="usage" style="background:#141414;color:#F3F2EF">${symbol({ color: '#F3F2EF' })}<span class="usage__word">${WORDMARK}</span><small>어두운 바탕</small></div>
     </div>
   </section>
