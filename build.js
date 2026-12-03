@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   中 SIGNAL 빌드 스크립트 (외부 라이브러리 없음)
+   中SIGNAL 빌드 스크립트 (외부 라이브러리 없음)
    src/ 의 마크다운 글과 JSON 데이터를 읽어 dist/ 에 정적 HTML을 만듭니다.
    실행: node build.js
    ============================================================ */
@@ -324,7 +324,7 @@ ${body}
 }
 
 // ---------- 자동 표지형 썸네일 (사진이 없을 때) ----------
-// 위: 中 SIGNAL · VOL / 가운데: 큰 숫자(+설명) 또는 큰 한자 / 아래: 카테고리 영문·한글
+// 위: 中SIGNAL · VOL / 가운데: 큰 숫자(+설명) 또는 큰 한자 / 아래: 카테고리 영문·한글
 const CAT_EN = { fnb: 'F&B' };
 const volLabel = (p) => {
   const is = issues.find((i) => i.id === p.issue);
@@ -337,7 +337,7 @@ function designThumb(p, stat) {
     <span class="thumb__main"><span class="big${stat.value.length > 7 ? ' big--sm' : ''}">${esc(stat.value)}</span>${stat.label ? `<span class="cap">${esc(stat.label)}</span>` : ''}</span>`
     : `<span class="thumb__main thumb__main--char"><span class="tile__char">${esc(p.cover || cat.han)}</span></span>`;
   return `<div class="tile card__thumb card__thumb--design" style="${tileStyle(p)}" aria-hidden="true">
-    <span class="thumb__top"><b>中 SIGNAL</b><span>${esc(volLabel(p))}</span></span>
+    <span class="thumb__top"><b>中SIGNAL</b><span>${esc(volLabel(p))}</span></span>
     ${main}
     <span class="thumb__bottom">${esc(CAT_EN[p.category] || p.category.toUpperCase())}<span>${esc(cat.name)}</span></span>
   </div>`;

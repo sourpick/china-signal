@@ -1,4 +1,4 @@
-/* 中 SIGNAL — 검색, 카테고리 필터, 구독 폼 */
+/* 中SIGNAL — 검색, 카테고리 필터, 구독 폼 */
 (function () {
   var root = window.SITE_ROOT || '';
 
