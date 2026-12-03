@@ -270,6 +270,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body>
