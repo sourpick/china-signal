@@ -242,7 +242,7 @@ const LOGO_MARK = () => `<span class="logo__mark">${symbol({ color: '#C8102E' })
 const ICON_ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_SEARCH = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
 
-const postUrl = (p, root) => `${root}posts/${p.slug}.html`;
+const postUrl = (p, root) => `${root}posts/${p.slug}`;
 const tileStyle = (p) => {
   const bg = !p.coverBg || p.coverBg === 'accent' ? 'var(--accent)' : p.coverBg;
   const fg = p.coverFg || 'var(--cream)';
@@ -278,19 +278,19 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
   <span class="ticker__vol">VOL.${String(issue.vol).padStart(2, '0')} · ${esc(issue.label)}</span>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
+  <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="${postUrl(pick(issue.cover), root)}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트</a>
-    <a href="${root}archive.html#trend">트렌드</a>
-    <a href="${root}index.html#case">K-브랜드 케이스</a>
-    ${days.length ? `<a href="${root}daily.html"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
-    <a href="${root}archive.html"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
-    <a href="${root}brand.html"${active === 'brand' ? ' aria-current="page"' : ''}>브랜드 스토리</a>
-    <a href="${root}about.html"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
+    <a href="${root}archive#trend">트렌드</a>
+    <a href="${root || './'}#case">K-브랜드 케이스</a>
+    ${days.length ? `<a href="${root}daily"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
+    <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
+    <a href="${root}brand"${active === 'brand' ? ' aria-current="page"' : ''}>브랜드 스토리</a>
+    <a href="${root}about"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
   </nav>
   <div class="header-actions">
     <button class="icon-btn" type="button" aria-label="검색" aria-expanded="false" aria-controls="search" data-search-toggle>${ICON_SEARCH}</button>
-    <a class="btn" href="${root}index.html#subscribe">구독하기</a>
+    <a class="btn" href="${root || './'}#subscribe">구독하기</a>
   </div>
 </div>
 <div class="wrap search-panel" id="search">
@@ -302,12 +302,12 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body}
 <footer class="site-footer"><div class="wrap" id="about">
   <div class="about">
-    <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
+    <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
     <p>${esc(site.author)} · ${esc(site.role)}. ${esc(site.bio)}</p>
   </div>
   <nav aria-label="연락처">
-    <a href="${root}brand.html">브랜드 스토리</a>
-    <a href="${root}about.html">About</a>
+    <a href="${root}brand">브랜드 스토리</a>
+    <a href="${root}about">About</a>
     ${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('\n    ')}
     <span>${esc(site.email)}</span>
   </nav>
@@ -374,10 +374,10 @@ function chips(root, { asButtons = false } = {}) {
   for (const p of posts) counts[p.category] = (counts[p.category] || 0) + 1;
   const all = asButtons
     ? `<button type="button" class="chip" data-filter="all"><span class="chip__dot" style="--chip-bg:var(--accent);color:#fff">全</span>전체 <span class="chip__count">${posts.length}</span></button>`
-    : `<a class="chip chip--dark" href="${root}archive.html"><span class="chip__dot" style="--chip-bg:var(--accent);color:#fff">全</span>전체</a>`;
+    : `<a class="chip chip--dark" href="${root}archive"><span class="chip__dot" style="--chip-bg:var(--accent);color:#fff">全</span>전체</a>`;
   const items = site.categories.map((c) => asButtons
     ? `<button type="button" class="chip" data-filter="${esc(c.id)}"><span class="chip__dot" style="--chip-bg:${esc(c.color)}" aria-hidden="true">${esc(c.han)}</span>${esc(c.name)} <span class="chip__count">${counts[c.id] || 0}</span></button>`
-    : `<a class="chip" href="${root}archive.html#${esc(c.id)}"><span class="chip__dot" style="--chip-bg:${esc(c.color)}" aria-hidden="true">${esc(c.han)}</span>${esc(c.name)}</a>`);
+    : `<a class="chip" href="${root}archive#${esc(c.id)}"><span class="chip__dot" style="--chip-bg:${esc(c.color)}" aria-hidden="true">${esc(c.han)}</span>${esc(c.name)}</a>`);
   return `<nav class="chips" aria-label="카테고리">${all}${items.join('')}</nav>`;
 }
 
@@ -447,7 +447,7 @@ function dailyHome(root) {
   return `<section class="section daily" id="daily">
     <div class="daily__head">
       <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국 경제·소비 뉴스</span></h2>
-      <a class="more" href="${root}daily.html">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
+      <a class="more" href="${root}daily">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
     ${dailyList(d)}
   </section>`;
@@ -541,7 +541,7 @@ function home() {
   <section class="section" id="trend">
     <div class="section-bar">
       <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 놓치면 안 되는 신호</span></h2>
-      <a class="more" href="archive.html">전체 보기 <span class="arrow">${ICON_ARROW}</span></a>
+      <a class="more" href="archive">전체 보기 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
     <div class="grid">
       ${trending.map((p) => card(p, root)).join('\n      ')}
@@ -587,13 +587,13 @@ function home() {
       <div class="box">
         <h2>PLATFORM GUIDE</h2>
         <ul class="list">
-          ${site.platforms.map((pl) => `<li><a href="archive.html#platform">${esc(pl.name)} <span class="han">${esc(pl.han)}</span></a></li>`).join('\n          ')}
+          ${site.platforms.map((pl) => `<li><a href="archive#platform">${esc(pl.name)} <span class="han">${esc(pl.han)}</span></a></li>`).join('\n          ')}
         </ul>
       </div>
       <div class="box">
         <h2>ARCHIVE</h2>
         <ul class="list">
-          ${issues.map((is, i) => `<li><a class="${i === 0 ? 'current' : ''}" href="archive.html#issue-${esc(is.id)}">${esc(is.label)} · Vol.${String(is.vol).padStart(2, '0')} <span class="han">${esc(is.theme)}</span></a></li>`).join('\n          ')}
+          ${issues.map((is, i) => `<li><a class="${i === 0 ? 'current' : ''}" href="archive#issue-${esc(is.id)}">${esc(is.label)} · Vol.${String(is.vol).padStart(2, '0')} <span class="han">${esc(is.theme)}</span></a></li>`).join('\n          ')}
           <li><span class="row">${nextMonth(issue.id)} · Vol.${String(issue.vol + 1).padStart(2, '0')} <span style="font-size:13px">발행 예정</span></span></li>
         </ul>
       </div>
@@ -613,7 +613,7 @@ function postPage(p) {
   const typeLabel = { report: 'COVER STORY', trend: 'TREND', case: 'K-BRAND CASE' }[p.type] || p.type.toUpperCase();
   const body = `<main class="wrap">
   <section class="post-head">
-    <p class="crumbs"><a href="${root}index.html">홈</a> / <a href="${root}archive.html#${esc(p.category)}">${esc(catLabel(p))}</a> / ${esc(iss ? iss.label : p.issue)}</p>
+    <p class="crumbs"><a href="${root || './'}">홈</a> / <a href="${root}archive#${esc(p.category)}">${esc(catLabel(p))}</a> / ${esc(iss ? iss.label : p.issue)}</p>
     <div class="pills"><span class="pill">${typeLabel}</span>${p.tags.map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div>
     <h1>${esc(p.title)}</h1>
     ${p.dek ? `<p class="dek">${esc(p.dek)}</p>` : ''}
@@ -631,8 +631,8 @@ ${markdown(p.body)}
     </article>
     <aside class="post-side">
       ${p.keywords.length ? `<div class="box"><h2>KEYWORDS</h2><div class="keywords">${p.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div></div>` : ''}
-      ${sameIssue.length ? `<div class="box related"><h2>이번 호 다른 글</h2>${sameIssue.map((x) => `<a href="${x.slug}.html">${esc(x.title)}</a>`).join('')}</div>` : ''}
-      <a class="dark-link" href="${root}archive.html">아카이브 전체 보기 <span class="arrow arrow--accent">${ICON_ARROW}</span></a>
+      ${sameIssue.length ? `<div class="box related"><h2>이번 호 다른 글</h2>${sameIssue.map((x) => `<a href="${x.slug}">${esc(x.title)}</a>`).join('')}</div>` : ''}
+      <a class="dark-link" href="${root}archive">아카이브 전체 보기 <span class="arrow arrow--accent">${ICON_ARROW}</span></a>
     </aside>
   </div>
   ${subscribe()}
@@ -765,7 +765,7 @@ function brand() {
   <section class="brand-sec brand-mission">
     <div class="brand-sec__head"><span class="num">05</span><h2>왜 만들었나</h2></div>
     <p>본사의 메시지가 중국 소비자에게 제대로 닿게, 중국 소비자의 목소리가 본사에 제대로 들리게.<br>그 사이에서 매달 신호를 읽고 기록하는 일, 그게 中SIGNAL이에요.</p>
-    <a class="btn" href="${root}archive.html">아카이브 보러 가기</a>
+    <a class="btn" href="${root}archive">아카이브 보러 가기</a>
   </section>
 </main>`;
   write('brand.html', layout({ title: '브랜드 스토리', description: '中SIGNAL의 이름, 심볼, 컬러에 담긴 이야기', root, active: 'brand', body }));
@@ -781,7 +781,7 @@ function favicon() {
 function searchIndex() {
   const idx = posts.map((p) => ({
     t: p.title, d: p.dek || '', c: catLabel(p), k: [...p.tags, ...p.keywords].join(' '),
-    u: `posts/${p.slug}.html`, i: p.issue.replace('-', '.'),
+    u: `posts/${p.slug}`, i: p.issue.replace('-', '.'),
   }));
   write('assets/search-index.js', `window.SEARCH_INDEX = ${JSON.stringify(idx)};\n`);
 }
@@ -793,11 +793,11 @@ function sitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: base, lastmod: today },
-    { loc: base + 'archive.html', lastmod: today },
-    { loc: base + 'about.html', lastmod: today },
-    { loc: base + 'brand.html', lastmod: today },
-    ...(days.length ? [{ loc: base + 'daily.html', lastmod: days[0].date }] : []),
-    ...posts.map((p) => ({ loc: `${base}posts/${p.slug}.html`, lastmod: p.date || today })),
+    { loc: base + 'archive', lastmod: today },
+    { loc: base + 'about', lastmod: today },
+    { loc: base + 'brand', lastmod: today },
+    ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
+    ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
