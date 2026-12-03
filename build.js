@@ -270,6 +270,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
@@ -794,6 +795,37 @@ function searchIndex() {
   write('assets/search-index.js', `window.SEARCH_INDEX = ${JSON.stringify(idx)};\n`);
 }
 
+// ---------- RSS (네이버·RSS 리더용) ----------
+function rss() {
+  if (!site.url) return;
+  const base = site.url.endsWith('/') ? site.url : site.url + '/';
+  const d822 = (s) => new Date(`${s}T09:00:00+09:00`).toUTCString();
+  const items = [
+    ...posts.map((p) => ({ title: p.title, link: `${base}posts/${p.slug}`, desc: p.dek || '', date: p.date || `${p.issue}-01`, cat: catLabel(p) })),
+    ...days.slice(0, 14).map((d) => ({ title: `DAILY SIGNAL ${d.date.replace(/-/g, '.')}`, link: `${base}daily#d-${d.date}`, desc: d.items.map((x) => `[${x.field}] ${x.title}`).join(' / '), date: d.date, cat: '데일리' })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
+  write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${esc(site.name)}</title>
+  <link>${esc(base)}</link>
+  <description>${esc(site.description)}</description>
+  <language>ko</language>
+  <atom:link href="${esc(base)}rss.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${items.map((i) => `  <item>
+    <title>${esc(i.title)}</title>
+    <link>${esc(i.link)}</link>
+    <guid isPermaLink="false">${esc(i.link)}</guid>
+    <description>${esc(i.desc)}</description>
+    <category>${esc(i.cat)}</category>
+    <pubDate>${d822(i.date)}</pubDate>
+  </item>`).join('\n')}
+</channel>
+</rss>
+`);
+}
+
 // ---------- 사이트맵 (검색엔진 등록용) ----------
 function sitemap() {
   if (!site.url) return;
@@ -833,5 +865,6 @@ favicon();
 posts.forEach(postPage);
 searchIndex();
 sitemap();
+rss();
 write('.nojekyll', '');
 console.log(`✓ 빌드 완료: 글 ${posts.length}개, 호 ${issues.length}개 → dist/`);
