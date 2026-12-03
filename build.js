@@ -228,7 +228,7 @@ function symbol({ color = '#C8102E', label = '', cls = '' } = {}) {
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   const open = `<svg class="symbol ${cls}" viewBox="${SYM_VIEWBOX}" ${a11y}>`;
   if (color !== '#C8102E') {
-    return open + symPaths([SYM.top, ...SYM.holes, SYM.band], color, 2) + symPaths(SYM.arcs, color) + '</svg>';
+    return open + symPaths([SYM.top, ...SYM.holes, SYM.band], color, 5) + symPaths(SYM.arcs, color) + '</svg>';
   }
   return open + `<defs><linearGradient id="${id}r" x1="0" y1="427.5" x2="0" y2="747.14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ed1409"/><stop offset="1" stop-color="#c10107"/></linearGradient>` +
     `<linearGradient id="${id}b" x1="221.1" y1="0" x2="911.85" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".28" stop-color="#f95b5c"/><stop offset="1" stop-color="#ed1c0c"/></linearGradient></defs>` +
@@ -287,7 +287,6 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
-    <a href="${root}brand"${active === 'brand' ? ' aria-current="page"' : ''}>브랜드 스토리</a>
     <a href="${root}about"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
   </nav>
   <div class="header-actions">
@@ -308,7 +307,6 @@ ${body}
     <p>${esc(site.author)} · ${esc(site.role)}. ${esc(site.bio)}</p>
   </div>
   <nav aria-label="연락처">
-    <a href="${root}brand">브랜드 스토리</a>
     <a href="${root}about">About</a>
     ${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('\n    ')}
     <span>${esc(site.email)}</span>
@@ -673,7 +671,7 @@ function about() {
   const root = '';
   const body = `<main class="wrap">
   <section class="page-title">
-    <h1>ABOUT 中SIGNAL</h1>
+    <h1>ABOUT</h1>
     <p>${esc(site.description)}</p>
   </section>
   <div class="about-body">
@@ -690,13 +688,13 @@ ${markdown(fs.readFileSync(P.about, 'utf8'))}
       </div>
     </aside>
   </div>
+${brandSections()}
 </main>`;
   write('about.html', layout({ title: 'About', root, active: 'about', body }));
 }
 
 // ---------- 브랜드 스토리 ----------
-function brand() {
-  const root = '';
+function brandSections() {
   const meanings = [
     ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 / 일어나는 변화와 트렌드를 / 매달 기록합니다.'],
     ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, / 양쪽의 목소리를 듣고 / 서로의 언어로 연결하는 / 역할을 합니다.'],
@@ -708,12 +706,12 @@ function brand() {
     ['Paper', '#F3F2EF', '아카이브의 바탕이 되는 색. 오래 읽어도 눈이 편안한 종이 같은 배경입니다.', '#141414'],
     ['Cream', '#FFF4E6', '빨강 위에 더해지는 색. 심볼과 텍스트에 사용해 선명하면서도 부드러운 대비를 만듭니다.', '#141414'],
   ];
-  const body = `<main class="wrap">
+  return `<div id="brand" class="about-brand">
   <section class="brand-hero">
     <div class="brand-hero__mark">${symbol({ color: '#FFF4E6', label: '中SIGNAL 심볼, 신호를 보내는 말풍선 中' })}</div>
     <div class="brand-hero__text">
       <p class="eyebrow">BRAND STORY</p>
-      <h1>${WORDMARK}</h1>
+      <h2 class="brand-hero__title">${WORDMARK}</h2>
       <p class="brand-hero__tag">${phr('중국 시장의 / 신호를 읽고,|변화의 흐름 속에서 / 핵심을 짚어냅니다.')}</p>
       <p class="brand-hero__en">Read China First.</p>
     </div>
@@ -771,10 +769,14 @@ function brand() {
     <p>${phr('본사의 메시지가 / 중국 소비자에게 / 제대로 전달되고,|중국 소비자의 목소리가 / 본사에 온전히 / 닿을 수 있도록.')}</p>
     <p>${phr('그 사이에서 매달 / 중국 시장의 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
     <p>${phr('그것이 中SIGNAL이 / 존재하는 이유입니다.')}</p>
-    <a class="btn" href="${root}archive">아카이브 보러 가기</a>
+    <a class="btn" href="archive">아카이브 보러 가기</a>
   </section>
-</main>`;
-  write('brand.html', layout({ title: '브랜드 스토리', description: '中SIGNAL의 이름, 심볼, 컬러에 담긴 이야기', root, active: 'brand', body }));
+</div>`;
+}
+
+function brand() {
+  // 예전 브랜드 스토리 주소는 About의 브랜드 영역으로 보낸다
+  write('brand.html', `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>About · 中SIGNAL</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=about#brand"></head><body><a href="about#brand">About 페이지로 이동</a></body></html>\n`);
 }
 
 // ---------- 파비콘 ----------
@@ -801,7 +803,6 @@ function sitemap() {
     { loc: base, lastmod: today },
     { loc: base + 'archive', lastmod: today },
     { loc: base + 'about', lastmod: today },
-    { loc: base + 'brand', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
   ];
