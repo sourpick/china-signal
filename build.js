@@ -734,13 +734,14 @@ function brand() {
     <div class="formula" aria-label="말풍선, 中, 신호가 만나 심볼이 되는 과정">
       <div class="formula__item"><svg viewBox="210 400 735 590" aria-hidden="true">${symPaths([SYM.top, ...SYM.holes, SYM.band, ...SYM.han], '#141414', 8)}</svg><span>말풍선</span><small>중국 소비자의 목소리</small></div>
       <span class="formula__op">+</span>
-      <div class="formula__item"><svg viewBox="390 445 500 435" aria-hidden="true">${symPaths(SYM.han, '#141414')}</svg><span>中</span><small>그 목소리가 나오는 시장</small></div>
+      <div class="formula__item"><svg viewBox="390 445 500 435" aria-hidden="true">${symPaths(SYM.han, '#141414')}</svg><span>中</span><small>그 목소리가 시작되는 시장</small></div>
       <span class="formula__op">+</span>
-      <div class="formula__item"><svg viewBox="780 180 336 336" aria-hidden="true">${symPaths(SYM.arcs, '#141414')}</svg><span>신호</span><small>가장 먼저 읽어 내는 변화</small></div>
+      <div class="formula__item"><svg viewBox="780 180 336 336" aria-hidden="true">${symPaths(SYM.arcs, '#141414')}</svg><span>신호</span><small>변화 속에서 가장 먼저 포착하는 움직임</small></div>
       <span class="formula__op">=</span>
-      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가 신호가 되는 순간</small></div>
+      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가 의미 있는 신호가 되는 순간</small></div>
     </div>
-    <p class="brand-text">기울어진 말풍선은 앞으로 나아가며 말을 거는 중국 소비자의 목소리예요. 그 안을 비워 낸 中은 목소리가 나오는 시장을, 오른쪽 위로 퍼지는 곡선은 그 목소리가 신호가 되어 퍼져 나가는 순간을 뜻해요. 중국 시장이 하는 말을 가장 먼저 듣고, 그 안에서 핵심을 찾아낸다는 의미를 담았습니다.</p>
+    <p class="brand-text">기울어진 말풍선은 세상을 향해 말을 거는 중국 소비자의 목소리를 상징합니다. 그 안에 담긴 中은 목소리가 시작되는 시장을, 오른쪽 위로 뻗어 나가는 곡선은 그 목소리가 하나의 신호가 되어 퍼져 나가는 순간을 표현합니다.</p>
+    <p class="brand-text">중국 시장의 목소리에 귀 기울이고, 그 안에서 변화의 의미와 핵심을 가장 먼저 읽어 낸다는 中SIGNAL의 방향성을 담았습니다.</p>
   </section>
 
   <section class="brand-sec">
