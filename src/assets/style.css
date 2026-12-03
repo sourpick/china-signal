@@ -40,7 +40,7 @@ img { max-width: 100%; display: block; }
 /* ---------- 헤더 ---------- */
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding-top: 18px; padding-bottom: 18px; }
 .logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 900; font-size: 20px; letter-spacing: -.02em; }
-.logo__mark { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; background: var(--accent); color: #fff; border-radius: 8px; font-family: var(--font-han); font-size: 18px; }
+.logo__mark { display: inline-flex; align-items: center; }
 .logo:hover { color: var(--ink); }
 .nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 500; flex: 1 1 420px; }
 .nav a[aria-current="page"] { color: var(--accent); }
@@ -329,10 +329,15 @@ img { max-width: 100%; display: block; }
   .prose blockquote { padding: 22px; font-size: 19px; }
 }
 
-/* ---------- 심볼 (말하는 中) ---------- */
+/* ---------- 심볼 (신호를 보내는 말풍선 中) + 워드마크 ---------- */
 .symbol { display: block; }
-.logo__mark .symbol { width: 18px; height: auto; }
-.masthead h1 .masthead__symbol { width: .66em; height: auto; flex: none; align-self: center; }
+.logo__mark .symbol { width: 40px; height: auto; }
+.wordmark { font-family: var(--font-display); font-weight: 900; font-style: italic; letter-spacing: -.03em; white-space: nowrap; }
+.wordmark__han { display: inline-block; font-family: var(--font-sans); font-weight: 900; font-style: normal; transform: skewX(-12deg); margin-right: .04em; letter-spacing: 0; }
+.masthead h1 { font-size: clamp(40px, 9vw, 150px); gap: .14em; align-items: center; }
+.masthead h1 .masthead__symbol { width: 1em; height: auto; flex: none; }
+.masthead h1 .wordmark { font-size: .72em; }
+.logo .wordmark { font-size: 18px; }
 
 /* ---------- 브랜드 스토리 ---------- */
 .brand-hero { border-top: 2px solid var(--ink); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
@@ -358,10 +363,10 @@ img { max-width: 100%; display: block; }
 .brand-quote b { color: var(--ink); font-size: clamp(19px, 2.2vw, 24px); font-family: var(--font-serif); }
 .formula { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; background: var(--card); border-radius: 20px; padding: 36px 24px; }
 .formula__item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 180px; text-align: center; }
-.formula__item svg { width: 120px; height: auto; }
+.formula__item svg { width: auto; height: 80px; max-width: 120px; }
 .formula__item span { font-weight: 700; font-size: 16px; }
 .formula__item small { font-size: 13px; color: var(--faint); }
-.formula__item--result span { color: var(--accent); font-family: var(--font-han); font-size: 22px; }
+.formula__item--result span { color: var(--accent); font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 20px; }
 .formula__op { font-family: var(--font-display); font-weight: 900; font-size: 40px; color: var(--faint); }
 .brand-text { margin: 24px 0 0; max-width: 760px; font-size: 17px; line-height: 1.85; color: #262522; }
 .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
@@ -373,6 +378,5 @@ img { max-width: 100%; display: block; }
 .usage { border-radius: 20px; padding: 36px 24px 22px; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .usage .symbol { width: 110px; height: auto; }
 .usage__word { font-family: var(--font-display); font-weight: 900; font-size: 34px; letter-spacing: -.04em; }
-.usage__word .han { font-family: var(--font-han); margin-right: 2px; letter-spacing: 0; }
 .usage small { font-size: 13px; opacity: .8; }
 .brand-mission p { margin: 0 0 24px; font-family: var(--font-serif); font-weight: 900; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.6; }

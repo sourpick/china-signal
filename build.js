@@ -210,35 +210,33 @@ const nextMonth = (id) => {
 };
 
 // ---------- 심볼: 리본 말풍선 中 ----------
-// 한 장의 리본이 접혀 말풍선(口)이 되고, 세로획(丨)이 그 위를 지나가며 中이 됩니다.
-// color: 리본 색, shade: 접힌 부분 그림자 색 (지정하지 않으면 리본 색에 맞춰 자동)
-const RIBBON_RING = 'M432 402 H818 A130 130 0 0 1 948 532 V655 A130 130 0 0 1 818 785 H458 L310 890 L352 772 A130 130 0 0 1 302 655 V532 A130 130 0 0 1 432 402 Z ' +
-  'M443 507 A45 45 0 0 0 398 552 V718 Q430 680 488 680 H808 A45 45 0 0 0 853 635 V552 A45 45 0 0 0 808 507 Z';
-const RIBBON_SHADE = { '#FFF4E6': ['#E39A8C', 1], '#C8102E': ['#5E0412', 0.8], '#F3F2EF': ['#9A8F86', 0.8] };
+// 심볼: design/logo/jungsignal_symbol.svg (일러스트레이터 원본)의 도형을 그대로 옮겼다.
+// 기본(빨강)은 원본 색과 그라데이션, 그 밖의 색을 주면 단색으로 그리고 中은 투명하게 뚫어 바탕이 비치게 한다.
+const SYM = {
+  top: 'M664.18,749.16l-.61,2.46q7.95-1.36,15.89-2.5L664.18,749.16ZM877.29,470.74c-25.13-30.57-66.45-53.95-106.43-53.98l-251.65-.22c-10.43,0-19.36,1.2-29.26,3.42-32.86,7.38-61.55,24.86-84.28,49.76-18.29,20.05-32.51,42.86-41.45,68.59l-31.44,90.51-22.89,68.25-66.73,200.94-22.07,68.84h0c1.54-1.23,168.09-134.23,356.58-193.96l5.22-23.7-149.62-.58c-17.91-.07-30.6-17.83-26.21-34.9l29.15-113.42c3.37-13.1,6.95-25.1,15.95-34.96,10.96-12.01,24.68-17.71,40.8-17.79l16.35-.08,29.77-.17,88.78-.13,21.64-91.15,86.14.02-7.58,32.09-14.76,59.04,110.33.26,21.03,1.1c18.03.95,30.1,16.88,29.82,34.7-.15,9.94-3.09,19.04-5.49,28.81l-15.38,62.69-6.74,27.24q-2.07,8.41-6.3,15.6c65.55-18.77,70.92-33.49,71.28-34.83,0-.07.02-.1.02-.1l8.11-46.95C930.11,577.05,915.13,516.75,877.29,470.74ZM663.57,751.62q7.95-1.36,15.89-2.5l-15.28.04L663.57,751.62Z',
+  holes: ['M499.03,705.13c-4.88,0-8.63-4.19-7.48-9.26l5.02-22.28,15.4-59.44c2.58-6.56,7.28-11.53,14.2-13.21h90.41s-23.4,104.06-23.4,104.06L499.03,705.13Z', 'M773.79,693.2c-1.38,5.8-5.69,11.81-11.91,11.81h-87.23s12.3-50.96,12.3-50.96l13.3-53.06,85.69-.02c5.39,0,8.43,6.16,7.27,11.04L773.79,693.2Z'],
+  band: 'M911.85,682.73l-5.66,34.22c-4.34,26.23-11.51,50.87-23.71,74.43-27.1,52.31-74.52,90.64-131.62,105.63-23.12,6.08-45.79,8.51-70.01,8.57l-233.98.58c-25.64.06-50.1,4.96-74.65,10.35l-19.58,4.3-39.44,10.64-7.78,1.86-10.72,3.95-12.63,4.2-21.53,7.94-9.01,3.63-30.43,13.81c1.53-1.22,168.08-134.22,356.57-193.95l-.46,2.08-5.16,21.92-16.14,70.44,79.04.24,28.62-115.95q7.95-1.36,15.89-2.5l105.44-.09c20.01,0,37.19-8.22,49.9-23.31q3.25-3.85,5.77-8.16C906.12,698.79,911.49,684.07,911.85,682.73Z',
+  arcs: ['M1067.07,468.8c-.72.28-2.86.42-3.44.18-.78-.32-1.65-2.08-1.75-3.07-1.95-20.13-4.86-39.12-10.36-58.53-11.18-39.43-30.68-75.3-58.76-105.1-37.16-39.44-87.33-64.06-141.64-66.85-2.38-.12-8.3-1.14-7.13-4.52l10.76-31.02c1.51-4.37,5.35-6.53,10.43-6.34,65.7,2.39,129.26,30.75,172.89,80.47,42.66,48.6,62.92,108.57,65.67,172.87.23,5.52-2.81,8.88-7.33,10.61L1067.07,468.8Z', 'M986.17,487.9c-4.74-36.52-17.61-70.65-38.77-100.1l-15.62-18.66c-29.06-30.79-68.05-50.77-110.68-52.91-2.1-.1-4.52-.53-5.47-1.45s-1.16-4.24-.69-5.57l9.55-26.71c1.24-3.47,5.59-5.71,9.61-5.57,44.37,1.5,85.94,18.49,119.49,47.47,43.63,37.71,69.63,94.92,71.39,152.46.1,3.26-2.98,6.48-5.81,7.3l-27.36,7.88C989.23,492.78,986.61,491.33,986.17,487.9Z', 'M921.51,501.46c-4.97-17.42-11.82-33.38-21.43-48.51-22.58-35.53-63.07-63.68-105.63-65.23-1.68-.06-5.23-2.87-4.69-4.42l8.69-24.98c.81-2.34,5.84-3.6,8.56-3.55,61.04.97,111.21,39.21,134.54,94.73,5.78,13.75,8.95,27.7,11.01,42.48.45,3.17-1.98,6.3-4.64,7.03l-20.83,5.77C925.36,505.26,921.93,502.94,921.51,501.46Z'],
+  han: ['M844.66,548.52l-21.03-1.1-110.33-.26,14.76-59.04,7.58-32.09-86.14-.02-21.64,91.15-88.78.13-29.77.17-16.35.08c-16.12.08-29.84,5.78-40.8,17.79-9,9.86-12.58,21.86-15.95,34.96l-29.15,113.42c-4.39,17.07,8.3,34.83,26.21,34.9l149.62.58-5.22,23.7-.46,2.08-5.16,21.92-16.14,70.44,79.04.24,28.62-115.95.61-2.46,15.28-.04,105.44-.09c20.01,0,37.19-8.22,49.9-23.31q3.25-3.85,5.77-8.16,4.22-7.18,6.3-15.6l6.74-27.24,15.38-62.69c2.4-9.77,5.34-18.87,5.49-28.81C874.76,565.4,862.69,549.47,844.66,548.52ZM499.03,705.13c-4.88,0-8.63-4.19-7.48-9.26l5.02-22.28,15.4-59.44c2.58-6.56,7.28-11.53,14.2-13.21h90.41l-23.4,104.06L499.03,705.13ZM674.65,705.01l12.3-50.96,13.3-53.06,85.69-.02c5.39,0,8.43,6.16,7.27,11.04l-19.42,81.19c-1.38,5.8-5.69,11.81-11.91,11.81H674.65Z', 'M634.95,867.57l-79.04-.24,16.14-70.44,5.16-21.92.46-2.08c28.3-8.98,57.1-16.3,85.9-21.27L634.95,867.57Z', 'M784.9,749.03l-105.44.09c75.64-10.73,126.68-21.7,161.11-31.56q-2.52,4.3-5.77,8.16C822.09,740.81,804.91,749.02,784.9,749.03Z'],
+};
+const SYM_VIEWBOX = '210 186 875 804';
+// seam: 조각끼리 맞닿는 곳에 생기는 얇은 이음선을 같은 색 테두리로 메운다
+const symPaths = (list, fill, seam = 0) => list.map((d) => `<path d="${d}" fill="${fill}"${seam ? ` stroke="${fill}" stroke-width="${seam}" stroke-linejoin="round"` : ''}/>`).join('');
 let symbolId = 0;
-function symbol({ color = '#C8102E', shade, label = '', cls = '' } = {}) {
+function symbol({ color = '#C8102E', label = '', cls = '' } = {}) {
   const id = 'sym' + (++symbolId);
-  const [sc, k] = shade ? [shade, 1] : (RIBBON_SHADE[color] || ['#000000', 0.25]);
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
-  const lg = (g, x1, y1, x2, y2, stops) =>
-    `<linearGradient id="${id}${g}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">` +
-    stops.map(([o, a]) => `<stop offset="${o}" stop-color="${sc}" stop-opacity="${(a * k).toFixed(2)}"/>`).join('') + '</linearGradient>';
-  return `<svg class="symbol ${cls}" viewBox="280 200 700 780" ${a11y}><defs>` +
-    lg('t', 380, 0, 860, 0, [[0, 0], [0.4, 0.7], [0.62, 0.6], [1, 0]]) +
-    lg('b', 430, 0, 860, 0, [[0, 0], [0.32, 0.55], [0.55, 0.5], [0.78, 0.45], [1, 0]]) +
-    lg('l', 395, 520, 330, 690, [[0, 0.7], [0.45, 0.25], [1, 0]]) +
-    lg('r', 860, 660, 935, 520, [[0, 0.65], [0.5, 0.25], [1, 0]]) +
-    lg('p', 0, 500, 0, 660, [[0, 0.1], [0.35, 0.45], [1, 0]]) +
-    `<clipPath id="${id}c"><path d="${RIBBON_RING}" clip-rule="evenodd"/></clipPath></defs>` +
-    `<path d="${RIBBON_RING}" fill="${color}" fill-rule="evenodd"/>` +
-    `<g clip-path="url(#${id}c)"><rect x="300" y="400" width="650" height="108" fill="url(#${id}t)"/>` +
-    `<rect x="300" y="679" width="650" height="110" fill="url(#${id}b)"/>` +
-    `<rect x="300" y="505" width="100" height="215" fill="url(#${id}l)"/>` +
-    `<rect x="852" y="505" width="98" height="180" fill="url(#${id}r)"/></g>` +
-    `<rect x="577" y="222" width="97" height="740" rx="48.5" fill="${color}"/>` +
-    `<rect x="577" y="500" width="97" height="160" fill="url(#${id}p)"/></svg>`;
+  const open = `<svg class="symbol ${cls}" viewBox="${SYM_VIEWBOX}" ${a11y}>`;
+  if (color !== '#C8102E') {
+    return open + symPaths([SYM.top, ...SYM.holes, SYM.band], color, 2) + symPaths(SYM.arcs, color) + '</svg>';
+  }
+  return open + `<defs><linearGradient id="${id}r" x1="0" y1="427.5" x2="0" y2="747.14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ed1409"/><stop offset="1" stop-color="#c10107"/></linearGradient>` +
+    `<linearGradient id="${id}b" x1="221.1" y1="0" x2="911.85" y2="0" gradientUnits="userSpaceOnUse"><stop offset=".28" stop-color="#f95b5c"/><stop offset="1" stop-color="#ed1c0c"/></linearGradient></defs>` +
+    symPaths([SYM.top, ...SYM.holes], `url(#${id}r)`) + symPaths(SYM.arcs, '#ea2415') + symPaths(SYM.han, '#fff') +
+    symPaths([SYM.band], `url(#${id}b)`) + '</svg>';
 }
-const LOGO_MARK = () => `<span class="logo__mark">${symbol({ color: '#FFF4E6' })}</span>`;
+const WORDMARK = '<span class="wordmark"><span class="wordmark__han">中</span>SIGNAL</span>';
+const LOGO_MARK = () => `<span class="logo__mark">${symbol({ color: '#C8102E' })}</span>`;
 
 // ---------- 공통 조각 ----------
 const ICON_ARROW = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -268,7 +266,7 @@ function layout({ title, description, root, active, body }) {
 <meta property="og:type" content="website">
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
 <link rel="stylesheet" href="${root}assets/style.css">
@@ -280,7 +278,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
   <span class="ticker__vol">VOL.${String(issue.vol).padStart(2, '0')} · ${esc(issue.label)}</span>
 </div></div>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}SIGNAL</a>
+  <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="${postUrl(pick(issue.cover), root)}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트</a>
     <a href="${root}archive.html#trend">트렌드</a>
@@ -304,7 +302,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 ${body}
 <footer class="site-footer"><div class="wrap" id="about">
   <div class="about">
-    <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}SIGNAL</a>
+    <a class="logo" href="${root}index.html" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
     <p>${esc(site.author)} · ${esc(site.role)}. ${esc(site.bio)}</p>
   </div>
   <nav aria-label="연락처">
@@ -510,7 +508,7 @@ function home() {
 
   const body = `<main class="wrap">
   <section class="masthead">
-    <h1>${symbol({ color: '#C8102E', label: '中', cls: 'masthead__symbol' })}SIGNAL</h1>
+    <h1 aria-label="中SIGNAL">${symbol({ color: '#C8102E', cls: 'masthead__symbol' })}${WORDMARK}</h1>
     <div class="masthead__intro">
       <p class="eyebrow">${esc(site.tagline)}</p>
       <p>${esc(site.description)}</p>
@@ -709,10 +707,10 @@ function brand() {
   ];
   const body = `<main class="wrap">
   <section class="brand-hero">
-    <div class="brand-hero__mark">${symbol({ color: '#FFF4E6', label: '中SIGNAL 심볼, 리본 말풍선 中' })}</div>
+    <div class="brand-hero__mark">${symbol({ color: '#FFF4E6', label: '中SIGNAL 심볼, 신호를 보내는 말풍선 中' })}</div>
     <div class="brand-hero__text">
       <p class="eyebrow">BRAND STORY</p>
-      <h1><span class="han">中</span>SIGNAL</h1>
+      <h1>${WORDMARK}</h1>
       <p class="brand-hero__tag">중국 시장의 신호를 읽고,<br>그 중심에서 변화의 의미를 정확히 짚어냅니다.</p>
       <p class="brand-hero__en">Read China First.</p>
     </div>
@@ -733,14 +731,16 @@ function brand() {
 
   <section class="brand-sec">
     <div class="brand-sec__head"><span class="num">02</span><h2>	심볼 · 목소리와 신호가 만나는 中</h2></div>
-    <div class="formula" aria-label="말풍선과 세로획이 만나 中이 되는 과정">
-      <div class="formula__item"><svg viewBox="280 200 700 780" aria-hidden="true"><path d="${RIBBON_RING}" fill="#141414" fill-rule="evenodd"/></svg><span>말풍선 · 口</span><small>중국 소비자의 목소리</small></div>
+    <div class="formula" aria-label="말풍선, 中, 신호가 만나 심볼이 되는 과정">
+      <div class="formula__item"><svg viewBox="210 400 735 590" aria-hidden="true">${symPaths([SYM.top, ...SYM.holes, SYM.band, ...SYM.han], '#141414', 8)}</svg><span>말풍선</span><small>중국 소비자의 목소리</small></div>
       <span class="formula__op">+</span>
-      <div class="formula__item"><svg viewBox="280 200 700 780" aria-hidden="true"><rect x="577" y="222" width="97" height="740" rx="48.5" fill="#141414"/></svg><span>세로획 · 丨</span><small>그 목소리를 꿰뚫는 신호</small></div>
+      <div class="formula__item"><svg viewBox="390 445 500 435" aria-hidden="true">${symPaths(SYM.han, '#141414')}</svg><span>中</span><small>그 목소리가 나오는 시장</small></div>
+      <span class="formula__op">+</span>
+      <div class="formula__item"><svg viewBox="780 186 305 330" aria-hidden="true">${symPaths(SYM.arcs, '#141414')}</svg><span>신호</span><small>가장 먼저 읽어 내는 변화</small></div>
       <span class="formula__op">=</span>
-      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中</span><small>중국 시장의 목소리가 신호가 되는 순간</small></div>
+      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가 신호가 되는 순간</small></div>
     </div>
-    <p class="brand-text">한 장의 리본이 부드럽게 접혀 말풍선(口)이 되고, 세로획(丨)이 그 위를 곧게 지나가며 中이 완성돼요. 리본은 끊기지 않고 이어지는 대화를, 세로획은 그 대화를 꿰뚫는 신호를 뜻해요. 중국 시장이 하는 말을 가장 먼저 듣고, 그 안에서 핵심을 찾아낸다는 의미를 담았습니다.</p>
+    <p class="brand-text">기울어진 말풍선은 앞으로 나아가며 말을 거는 중국 소비자의 목소리예요. 그 안을 비워 낸 中은 목소리가 나오는 시장을, 오른쪽 위로 퍼지는 곡선은 그 목소리가 신호가 되어 퍼져 나가는 순간을 뜻해요. 중국 시장이 하는 말을 가장 먼저 듣고, 그 안에서 핵심을 찾아낸다는 의미를 담았습니다.</p>
   </section>
 
   <section class="brand-sec">
@@ -756,9 +756,9 @@ function brand() {
   <section class="brand-sec">
     <div class="brand-sec__head"><span class="num">04</span><h2>로고 사용</h2></div>
     <div class="usage-grid">
-      <div class="usage" style="background:#C8102E;color:#FFF4E6">${symbol({ color: '#FFF4E6' })}<span class="usage__word"><span class="han">中</span>SIGNAL</span><small>기본 · 빨강 바탕</small></div>
-      <div class="usage" style="background:#FFFFFF">${symbol({ color: '#C8102E' })}<span class="usage__word"><span class="han" style="color:#C8102E">中</span>SIGNAL</span><small>밝은 바탕</small></div>
-      <div class="usage" style="background:#141414;color:#F3F2EF">${symbol({ color: '#F3F2EF' })}<span class="usage__word"><span class="han" style="color:#FF5A6A">中</span>SIGNAL</span><small>어두운 바탕</small></div>
+      <div class="usage" style="background:#C8102E;color:#FFF4E6">${symbol({ color: '#FFF4E6' })}<span class="usage__word">${WORDMARK}</span><small>기본 · 빨강 바탕</small></div>
+      <div class="usage" style="background:#FFFFFF">${symbol({ color: '#C8102E' })}<span class="usage__word" style="color:#141414">${WORDMARK}</span><small>밝은 바탕</small></div>
+      <div class="usage" style="background:#141414;color:#F3F2EF">${symbol({ color: '#F3F2EF' })}<span class="usage__word">${WORDMARK}</span><small>어두운 바탕</small></div>
     </div>
   </section>
 
@@ -773,7 +773,7 @@ function brand() {
 
 // ---------- 파비콘 ----------
 function favicon() {
-  const mark = symbol({ color: '#FFF4E6' }).replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="22" y="22" width="156" height="156"');
+  const mark = symbol({ color: '#FFF4E6' }).replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="14" y="14" width="172" height="172"');
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#C8102E"/>${mark}</svg>\n`);
 }
 
