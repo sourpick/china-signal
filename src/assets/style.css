@@ -347,8 +347,8 @@ img { max-width: 100%; display: block; }
 .brand-hero__mark .symbol { width: min(62%, 320px); height: auto; }
 .brand-hero__text { flex: 1 1 360px; display: flex; flex-direction: column; justify-content: center; }
 .brand-hero__text .eyebrow { color: var(--accent); }
-.brand-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(48px, 8vw, 112px); letter-spacing: -.05em; line-height: .95; white-space: nowrap; }
-.brand-hero h1 .han { color: var(--accent); font-size: .92em; letter-spacing: 0; margin-right: .04em; }
+.brand-hero__title { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(48px, 8vw, 112px); letter-spacing: -.05em; line-height: .95; white-space: nowrap; }
+.brand-hero__title .han { color: var(--accent); font-size: .92em; letter-spacing: 0; margin-right: .04em; }
 .brand-hero__tag { margin: 24px 0 0; font-family: var(--font-serif); font-weight: 900; font-size: clamp(26px, 3vw, 36px); line-height: 1.35; }
 .brand-hero__en { margin: 12px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: .04em; color: var(--muted); }
 .brand-sec { margin-top: 80px; }
@@ -385,3 +385,4 @@ img { max-width: 100%; display: block; }
 
 /* 구절 단위 줄바꿈 (브랜드 스토리) */
 .ph { display: inline-block; }
+.about-brand { margin-top: 72px; }
