@@ -709,7 +709,7 @@ function brandSections() {
   ];
   return `<div id="brand" class="about-brand">
   <section class="brand-hero">
-    <div class="brand-hero__mark">${symbol({ color: '#FFF4E6', label: '中SIGNAL 심볼, 신호를 보내는 말풍선 中' })}</div>
+    <div class="brand-hero__mark">${symbol({ label: '中SIGNAL 심볼, 신호를 보내는 말풍선 中' })}</div>
     <div class="brand-hero__text">
       <p class="eyebrow">BRAND STORY</p>
       <h2 class="brand-hero__title">${WORDMARK}</h2>
