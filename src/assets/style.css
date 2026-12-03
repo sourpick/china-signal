@@ -380,3 +380,6 @@ img { max-width: 100%; display: block; }
 .usage__word { font-family: var(--font-display); font-weight: 900; font-size: 34px; letter-spacing: -.04em; }
 .usage small { font-size: 13px; opacity: .8; }
 .brand-mission p { margin: 0 0 24px; font-family: var(--font-serif); font-weight: 700; font-size: clamp(18px, 2vw, 22px); line-height: 1.75; }
+
+/* 구절 단위 줄바꿈 (브랜드 스토리) */
+.ph { display: inline-block; }

@@ -235,6 +235,8 @@ function symbol({ color = '#C8102E', label = '', cls = '' } = {}) {
     symPaths([SYM.top, ...SYM.holes], `url(#${id}r)`) + symPaths(SYM.arcs, '#ea2415') + symPaths(SYM.han, '#fff') +
     symPaths([SYM.band], `url(#${id}b)`) + '</svg>';
 }
+// 구절 단위 줄바꿈: ' / ' 로 나눈 구절 안에서는 줄이 바뀌지 않고, '|' 는 강제 줄바꿈
+const phr = (text) => text.split('|').map((line) => line.split(' / ').map((x) => `<span class="ph">${x}</span>`).join(' ')).join('<br>');
 const WORDMARK = '<span class="wordmark"><span class="wordmark__han">中</span>SIGNAL</span>';
 const LOGO_MARK = () => `<span class="logo__mark">${symbol({ color: '#C8102E' })}</span>`;
 
@@ -695,9 +697,9 @@ ${markdown(fs.readFileSync(P.about, 'utf8'))}
 function brand() {
   const root = '';
   const meanings = [
-    ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 일어나는 변화와 트렌드를 매달 기록합니다.'],
-    ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, 양쪽의 목소리를 듣고 서로의 언어로 연결하는 역할을 합니다.'],
-    ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 뜻도 있습니다.<br>시장의 변화를 정확히 포착하고 그 안에서 핵심을 짚어낸다는 의미를 담았습니다.'],
+    ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 / 일어나는 변화와 트렌드를 / 매달 기록합니다.'],
+    ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, / 양쪽의 목소리를 듣고 / 서로의 언어로 연결하는 / 역할을 합니다.'],
+    ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 / 뜻도 있습니다.|시장의 변화를 정확히 포착하고 / 그 안에서 핵심을 짚어낸다는 / 의미를 담았습니다.'],
   ];
   const colors = [
     ['Signal Red', '#C8102E', '중국 시장이 보내는 신호의 색. 주목해야 할 정보와 핵심 메시지를 강조합니다.', '#FFFFFF'],
@@ -711,7 +713,7 @@ function brand() {
     <div class="brand-hero__text">
       <p class="eyebrow">BRAND STORY</p>
       <h1>${WORDMARK}</h1>
-      <p class="brand-hero__tag">중국 시장의 신호를 읽고,<br>변화의 흐름 속에서 핵심을 짚어냅니다.</p>
+      <p class="brand-hero__tag">${phr('중국 시장의 / 신호를 읽고,|변화의 흐름 속에서 / 핵심을 짚어냅니다.')}</p>
       <p class="brand-hero__en">Read China First.</p>
     </div>
   </section>
@@ -723,10 +725,10 @@ function brand() {
         <span class="meaning__han">中</span>
         <p class="meaning__py">${py} · ${ko}</p>
         <h3>${role}</h3>
-        <p>${text}</p>
+        <p>${phr(text)}</p>
       </article>`).join('\n      ')}
     </div>
-    <p class="brand-quote">여기에 SIGNAL을 더하면 中SIGNAL의 의미가 완성됩니다.<br><b>"중국 시장의 신호를, 한가운데에서 읽고, 정확히 짚어낸다."</b></p>
+    <p class="brand-quote">${phr('여기에 SIGNAL을 더하면 / 中SIGNAL의 의미가 완성됩니다.')}<br><b>${phr('"중국 시장의 신호를, / 한가운데에서 읽고, / 정확히 짚어낸다."')}</b></p>
   </section>
 
   <section class="brand-sec">
@@ -740,8 +742,8 @@ function brand() {
       <span class="formula__op">=</span>
       <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가<br>의미 있는 신호가 되는 순간</small></div>
     </div>
-    <p class="brand-text">기울어진 말풍선은 세상을 향해 말을 거는 중국 소비자의 목소리를 상징합니다.<br>그 안에 담긴 中은 목소리가 시작되는 시장을,<br>오른쪽 위로 뻗어 나가는 곡선은 그 목소리가 하나의 신호가 되어 퍼져 나가는 순간을 표현합니다.</p>
-    <p class="brand-text">중국 시장의 목소리에 귀 기울이고,<br>그 안에서 변화의 의미와 핵심을 가장 먼저 읽어 낸다는<br>中SIGNAL의 방향성을 담았습니다.</p>
+    <p class="brand-text">${phr('기울어진 말풍선은 / 세상을 향해 말을 거는 / 중국 소비자의 목소리를 / 상징합니다.|그 안에 담긴 中은 / 목소리가 시작되는 시장을,|오른쪽 위로 뻗어 나가는 곡선은 / 그 목소리가 하나의 신호가 되어 / 퍼져 나가는 순간을 / 표현합니다.')}</p>
+    <p class="brand-text">${phr('중국 시장의 목소리에 / 귀 기울이고,|그 안에서 변화의 의미와 핵심을 / 가장 먼저 읽어 낸다는|中SIGNAL의 방향성을 / 담았습니다.')}</p>
   </section>
 
   <section class="brand-sec">
@@ -765,9 +767,9 @@ function brand() {
 
   <section class="brand-sec brand-mission">
     <div class="brand-sec__head"><span class="num">05</span><h2>왜 만들었나</h2></div>
-    <p>본사의 메시지가 중국 소비자에게 제대로 전달되고,<br>중국 소비자의 목소리가 본사에 온전히 닿을 수 있도록.</p>
-    <p>그 사이에서 매달 중국 시장의 변화를 읽고,<br>의미 있는 신호를 찾아 기록합니다.</p>
-    <p>그것이 中SIGNAL이 존재하는 이유입니다.</p>
+    <p>${phr('본사의 메시지가 / 중국 소비자에게 / 제대로 전달되고,|중국 소비자의 목소리가 / 본사에 온전히 / 닿을 수 있도록.')}</p>
+    <p>${phr('그 사이에서 매달 / 중국 시장의 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
+    <p>${phr('그것이 中SIGNAL이 / 존재하는 이유입니다.')}</p>
     <a class="btn" href="${root}archive">아카이브 보러 가기</a>
   </section>
 </main>`;
