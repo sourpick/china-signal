@@ -250,6 +250,8 @@ img { max-width: 100%; display: block; }
 .subscribe form { display: flex; flex-wrap: wrap; gap: 10px; }
 .subscribe input { flex: 1 1 220px; height: 52px; border-radius: 999px; border: 1px solid var(--muted); background: #232323; color: var(--paper); padding: 0 20px; font-size: 15px; font-family: inherit; }
 .subscribe .btn { height: 52px; padding: 0 26px; font-size: 15px; }
+.subscribe .consent { flex: 1 1 100%; display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; line-height: 1.5; color: #CFCDC7; cursor: pointer; }
+.subscribe .consent input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; accent-color: var(--accent); }
 .form-msg { flex-basis: 100%; margin: 4px 0 0; font-size: 14px; color: #CFCDC7; min-height: 1em; }
 
 /* ---------- 푸터 ---------- */

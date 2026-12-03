@@ -87,6 +87,33 @@
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
       var url = form.dataset.url;
+      var api = form.dataset.api;
+      if (api) {
+        var email = form.querySelector('input[name=email]').value.trim();
+        var consent = form.querySelector('input[name=consent]');
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = '이메일 주소를 확인해 주세요.'; return; }
+        if (consent && !consent.checked) { msg.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+        var btn = form.querySelector('button[type=submit]');
+        btn.disabled = true;
+        msg.textContent = '신청하는 중입니다…';
+        fetch(api, { method: 'POST', body: new URLSearchParams({ email: email }) })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            var err = /@ERROR_MSG:([^>]*?)-->/.exec(text || '');
+            if (err) { msg.textContent = err[1].trim(); return; }
+            msg.textContent = '구독 신청이 완료됐어요. 메일함을 확인해 주세요.';
+            form.reset();
+          })
+          .catch(function () {
+            msg.textContent = '바로 신청하지 못했어요. 구독 페이지로 이동합니다.';
+            if (url) window.location.href = url;
+          })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
       if (url) {
         window.location.href = url;
         return;

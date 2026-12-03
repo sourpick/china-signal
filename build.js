@@ -390,10 +390,11 @@ function subscribe() {
     <p class="eyebrow">NEWSLETTER</p>
     <h2>매월 첫째 주,<br>중국 시장의 주요 트렌드와<br>인사이트를 전해드립니다.</h2>
   </div>
-  <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}>
+  <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
     <label class="sr-only" for="email">이메일 주소</label>
     <input id="email" name="email" type="email" placeholder="이메일 주소" required>
     <button class="btn" type="submit">구독하기</button>
+    ${site.newsletterApi ? `<label class="consent"><input type="checkbox" name="consent"> [필수] 뉴스레터 발송을 위한 개인정보(이메일) 수집·이용에 동의합니다. 발송 외 목적으로 쓰지 않으며, 구독 해지 시 즉시 파기합니다.</label>` : ''}
     <p class="form-msg" role="status" aria-live="polite"></p>
   </form>
 </section>`;

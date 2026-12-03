@@ -10,6 +10,7 @@
   "googleVerification": "MAgymZ1iZ_4xg2ieTYHHroKPxcH2zhWD-GDr37mJFmk",
   "naverVerification": "",
   "newsletterUrl": "https://page.stibee.com/subscriptions/530204",
+  "newsletterApi": "https://stibee.com/api/v1.0/lists/aBqixQEhX8wR5OXPAcUHGyegdphfNQ==/public/subscribers",
   "links": [
     {
       "name": "브런치",
