@@ -697,7 +697,7 @@ function brand() {
   const meanings = [
     ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 일어나는 변화와 트렌드를 매달 기록합니다.'],
     ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, 양쪽의 목소리를 듣고 서로의 언어로 연결하는 역할을 합니다.'],
-    ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 뜻도 있습니다. 시장의 변화를 정확히 포착하고 그 안에서 핵심을 짚어낸다는 의미를 담았습니다.'],
+    ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 뜻도 있습니다.<br>시장의 변화를 정확히 포착하고 그 안에서 핵심을 짚어낸다는 의미를 담았습니다.'],
   ];
   const colors = [
     ['Signal Red', '#C8102E', '중국 시장이 보내는 신호의 색. 주목해야 할 정보와 핵심 메시지를 강조합니다.', '#FFFFFF'],
@@ -736,12 +736,12 @@ function brand() {
       <span class="formula__op">+</span>
       <div class="formula__item"><svg viewBox="390 445 500 435" aria-hidden="true">${symPaths(SYM.han, '#141414')}</svg><span>中</span><small>그 목소리가 시작되는 시장</small></div>
       <span class="formula__op">+</span>
-      <div class="formula__item"><svg viewBox="780 180 336 336" aria-hidden="true">${symPaths(SYM.arcs, '#141414')}</svg><span>신호</span><small>변화 속에서 가장 먼저 포착하는 움직임</small></div>
+      <div class="formula__item"><svg viewBox="780 180 336 336" aria-hidden="true">${symPaths(SYM.arcs, '#141414')}</svg><span>신호</span><small>변화 속에서<br>가장 먼저 포착하는 움직임</small></div>
       <span class="formula__op">=</span>
-      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가 의미 있는 신호가 되는 순간</small></div>
+      <div class="formula__item formula__item--result">${symbol({ color: '#C8102E' })}<span>中SIGNAL</span><small>중국 시장의 목소리가<br>의미 있는 신호가 되는 순간</small></div>
     </div>
-    <p class="brand-text">기울어진 말풍선은 세상을 향해 말을 거는 중국 소비자의 목소리를 상징합니다. 그 안에 담긴 中은 목소리가 시작되는 시장을, 오른쪽 위로 뻗어 나가는 곡선은 그 목소리가 하나의 신호가 되어 퍼져 나가는 순간을 표현합니다.</p>
-    <p class="brand-text">중국 시장의 목소리에 귀 기울이고, 그 안에서 변화의 의미와 핵심을 가장 먼저 읽어 낸다는 中SIGNAL의 방향성을 담았습니다.</p>
+    <p class="brand-text">기울어진 말풍선은 세상을 향해 말을 거는 중국 소비자의 목소리를 상징합니다.<br>그 안에 담긴 中은 목소리가 시작되는 시장을,<br>오른쪽 위로 뻗어 나가는 곡선은 그 목소리가 하나의 신호가 되어 퍼져 나가는 순간을 표현합니다.</p>
+    <p class="brand-text">중국 시장의 목소리에 귀 기울이고,<br>그 안에서 변화의 의미와 핵심을 가장 먼저 읽어 낸다는<br>中SIGNAL의 방향성을 담았습니다.</p>
   </section>
 
   <section class="brand-sec">

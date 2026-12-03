@@ -358,17 +358,17 @@ img { max-width: 100%; display: block; }
 .meaning__han { font-family: var(--font-han); font-weight: 900; font-size: 64px; line-height: 1; color: var(--accent); }
 .meaning__py { margin: 12px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .04em; color: var(--muted); }
 .meaning h3 { margin: 6px 0 8px; font-family: var(--font-serif); font-size: 22px; }
-.meaning p:last-child { margin: 0; font-size: 15px; line-height: 1.7; color: #3A3935; }
+.meaning p:last-child { margin: 0; font-size: 15px; line-height: 1.7; color: #3A3935; text-wrap: pretty; }
 .brand-quote { margin: 28px 0 0; font-size: 17px; line-height: 1.8; color: var(--muted); }
 .brand-quote b { color: var(--ink); font-size: clamp(19px, 2.2vw, 24px); font-family: var(--font-serif); }
 .formula { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; background: var(--card); border-radius: 20px; padding: 36px 24px; }
 .formula__item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 180px; text-align: center; }
 .formula__item svg { width: auto; height: 80px; max-width: 120px; }
 .formula__item span { font-weight: 700; font-size: 16px; }
-.formula__item small { font-size: 13px; color: var(--faint); }
+.formula__item small { font-size: 13px; color: var(--faint); text-wrap: balance; }
 .formula__item--result span { color: var(--accent); font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 20px; }
 .formula__op { font-family: var(--font-display); font-weight: 900; font-size: 40px; color: var(--faint); }
-.brand-text { margin: 24px 0 0; max-width: 760px; font-size: 17px; line-height: 1.85; color: #262522; }
+.brand-text { margin: 24px 0 0; max-width: 880px; font-size: 17px; line-height: 1.85; color: #262522; text-wrap: pretty; }
 .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .color__chip { height: 150px; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
 .color__chip b { font-family: var(--font-display); font-size: 18px; }
