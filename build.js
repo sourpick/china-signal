@@ -811,6 +811,7 @@ function sitemap() {
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 }
 
 // ---------- 실행 ----------
