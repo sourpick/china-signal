@@ -735,7 +735,7 @@ function brandSections() {
         <p>${phr(text)}</p>
       </article>`).join('\n      ')}
     </div>
-    <p class="brand-quote">${phr('여기에 SIGNAL을 더하면 / 中SIGNAL의 의미가 완성됩니다.')}<br><b>${phr('"중국 시장의 신호를, / 한가운데에서 읽고, / 정확히 짚어낸다."')}</b></p>
+    <p class="brand-quote">${phr('여기에 SIGNAL을 더하면 / 中SIGNAL의 의미가 완성됩니다.')}<br><b>${phr('“중국 시장의 신호를, / 한가운데에서 읽고, / 정확히 짚어낸다.”')}</b></p>
   </section>
 
   <section class="brand-sec">
