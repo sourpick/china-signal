@@ -291,7 +291,6 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
   <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="${postUrl(pick(issue.cover), root)}" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
-    <a href="${root}archive#type-trend">트렌드</a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily" data-new-key="dailySeen" data-new-latest="${days[0].date}"${active === 'daily' ? ' aria-current="page"' : ''}>데일리<span class="nav-new" hidden>NEW</span></a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>

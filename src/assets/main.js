@@ -94,15 +94,6 @@
     });
     var fromHash = function () {
       var h = location.hash.replace('#', '');
-      // 상단 메뉴: #trend면 '트렌드', 아니면 '아카이브'에 현재 위치 표시
-      var navTrend = document.querySelector('.nav a[href$="archive#trend"]');
-      var navArchive = document.querySelector('.nav a[href$="archive"]');
-      if (navTrend && navArchive) {
-        var isTrend = h === 'type-trend';
-        navTrend.toggleAttribute('aria-current', isTrend);
-        if (isTrend) navTrend.setAttribute('aria-current', 'page');
-        if (isTrend) navArchive.removeAttribute('aria-current'); else navArchive.setAttribute('aria-current', 'page');
-      }
       if (h.indexOf('issue-') === 0) { apply('all'); return; }
       apply(h || 'all');
     };
