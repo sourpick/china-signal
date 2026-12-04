@@ -291,7 +291,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
   <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="${postUrl(pick(issue.cover), root)}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트</a>
-    <a href="${root}archive#trend">트렌드</a>
+    <a href="${root}archive#type-trend">트렌드</a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
@@ -355,7 +355,7 @@ function card(p, root) {
   const thumb = p.image
     ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}</div>`
     : designThumb(p, stat);
-  return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}">
+  return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   ${thumb}
   <div class="card__body">
     <span class="pill">${esc(catLabel(p))}</span>
@@ -367,7 +367,7 @@ function card(p, root) {
 }
 
 function rowCard(p, root, n) {
-  return `<a class="card card--row" href="${postUrl(p, root)}" data-cat="${esc(p.category)}">
+  return `<a class="card card--row" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   <div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}<span class="tile__char">${esc(p.cover || '')}</span></div>
   <div class="card__body">
     <span class="pill">${esc(catLabel(p))}${n ? ` · CASE ${String(n).padStart(2, '0')}` : ''}</span>
@@ -664,7 +664,7 @@ function archive() {
   }).join('\n  ');
   const body = `<main class="wrap">
   <section class="page-title">
-    <h1>ARCHIVE</h1>
+    <h1 data-archive-title>ARCHIVE</h1>
     <p>중국 소비 트렌드와 시장 인사이트, 한국 브랜드의 마케팅 사례를 기록합니다.<br>관심 있는 카테고리에서 확인해 보세요.</br></p>
   </section>
   ${chips(root, { asButtons: true })}

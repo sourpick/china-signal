@@ -44,8 +44,12 @@
   var filters = document.querySelectorAll('[data-filter]');
   if (filters.length) {
     var empty = document.querySelector('[data-empty]');
+    var title = document.querySelector('[data-archive-title]');
     var apply = function (id) {
-      var valid = Array.prototype.some.call(filters, function (b) { return b.dataset.filter === id; });
+      // #type-trend 처럼 글 종류로 거르기 (상단 '트렌드' 메뉴)
+      var type = id.indexOf('type-') === 0 ? id.slice(5) : '';
+      if (title) title.textContent = type ? type.toUpperCase() : 'ARCHIVE';
+      var valid = type || Array.prototype.some.call(filters, function (b) { return b.dataset.filter === id; });
       if (!valid) id = 'all';
       filters.forEach(function (b) {
         var on = b.dataset.filter === id;
@@ -56,7 +60,7 @@
       document.querySelectorAll('[data-issue]').forEach(function (group) {
         var n = 0;
         group.querySelectorAll('[data-cat]').forEach(function (card) {
-          var show = id === 'all' || card.dataset.cat === id;
+          var show = type ? card.dataset.type === type : (id === 'all' || card.dataset.cat === id);
           card.hidden = !show;
           if (show) n++;
         });
@@ -78,7 +82,7 @@
       var navTrend = document.querySelector('.nav a[href$="archive#trend"]');
       var navArchive = document.querySelector('.nav a[href$="archive"]');
       if (navTrend && navArchive) {
-        var isTrend = h === 'trend';
+        var isTrend = h === 'type-trend';
         navTrend.toggleAttribute('aria-current', isTrend);
         if (isTrend) navTrend.setAttribute('aria-current', 'page');
         if (isTrend) navArchive.removeAttribute('aria-current'); else navArchive.setAttribute('aria-current', 'page');
