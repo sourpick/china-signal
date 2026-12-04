@@ -549,7 +549,7 @@ function home() {
 
   <section class="section" id="trend">
     <div class="section-bar">
-      <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 놓치면 안 되는 신호</span></h2>
+      <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 주목할 중국 소비 트렌드</span></h2>
       <a class="more" href="archive">전체 보기 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
     <div class="grid">
