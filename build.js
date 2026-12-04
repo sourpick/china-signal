@@ -792,12 +792,12 @@ function favicon() {
   // 기본 컬러 심볼을 배경 없이 그대로 쓴다
   const mark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="0" y="0" width="200" height="200"');
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${mark}</svg>\n`);
-  // 휴대폰 홈 화면 아이콘 원본(빨강 바탕 + 크림 심볼). PNG는 src/assets/icons/ 에 미리 만들어 둔다
-  const appMark = symbol({ color: '#FFF4E6' }).replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="34" y="34" width="132" height="132"');
-  write('app-icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#C8102E"/>${appMark}</svg>\n`);
+  // 휴대폰 홈 화면 아이콘 원본(흰 바탕 + 기본 심볼). PNG는 src/assets/icons/ 에 미리 만들어 둔다
+  const appMark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="34" y="34" width="132" height="132"');
+  write('app-icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFFFFF"/>${appMark}</svg>\n`);
   write('manifest.webmanifest', JSON.stringify({
     name: site.name, short_name: site.name, description: site.description, lang: 'ko',
-    start_url: './', scope: './', display: 'standalone', background_color: '#F3F2EF', theme_color: '#C8102E',
+    start_url: './', scope: './', display: 'standalone', background_color: '#FFFFFF', theme_color: '#C8102E',
     icons: [
       { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
       { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
