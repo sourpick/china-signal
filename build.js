@@ -270,6 +270,13 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
 <link rel="icon" href="${root}favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="${root}manifest.webmanifest">
+<meta name="theme-color" content="#C8102E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="中SIGNAL">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
 <link rel="stylesheet" href="${root}assets/style.css">
@@ -785,6 +792,17 @@ function favicon() {
   // 기본 컬러 심볼을 배경 없이 그대로 쓴다
   const mark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="0" y="0" width="200" height="200"');
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${mark}</svg>\n`);
+  // 휴대폰 홈 화면 아이콘 원본(빨강 바탕 + 크림 심볼). PNG는 src/assets/icons/ 에 미리 만들어 둔다
+  const appMark = symbol({ color: '#FFF4E6' }).replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="34" y="34" width="132" height="132"');
+  write('app-icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#C8102E"/>${appMark}</svg>\n`);
+  write('manifest.webmanifest', JSON.stringify({
+    name: site.name, short_name: site.name, description: site.description, lang: 'ko',
+    start_url: './', scope: './', display: 'standalone', background_color: '#F3F2EF', theme_color: '#C8102E',
+    icons: [
+      { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+    ],
+  }, null, 2) + '\n');
 }
 
 // ---------- 검색 색인 ----------
