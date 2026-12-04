@@ -293,7 +293,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
     <a href="${postUrl(pick(issue.cover), root)}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트</a>
     <a href="${root}archive#type-trend">트렌드</a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
-    ${days.length ? `<a href="${root}daily"${active === 'daily' ? ' aria-current="page"' : ''}>데일리</a>` : ''}
+    ${days.length ? `<a href="${root}daily" data-daily-latest="${days[0].date}"${active === 'daily' ? ' aria-current="page"' : ''}>데일리<span class="nav-new" hidden>NEW</span></a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
     <a href="${root}about"${active === 'about' ? ' aria-current="page"' : ''}>About</a>
   </nav>

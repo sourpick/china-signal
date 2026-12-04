@@ -44,6 +44,8 @@ img { max-width: 100%; display: block; }
 .logo:hover { color: var(--ink); }
 .nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 500; flex: 1 1 420px; }
 .nav a[aria-current="page"] { color: var(--accent); }
+.nav-new { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; vertical-align: super; }
+.nav-new[hidden] { display: none; }
 .header-actions { display: flex; gap: 10px; align-items: center; }
 .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 .btn { height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: inherit; }

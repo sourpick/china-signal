@@ -40,6 +40,21 @@
     });
   }
 
+  // ---------- 새 데일리 표시: 아직 안 본 데일리가 있으면 메뉴에 NEW ----------
+  document.querySelectorAll('[data-daily-latest]').forEach(function (a) {
+    var latest = a.dataset.dailyLatest, seen = '';
+    try { seen = localStorage.getItem('dailySeen') || ''; } catch (e) {}
+    if (a.getAttribute('aria-current') === 'page') {
+      try { localStorage.setItem('dailySeen', latest); } catch (e) {}
+      return;
+    }
+    // 처음 온 방문자는 오늘(한국 시간) 올라온 데일리일 때만 표시
+    var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    var isNew = seen ? latest > seen : latest === today;
+    var badge = a.querySelector('.nav-new');
+    if (badge && isNew) badge.hidden = false;
+  });
+
   // ---------- 아카이브 카테고리 필터 (#beauty 같은 주소로 바로 열림) ----------
   var filters = document.querySelectorAll('[data-filter]');
   if (filters.length) {
