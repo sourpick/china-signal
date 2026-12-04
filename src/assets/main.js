@@ -40,17 +40,18 @@
     });
   }
 
-  // ---------- 새 데일리 표시: 아직 안 본 데일리가 있으면 메뉴에 NEW ----------
-  document.querySelectorAll('[data-daily-latest]').forEach(function (a) {
-    var latest = a.dataset.dailyLatest, seen = '';
-    try { seen = localStorage.getItem('dailySeen') || ''; } catch (e) {}
-    if (a.getAttribute('aria-current') === 'page') {
-      try { localStorage.setItem('dailySeen', latest); } catch (e) {}
+  // ---------- 새 글 표시: 안 본 데일리·월간 리포트가 있으면 메뉴에 NEW ----------
+  // 처음 온 방문자는 오늘(데일리)·이번 달(월간호, 한국 시간) 것일 때만 표시
+  var kstToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  document.querySelectorAll('[data-new-key]').forEach(function (a) {
+    var key = a.dataset.newKey, latest = a.dataset.newLatest, seen = '';
+    try { seen = localStorage.getItem(key) || ''; } catch (e) {}
+    var here = a.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '');
+    if (here) {
+      try { localStorage.setItem(key, latest); } catch (e) {}
       return;
     }
-    // 처음 온 방문자는 오늘(한국 시간) 올라온 데일리일 때만 표시
-    var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-    var isNew = seen ? latest > seen : latest === today;
+    var isNew = seen ? latest > seen : latest === kstToday.slice(0, latest.length);
     var badge = a.querySelector('.nav-new');
     if (badge && isNew) badge.hidden = false;
   });
