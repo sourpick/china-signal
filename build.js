@@ -393,7 +393,7 @@ function subscribe() {
   <span class="subscribe__char" aria-hidden="true">信号</span>
   <div>
     <p class="eyebrow">NEWSLETTER</p>
-    <h2>매월 초,<br>중국 시장의 주요 트렌드와<br>인사이트를 전해드립니다.</h2>
+    <h2>매월 초,<br>이달의 중국 소비 신호를<br>메일로 받아 보세요.</h2>
   </div>
   <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
     <label class="sr-only" for="email">이메일 주소</label>
@@ -664,7 +664,7 @@ function archive() {
   const body = `<main class="wrap">
   <section class="page-title">
     <h1 data-archive-title>ARCHIVE</h1>
-    <p>중국 소비 트렌드와 시장 인사이트, 한국 브랜드의 마케팅 사례를 기록합니다.<br>관심 있는 카테고리에서 확인해 보세요.</br></p>
+    <p>지금까지 발행한 모든 글을 모았습니다.<br>관심 있는 카테고리를 골라 보세요.</p>
   </section>
   ${chips(root, { asButtons: true })}
   ${groups}
