@@ -467,7 +467,7 @@ function dailyPage() {
   const body = `<main class="wrap">
   <section class="page-title">
     <h1>DAILY</h1>
-    <p>매일 오전 8시에 올라오는 중국 경제·소비·플랫폼·브랜드 뉴스입니다. 정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
+    <p>매일 오전 8시에 올라오는 중국 경제·소비·플랫폼·브랜드 뉴스입니다.<br>정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
   </section>
   ${days.map((d) => `<section class="section daily daily--page" id="d-${esc(d.date)}">
     <div class="daily__head"><h2><span class="en">${esc(d.date.replace(/-/g, '.'))}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
