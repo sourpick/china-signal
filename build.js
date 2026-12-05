@@ -537,6 +537,32 @@ function chinaBuzz() {
   </section>`;
 }
 
+// ---------- KOREA NOW: 중국 독자가 궁금해할 한국 소식 (issues/*.json 의 korea, 비어 있으면 숨김) ----------
+function koreaNow() {
+  const items = issue.korea || [];
+  if (!items.length) return '';
+  items.forEach((k, i) => {
+    ['tag', 'title', 'text', 'source', 'url'].forEach((f) => {
+      if (!k[f]) throw new Error(`issues/${issue.id}.json 의 korea[${i}]: '${f}' 가 비어 있습니다`);
+    });
+  });
+  return `<section class="section" id="korea">
+    <div class="section-rule">
+      <h2>KOREA NOW</h2>
+      <p>${esc(issue.label)} 지금 한국에서 뜨는 것</p>
+    </div>
+    <ol class="korea">
+      ${items.map((k) => `<li class="korea__item">
+        <span class="pill pill--soft">${esc(k.tag)}</span>
+        ${k.value ? `<b class="korea__value">${esc(k.value)}</b>` : ''}
+        <h3>${esc(k.title)}</h3>
+        <p>${esc(k.text)}</p>
+        <p class="source">출처: <a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.source)}</a></p>
+      </li>`).join('\n      ')}
+    </ol>
+  </section>`;
+}
+
 function buzzGroups(items) {
   const kr = items.filter((b) => b.origin === 'kr');
   if (!kr.length) return [[items, '', '']];
@@ -713,6 +739,7 @@ function home() {
   ${newsBrief()}
 
   ${chinaBuzz()}
+  ${koreaNow()}
 
   <section class="section split">
     <div class="split__main">
