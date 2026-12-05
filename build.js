@@ -258,7 +258,7 @@ const tileStyle = (p) => {
   const fg = p.coverFg || 'var(--cream)';
   return `--tile-bg:${esc(bg)};--tile-fg:${esc(fg)}`;
 };
-const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}images/${esc(p.image)}" alt="">` : '');
+const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}images/${esc(p.image)}" alt="" loading="lazy" decoding="async">` : '');
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
@@ -488,7 +488,7 @@ function dailyHome(root) {
       <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국·한국 경제 뉴스</span></h2>
       <a class="more" href="${root}daily">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
-    ${dailyList(d)}
+    ${dailyList({ ...d, items: [...d.items.filter((n) => n.origin !== 'kr').slice(0, 2), ...d.items.filter((n) => n.origin === 'kr').slice(0, 2)] })}
   </section>`;
 }
 // 데일리 달력: 월별 표를 모두 만들고, main.js가 한 달씩 보여 준다. 뉴스가 있는 날만 누를 수 있다
@@ -547,7 +547,7 @@ function chinaBuzz() {
   });
   return `<section class="section" id="buzz">
     <div class="section-rule">
-      <h2>CHINA BUZZ</h2>
+      <h2>BUZZ WORDS</h2>
       <p>${esc(issue.label)} ${(issue.buzz || []).some((b) => b.origin === 'kr') ? '중국과 한국에서 화제가 된 말' : '중국 온라인에서 화제가 된 말'}</p>
     </div>
     ${buzzGroups(items).map(([list, ko, en]) => `${en ? `<h3 class="news__group"><span>${en}</span>${ko}</h3>` : ''}
@@ -769,7 +769,7 @@ function home() {
   <section class="section" id="case">
     <div class="section-rule">
       <h2>K-BRAND CASE</h2>
-      <p>한국 브랜드는 중국에서 어떻게 움직이고 있나</p>
+      <p>한국 브랜드는 중국과 한국에서 어떻게 움직이고 있나</p>
     </div>
     <a class="feature-case" href="${postUrl(fc, root)}">
       <div class="tile feature-case__img${tileClass(fc)}" style="${tileStyle(fc)}" aria-hidden="true">
