@@ -551,7 +551,7 @@ function koreaNow() {
       <h2>KOREA NOW</h2>
       <p>${esc(issue.label)} 지금 한국에서 뜨는 것</p>
     </div>
-    <ol class="korea">
+    <ol class="korea${items.length > 3 ? ' is-collapsed' : ''}" id="korea-list">
       ${items.map((k) => `<li class="korea__item">
         <span class="pill pill--soft">${esc(k.tag)}</span>
         ${k.value ? `<b class="korea__value">${esc(k.value)}</b>` : ''}
@@ -561,6 +561,7 @@ function koreaNow() {
         <p class="source">출처: <a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.source)}</a></p>
       </li>`).join('\n      ')}
     </ol>
+    ${items.length > 3 ? `<button type="button" class="korea__more" aria-controls="korea-list" aria-expanded="false" data-korea-more><span class="korea__open">더보기 (${items.length - 3})</span><span class="korea__close">접기</span></button>` : ''}
   </section>`;
 }
 
@@ -598,7 +599,8 @@ function i18nText(text, dict, lang, miss) {
   let out = dict.get(unesc(t));
   if (!out) {
     let m;
-    if ((m = /^출처:\s*(.+)$/.exec(unesc(t)))) {
+    if ((m = /^더보기 \((\d+)\)$/.exec(t))) out = (lang.idx === 0 ? '查看更多 (' : 'Show more (') + m[1] + ')';
+    else if ((m = /^출처:\s*(.+)$/.exec(unesc(t)))) {
       const src = dict.get(m[1]) || m[1].replace(/\s*\(([^)]*?)\s*전재\)/, lang.idx === 0 ? '（$1转载）' : ' (via $1)').replace('전재', lang.idx === 0 ? '转载' : 'via');
       out = (lang.idx === 0 ? '来源：' : 'Source: ') + src;
     } else if ((m = /^\((.)\)$/.exec(t)) && WEEK[m[1]]) out = `(${WEEK[m[1]][lang.idx]})`;

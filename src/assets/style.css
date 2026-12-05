@@ -471,3 +471,10 @@ html:lang(zh-CN) body { word-break: normal; }
 }
 .korea__item .insight { align-self: stretch; }
 .lens__grid { margin-bottom: 28px; }
+
+.korea.is-collapsed .korea__item:nth-child(n+4) { display: none; }
+.korea__more { display: block; margin: 20px auto 0; padding: 12px 28px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.korea__more:hover { background: var(--ink); color: var(--paper); }
+.korea__more .korea__close { display: none; }
+.korea__more[aria-expanded="true"] .korea__open { display: none; }
+.korea__more[aria-expanded="true"] .korea__close { display: inline; }

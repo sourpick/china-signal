@@ -140,6 +140,16 @@
     fromHash();
   }
 
+  // ---------- KOREA NOW 더보기 ----------
+  document.querySelectorAll('[data-korea-more]').forEach(function (btn) {
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.addEventListener('click', function () {
+      var open = list.classList.toggle('is-collapsed') === false;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) list.scrollIntoView({ block: 'nearest' });
+    });
+  });
+
   // ---------- 구독 폼 ----------
   document.querySelectorAll('[data-subscribe]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
