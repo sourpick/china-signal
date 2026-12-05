@@ -423,8 +423,9 @@ function newsBrief() {
       <h2>NEWS BRIEF</h2>
       <p>${esc(issue.label)} 중국 소비와 한국 브랜드에 영향을 준 뉴스</p>
     </div>
+    ${newsGroups(items).map(([list, ko, en]) => `${en ? `<h3 class="news__group"><span>${en}</span>${ko}</h3>` : ''}
     <ol class="news">
-      ${items.map((n) => `<li class="news__item">
+      ${list.map((n) => `<li class="news__item">
         <span class="news__meta"><span class="pill pill--soft">${esc(n.field)}</span><time>${esc(n.date)}</time></span>
         <div class="news__body">
           <h3>${esc(n.title)}</h3>
@@ -433,7 +434,15 @@ function newsBrief() {
         </div>
       </li>`).join('\n      ')}
     </ol>
+`).join('\n    ')}
   </section>`;
+}
+
+// origin: 'cn'(중국 보도, 기본) / 'kr'(한국 보도). 한국 보도가 있을 때만 둘로 나눈다
+function newsGroups(items) {
+  const kr = items.filter((n) => n.origin === 'kr');
+  if (!kr.length) return [[items, '', '']];
+  return [[items.filter((n) => n.origin !== 'kr'), '중국 보도', 'CHINA'], [kr, '한국 보도', 'KOREA']].filter(([l]) => l.length);
 }
 
 // ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
