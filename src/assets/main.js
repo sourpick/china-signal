@@ -165,8 +165,26 @@
         m.querySelector('[data-cal-step="1"]').disabled = j === months.length - 1;
       });
     };
+    var pager = document.querySelector('[data-pager]');
+    var PER = 5, page = 1;
+    var renderPager = function (date) {
+      var n = Math.ceil(days.length / PER);
+      if (date || n < 2) { pager.innerHTML = ''; return; }
+      var h = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹</button>';
+      for (var i = 1; i <= n; i++) h += '<button type="button" data-page="' + i + '"' + (i === page ? ' class="is-active" aria-current="page"' : '') + '>' + i + '</button>';
+      h += '<button type="button" data-page="' + (page + 1) + '"' + (page === n ? ' disabled' : '') + ' aria-label="Next page">›</button>';
+      pager.innerHTML = h;
+    };
+    if (pager) pager.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-page]');
+      if (!b || b.disabled) return;
+      page = Number(b.dataset.page);
+      pick('');
+      document.querySelector('.page-title').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     var pick = function (date) {
-      days.forEach(function (d) { d.hidden = date && d.id !== 'd-' + date; });
+      days.forEach(function (d, i) { d.hidden = date ? d.id !== 'd-' + date : Math.floor(i / PER) !== page - 1; });
+      if (pager) renderPager(date);
       cal.querySelectorAll('[data-cal-day]').forEach(function (a) { a.classList.toggle('is-active', a.dataset.calDay === date); });
       allBtn.hidden = !date;
     };
@@ -183,6 +201,7 @@
         return;
       }
       if (e.target.closest('[data-cal-all]')) {
+        page = 1;
         pick('');
         try { history.replaceState(null, '', location.pathname); } catch (err) {}
       }
@@ -191,7 +210,7 @@
     if (h && document.getElementById('d-' + h[1])) {
       months.forEach(function (m, j) { if (m.dataset.calMonth === h[1].slice(0, 7)) cur = j; });
       pick(h[1]);
-    }
+    } else pick('');
     showMonth(cur);
   }
 

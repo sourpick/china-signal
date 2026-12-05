@@ -528,6 +528,7 @@ function dailyPage() {
     <div class="daily__head"><h2><span class="en">${esc(d.date.replace(/-/g, '.'))}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
     ${dailyList(d)}
   </section>`).join('\n  ')}
+  <nav class="pager" data-pager aria-label="Pages"></nav>
 </main>`;
   write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스와 마케터의 시선', root, active: 'daily', body }));
 }
