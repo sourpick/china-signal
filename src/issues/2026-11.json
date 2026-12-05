@@ -8,26 +8,112 @@
     "post": "xhs-search"
   },
   "cover": "yueji",
-  "heroSide": ["xhs-search", "douyin-shift"],
-  "trending": ["rational-consumption", "local-beauty", "xhs-search"],
+  "heroSide": [
+    "xhs-search",
+    "douyin-shift"
+  ],
+  "trending": [
+    "rational-consumption",
+    "local-beauty",
+    "xhs-search"
+  ],
   "featureCase": "kfashion-wanghong",
-  "cases": ["cu-xiaohongshu", "inbound-mz"],
+  "cases": [
+    "cu-xiaohongshu",
+    "inbound-mz",
+    "national-day-korea"
+  ],
   "numbers": [
-    { "value": "90%+", "text": "감정적 소비의 가치를 인정하는 중국 젊은 소비자 비율. 실제 지불 의향은 약 60%.", "source": "중국중앙인민라디오(VML 인용)" },
-    { "value": "2.3조 위안", "text": "2024년 중국 '정서 경제' 시장 규모.", "source": "iiMedia Research" },
-    { "value": "33.9%", "text": "'소비를 늘리겠다'는 응답. 2023년 56.3%에서 3년 연속 하락.", "source": "DT상업관찰(이코노미스트 인용)" },
-    { "value": "+8%p", "text": "지난 1년간 새 브랜드를 시도한 Z세대 비중 증가폭(2021년 대비). 절반 이상이 새 브랜드를 탐색.", "source": "Accenture, 2026.05" }
+    {
+      "value": "90%+",
+      "text": "감정적 소비의 가치를 인정하는 중국 젊은 소비자 비율. 실제 지불 의향은 약 60%.",
+      "source": "중국중앙인민라디오(VML 인용)"
+    },
+    {
+      "value": "2.3조 위안",
+      "text": "2024년 중국 '정서 경제' 시장 규모.",
+      "source": "iiMedia Research"
+    },
+    {
+      "value": "33.9%",
+      "text": "'소비를 늘리겠다'는 응답. 2023년 56.3%에서 3년 연속 하락.",
+      "source": "DT상업관찰(이코노미스트 인용)"
+    },
+    {
+      "value": "+8%p",
+      "text": "지난 1년간 새 브랜드를 시도한 Z세대 비중 증가폭(2021년 대비). 절반 이상이 새 브랜드를 탐색.",
+      "source": "Accenture, 2026.05"
+    }
   ],
   "news": [
-    { "date": "11.16", "field": "경제지표", "title": "10월 소매판매 0.4% 증가에 그쳐 — 국경절 연휴가 있었는데도 최근 몇 달 중 가장 약한 흐름", "view": "[작성 필요]", "source": "FMT(국가통계국 발표 인용)", "url": "https://www.freemalaysiatoday.com/category/business/2026/11/16/china-retail-sales-growth-slows-in-october" },
-    { "date": "11.09", "field": "경제지표", "title": "10월 소비자물가 0.7% 상승, 전월 대비는 보합 — 근원물가는 0.8%", "view": "[작성 필요]", "source": "CGTN", "url": "https://news.cgtn.com/news/2026-11-09/China-s-October-CPI-up-0-7-PPI-rises-5-7--1RVFvJks2Fa/p.html" },
-    { "date": "11.11", "field": "플랫폼", "title": "올해 광군제, 할인 폭보다 AI 쇼핑 도우미와 신제품 출시로 경쟁의 무게가 옮겨 가", "view": "[작성 필요]", "source": "WWD", "url": "https://wwd.com/business-news/retail/china-singles-day-2026-trends-ai-livestream-innovation-1239412549/" },
-    { "date": "11.11", "field": "플랫폼", "title": "광군제 뷰티 시장 8.2% 성장 — K뷰티는 티몰·더우인 상위권 밖, 콰이쇼우에서만 더후·설화수가 1·2위", "view": "[작성 필요]", "source": "뷰티경제", "url": "https://www.thebk.co.kr/news/articleView.html?idxno=312803" },
-    { "date": "11.08", "field": "정책", "title": "보조금·이자 지원 위주의 소비 부양책은 효과가 오래가기 어렵다는 분석 — 신용카드 할부 이자 지원은 12월 말 종료 예정", "view": "[작성 필요]", "source": "East Asia Forum", "url": "https://eastasiaforum.org/2026/11/08/chinas-consumption-problem-wont-be-solved-in-instalments/" }
+    {
+      "date": "11.16",
+      "field": "경제지표",
+      "title": "10월 소매판매 0.4% 증가에 그쳐 — 국경절 연휴가 있었는데도 최근 몇 달 중 가장 약한 흐름",
+      "view": "[작성 필요]",
+      "source": "FMT(국가통계국 발표 인용)",
+      "url": "https://www.freemalaysiatoday.com/category/business/2026/11/16/china-retail-sales-growth-slows-in-october"
+    },
+    {
+      "date": "11.09",
+      "field": "경제지표",
+      "title": "10월 소비자물가 0.7% 상승, 전월 대비는 보합 — 근원물가는 0.8%",
+      "view": "[작성 필요]",
+      "source": "CGTN",
+      "url": "https://news.cgtn.com/news/2026-11-09/China-s-October-CPI-up-0-7-PPI-rises-5-7--1RVFvJks2Fa/p.html"
+    },
+    {
+      "date": "11.11",
+      "field": "플랫폼",
+      "title": "올해 광군제, 할인 폭보다 AI 쇼핑 도우미와 신제품 출시로 경쟁의 무게가 옮겨 가",
+      "view": "[작성 필요]",
+      "source": "WWD",
+      "url": "https://wwd.com/business-news/retail/china-singles-day-2026-trends-ai-livestream-innovation-1239412549/"
+    },
+    {
+      "date": "11.11",
+      "field": "플랫폼",
+      "title": "광군제 뷰티 시장 8.2% 성장 — K뷰티는 티몰·더우인 상위권 밖, 콰이쇼우에서만 더후·설화수가 1·2위",
+      "view": "[작성 필요]",
+      "source": "뷰티경제",
+      "url": "https://www.thebk.co.kr/news/articleView.html?idxno=312803"
+    },
+    {
+      "date": "11.08",
+      "field": "정책",
+      "title": "보조금·이자 지원 위주의 소비 부양책은 효과가 오래가기 어렵다는 분석 — 신용카드 할부 이자 지원은 12월 말 종료 예정",
+      "view": "[작성 필요]",
+      "source": "East Asia Forum",
+      "url": "https://eastasiaforum.org/2026/11/08/chinas-consumption-problem-wont-be-solved-in-instalments/"
+    }
   ],
   "buzz": [
-    { "platform": "광군제 화제어", "keyword": "囤Token", "ko": "AI 토큰(사용권)을 쟁여 두다", "why": "올해 광군제에서 처음 AI 서비스 사용권 패키지가 팔리며 생긴 말. 물건 대신 서비스를 미리 사 두는 소비를 상징한다.", "view": "[작성 필요]", "source": "신화통신", "url": "https://www.news.cn/fortune/20261113/4d493592ce2c4ae6b10a1e4c2c7ab047/c.html" },
-    { "platform": "광군제 화제어", "keyword": "囤服务", "ko": "서비스를 쟁여 두다", "why": "‘물건 쟁이기(囤货)’에서 방문 서비스·체험 상품을 미리 사 두는 쪽으로 옮겨 갔다는 올해 광군제 흐름.", "view": "[작성 필요]", "source": "21세기경제보도", "url": "https://m.21jingji.com/article/20261114/herald/844883a070dba3a08a8f27296f1c5c3d.html" },
-    { "platform": "웨이보", "keyword": "十几万一整套的家电卖爆了", "ko": "십수만 위안짜리 가전 풀세트가 불티나게 팔렸다", "why": "광군제 기간 웨이보 화제. 가전을 하나씩 사기보다 집 전체를 한 번에 꾸미는 ‘생활 솔루션’ 구매가 늘었다.", "view": "[작성 필요]", "source": "시나 가전 핫이슈(웨이보 화제 인용)", "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908umew.html" }
+    {
+      "platform": "광군제 화제어",
+      "keyword": "囤Token",
+      "ko": "AI 토큰(사용권)을 쟁여 두다",
+      "why": "올해 광군제에서 처음 AI 서비스 사용권 패키지가 팔리며 생긴 말. 물건 대신 서비스를 미리 사 두는 소비를 상징한다.",
+      "view": "[작성 필요]",
+      "source": "신화통신",
+      "url": "https://www.news.cn/fortune/20261113/4d493592ce2c4ae6b10a1e4c2c7ab047/c.html"
+    },
+    {
+      "platform": "광군제 화제어",
+      "keyword": "囤服务",
+      "ko": "서비스를 쟁여 두다",
+      "why": "‘물건 쟁이기(囤货)’에서 방문 서비스·체험 상품을 미리 사 두는 쪽으로 옮겨 갔다는 올해 광군제 흐름.",
+      "view": "[작성 필요]",
+      "source": "21세기경제보도",
+      "url": "https://m.21jingji.com/article/20261114/herald/844883a070dba3a08a8f27296f1c5c3d.html"
+    },
+    {
+      "platform": "웨이보",
+      "keyword": "十几万一整套的家电卖爆了",
+      "ko": "십수만 위안짜리 가전 풀세트가 불티나게 팔렸다",
+      "why": "광군제 기간 웨이보 화제. 가전을 하나씩 사기보다 집 전체를 한 번에 꾸미는 ‘생활 솔루션’ 구매가 늘었다.",
+      "view": "[작성 필요]",
+      "source": "시나 가전 핫이슈(웨이보 화제 인용)",
+      "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908umew.html"
+    }
   ]
 }
