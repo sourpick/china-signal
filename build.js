@@ -662,6 +662,29 @@ function i18nPages() {
   }
 }
 
+// ---------- BRAND LENS: 어디서 본 어느 나라 브랜드인가 (issues/*.json 의 lens) ----------
+const LENS = [
+  ['krkr', 'KOREA × K-BRAND', '한국에서 본 한국 브랜드'],
+  ['cnkr', 'CHINA × K-BRAND', '중국에서 본 한국 브랜드'],
+  ['cncn', 'CHINA × C-BRAND', '중국에서 본 중국 브랜드'],
+  ['krcn', 'KOREA × C-BRAND', '한국에서 본 중국 브랜드'],
+];
+function brandLens(root) {
+  const lens = issue.lens || {};
+  const groups = LENS.map(([k, en, ko]) => [en, ko, (lens[k] || []).map(pick)]).filter(([, , l]) => l.length);
+  if (!groups.length) return '';
+  return `<section class="section" id="lens">
+    <div class="section-rule">
+      <h2>BRAND LENS</h2>
+      <p>한국과 중국, 어디서 본 어느 나라 브랜드인가</p>
+    </div>
+    ${groups.map(([en, ko, list]) => `<h3 class="news__group"><span>${en}</span>${ko}</h3>
+    <div class="grid lens__grid">
+      ${list.map((p) => card(p, root)).join('\n      ')}
+    </div>`).join('\n    ')}
+  </section>`;
+}
+
 // ---------- 홈 ----------
 function home() {
   const root = '';
@@ -737,6 +760,8 @@ function home() {
     </div>
   </section>
 
+  ${brandLens(root)}
+
   ${newsBrief()}
 
   ${chinaBuzz()}
@@ -776,7 +801,7 @@ function postPage(p) {
   const root = '../';
   const sameIssue = posts.filter((x) => x.issue === p.issue && x.slug !== p.slug).slice(0, 4);
   const iss = issues.find((i) => i.id === p.issue);
-  const typeLabel = { report: 'COVER STORY', trend: 'TREND', case: 'K-BRAND CASE' }[p.type] || p.type.toUpperCase();
+  const typeLabel = { report: 'COVER STORY', trend: 'TREND', case: 'K-BRAND CASE', brand: 'BRAND LENS' }[p.type] || p.type.toUpperCase();
   const body = `<main class="wrap">
   <section class="post-head">
     <p class="crumbs"><a href="${root || './'}">홈</a> / <a href="${root}archive#${esc(p.category)}">${esc(catLabel(p))}</a> / ${esc(iss ? iss.label : p.issue)}</p>

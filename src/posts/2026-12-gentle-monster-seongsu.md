@@ -3,6 +3,7 @@ title: 젠틀몬스터, 중국 매출 1,315억 원과 성수 매장 사이
 slug: gentle-monster-seongsu
 issue: 2026-12
 type: case
+lens: krkr
 category: fashion
 date: 2026-12-05
 read: 3

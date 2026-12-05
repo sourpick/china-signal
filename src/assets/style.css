@@ -470,3 +470,4 @@ html:lang(zh-CN) body { word-break: normal; }
   .lang { order: 5; align-self: flex-start; padding-bottom: 14px; margin-top: 1px; }
 }
 .korea__item .insight { align-self: stretch; }
+.lens__grid { margin-bottom: 28px; }
