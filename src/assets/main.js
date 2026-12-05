@@ -8,6 +8,8 @@
   var input = document.getElementById('search-input');
   var results = document.querySelector('[data-search-results]');
   var index = window.SEARCH_INDEX || [];
+  var lang = (document.documentElement.lang || 'ko').slice(0, 2);
+  var langDir = lang === 'zh' || lang === 'en' ? lang + '/' : '';
 
   function escapeHTML(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -23,9 +25,9 @@
     }).slice(0, 8);
     results.innerHTML = hits.length
       ? hits.map(function (p) {
-          return '<li><a href="' + root + p.u + '">' + escapeHTML(p.t) + '<small>' + escapeHTML(p.c) + ' · ' + escapeHTML(p.i) + '</small></a></li>';
+          return '<li><a href="' + root + (/^posts\//.test(p.u) ? langDir : '') + p.u + '">' + escapeHTML(p.t) + '<small>' + escapeHTML(p.c) + ' · ' + escapeHTML(p.i) + '</small></a></li>';
         }).join('')
-      : '<li><a>검색 결과가 없습니다.</a></li>';
+      : '<li><a>' + ({ zh: '没有搜索结果。', en: 'No results.' }[lang] || '검색 결과가 없습니다.') + '</a></li>';
   }
 
   if (toggle && panel) {

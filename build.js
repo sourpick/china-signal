@@ -546,14 +546,17 @@ function buzzGroups(items) {
 // ---------- 다국어 페이지 (zh/, en/): 한국어 페이지를 만든 뒤 번역 사전으로 바꿔 쓴다 ----------
 // 사전: src/i18n/strings.json ("한국어": ["中文", "English"]), 데일리는 각 항목의 zh/en 필드.
 const LANGS = [{ code: 'zh', html: 'zh-CN', idx: 0, label: '中文' }, { code: 'en', html: 'en', idx: 1, label: 'EN' }];
-const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily' };
+const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
+const i18nAllPages = () => ({ ...I18N_PAGES, ...Object.fromEntries(posts.map((p) => [`posts/${p.slug}.html`, `posts/${p.slug}`])) });
 const WEEK = { '일': ['周日', 'Sun'], '월': ['周一', 'Mon'], '화': ['周二', 'Tue'], '수': ['周三', 'Wed'], '목': ['周四', 'Thu'], '금': ['周五', 'Fri'], '토': ['周六', 'Sat'] };
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function i18nDict(lang) {
   const file = path.join(SRC, 'i18n', 'strings.json');
   const raw = fs.existsSync(file) ? readJSON(file) : {};
   const dict = new Map();
-  for (const [k, v] of Object.entries(raw)) if (Array.isArray(v) && v[lang.idx]) dict.set(k, v[lang.idx]);
+  const dir = path.join(SRC, 'i18n', 'posts');
+  const extra = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => readJSON(path.join(dir, f))) : [];
+  for (const obj of [raw, ...extra]) for (const [k, v] of Object.entries(obj)) if (Array.isArray(v) && v[lang.idx]) dict.set(k, v[lang.idx]);
   days.forEach((d) => d.items.forEach((n) => {
     const t = n[lang.code];
     if (!t) return;
@@ -577,52 +580,53 @@ function i18nText(text, dict, lang, miss) {
   return text.replace(t, esc(out));
 }
 function i18nPages() {
-  const LOCAL = new Set(['', './', 'about', 'daily']);
-  const switcher = (cur, page) => `<nav class="lang" aria-label="Language">${[['ko', 'KO'], ...LANGS.map((l) => [l.code, l.label])].map(([c, label]) => {
-    const href = (cur === 'ko' ? '' : '../') + (c === 'ko' ? '' : c + '/') + (page || '');
+  const PAGES = i18nAllPages();
+  const SITE_PATHS = new Set(Object.values(PAGES));
+  // page: 사이트 경로('' / 'about' / 'posts/x'), depth: 한국어 페이지의 폴더 깊이
+  const switcher = (cur, page, depth) => `<nav class="lang" aria-label="Language">${[['ko', 'KO'], ...LANGS.map((l) => [l.code, l.label])].map(([c, label]) => {
+    const up = '../'.repeat(depth + (cur === 'ko' ? 0 : 1));
+    const href = up + (c === 'ko' ? '' : c + '/') + page;
     return `<a href="${href || './'}" hreflang="${c}"${c === cur ? ' aria-current="true"' : ''}>${label}</a>`;
   }).join('')}</nav>`;
-  // 한국어 페이지 전체에 언어 선택 넣기 (번역 페이지가 없는 글·아카이브는 번역 홈으로)
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
+  // 한국어 페이지 전체에 언어 선택 넣기
   for (const file of walk(OUT)) {
     const rel = path.relative(OUT, file).split(path.sep).join('/');
-    if (rel === 'brand.html') continue;
-    const depth = rel.split('/').length - 1;
-    const up = '../'.repeat(depth);
-    const page = I18N_PAGES[rel];
+    if (rel === 'brand.html' || PAGES[rel] === undefined) continue;
+    const page = PAGES[rel], depth = rel.split('/').length - 1;
     let html = fs.readFileSync(file, 'utf8');
-    const sw = page !== undefined ? switcher('ko', page) : switcher('ko', '').replace(/href="(zh|en)\/"/g, (m0, c) => `href="${up}${c}/"`).replace('href="./"', `href="${up}${rel}"`.replace(/\.html"$/, '"'));
-    html = html.replace('<div class="header-actions">', `<div class="header-actions">\n    ${sw}`);
-    if (page !== undefined) {
-      const alt = ['ko', ...LANGS.map((l) => l.code)].map((c) => `<link rel="alternate" hreflang="${c === 'zh' ? 'zh-CN' : c}" href="${site.url || ''}${c === 'ko' ? '' : c + '/'}${page}">`).join('\n');
-      html = html.replace('</head>', `${alt}\n</head>`);
-    }
+    html = html.replace('<div class="header-actions">', `<div class="header-actions">\n    ${switcher('ko', page, depth)}`);
+    const alt = ['ko', ...LANGS.map((l) => l.code)].map((c) => `<link rel="alternate" hreflang="${c === 'zh' ? 'zh-CN' : c}" href="${site.url || ''}${c === 'ko' ? '' : c + '/'}${page}">`).join('\n');
+    html = html.replace('</head>', `${alt}\n</head>`);
     fs.writeFileSync(file, html);
   }
   for (const lang of LANGS) {
     const dict = i18nDict(lang);
     const miss = new Set();
-    for (const [rel, page] of Object.entries(I18N_PAGES)) {
+    for (const [rel, page] of Object.entries(PAGES)) {
+      const depth = rel.split('/').length - 1;
+      const dir = path.posix.dirname(rel);
       let html = fs.readFileSync(path.join(OUT, rel), 'utf8');
       html = html.replace('<html lang="ko">', `<html lang="${lang.html}">`);
-      html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, switcher(lang.code, page));
-      html = html.replace(/window\.SITE_ROOT = "";/, 'window.SITE_ROOT = "../";');
-      // 주소: 번역 페이지끼리는 그대로, 나머지는 한국어 페이지로
+      html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, '<!--LANGNAV-->');
+      html = html.replace(/window\.SITE_ROOT = "([^"]*)";/, (m0, r) => `window.SITE_ROOT = "../${r}";`);
+      // 주소: 번역 페이지로 가는 링크는 같은 언어 안에서, 나머지(이미지·CSS 등)는 한 단계 위 원본으로
       html = html.replace(/\b(href|src)="([^"]*)"/g, (m0, attr, url) => {
-        if (/^(https?:|mailto:|data:|#|\/|\.\.\/)/.test(url)) return m0;
-        const base = url.split('#')[0];
-        if (attr === 'href' && LOCAL.has(base)) return m0;
+        if (/^(https?:|mailto:|data:|#|\/)/.test(url)) return m0;
+        const [base] = url.split('#');
+        const target = path.posix.normalize(path.posix.join(dir, base || '.')).replace(/\.html$/, '').replace(/^\.$/, '').replace(/\/$/, '');
+        if (attr === 'href' && SITE_PATHS.has(target)) return m0;
         return `${attr}="../${url}"`;
       });
-      html = html.replace(/(<link rel="canonical" href="[^"]*?)(chinasignal\.kr\/)([^"]*)"/, `$1$2${lang.code}/$3"`).replace(/(<meta property="og:url" content="[^"]*?chinasignal\.kr\/)([^"]*)"/, `$1${lang.code}/$2"`);
-      // 텍스트·속성 번역 (script/style 제외)
+      html = html.replace(/(<link rel="canonical" href="[^"]*?chinasignal\.kr\/)([^"]*)"/, `$1${lang.code}/$2"`).replace(/(<meta property="og:url" content="[^"]*?chinasignal\.kr\/)([^"]*)"/, `$1${lang.code}/$2"`);
       html = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/).map((part, i) => {
         if (i % 2) return part;
         return part
           .replace(/>([^<]+)</g, (m0, t) => '>' + i18nText(t, dict, lang, miss) + '<')
-          .replace(/\b(placeholder|aria-label|content|alt)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
+          .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
-      const note = lang.idx === 0 ? '本页为翻译版。文章正文和部分内容为韩文。' : 'This is a translated page. Full articles and some content are in Korean.';
+      html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
+      const note = lang.idx === 0 ? '本页由韩文原文翻译。' : 'Translated from the Korean original.';
       html = html.replace(/(<main[^>]*>)/, `$1\n<p class="i18n-note">${note}</p>`);
       write(`${lang.code}/${rel}`, html);
     }
@@ -980,7 +984,7 @@ function sitemap() {
     { loc: base + 'about', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
-    ...['zh', 'en'].flatMap((c) => ['', 'about', ...(days.length ? ['daily'] : [])].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
+    ...['zh', 'en'].flatMap((c) => ['', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
