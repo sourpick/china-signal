@@ -13,7 +13,7 @@ stats: 55% | 명동점 매출 중 외국인 비중 (2025년) ;; 19% | 외국인 
 source: 머니투데이 2026.03.11
 keywords: 基础款 베이직 패션, 韩国平价服饰 한국 가성비 패션, 明洞 명동
 image: musinsa-seoul-china.jpg
-imageCredit: 사진 [Noulovanarderso](https://commons.wikimedia.org/wiki/File:SK_%E5%8D%97%E9%9F%93_Korea_tour_%E6%98%8E%E6%B4%9E_Myeong-dong_July-2013_shops.JPG) / CC BY-SA 3.0, Wikimedia Commons
+imageCredit: 사진 [서울연구데이터서비스](https://commons.wikimedia.org/wiki/File:%EB%AA%85%EB%8F%998%EA%B8%B8_%EA%B1%B0%EB%A6%AC_%282020.03%29.jpg) / 공공누리 제1유형, Wikimedia Commons
 ---
 
 ## 01 서울 매장의 절반이 외국인

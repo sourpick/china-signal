@@ -302,7 +302,7 @@ ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'h
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
-  <nav class="nav" aria-label="주요 메뉴">
+  <nav class="nav" id="site-nav" aria-label="주요 메뉴">
     <a href="${postUrl(pick(issue.cover), root)}" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily" data-new-key="dailySeen" data-new-latest="${days[0].date}"${active === 'daily' ? ' aria-current="page"' : ''}>데일리<span class="nav-new" hidden>NEW</span></a>` : ''}
@@ -312,6 +312,7 @@ ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'h
   <div class="header-actions">
     <button class="icon-btn" type="button" aria-label="검색" aria-expanded="false" aria-controls="search" data-search-toggle>${ICON_SEARCH}</button>
     <a class="btn" href="${root || './'}#subscribe">구독하기</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span></span><span></span><span></span></button>
   </div>
 </div>
 <div class="wrap search-panel" id="search">

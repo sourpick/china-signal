@@ -499,3 +499,24 @@ html:lang(zh-CN) body { word-break: normal; }
 .pager button { min-width: 38px; height: 38px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .pager button.is-active { background: var(--ink); color: var(--paper); }
 .pager button:disabled { opacity: .25; cursor: default; }
+
+/* ---------- 모바일 메뉴: 햄버거 버튼으로 펼치기 ---------- */
+.menu-btn { display: none; }
+@media (max-width: 640px) {
+  .menu-btn { order: 3; display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 0 10px; border: 1px solid var(--line, #d9d7d2); border-radius: 50%; background: transparent; cursor: pointer; }
+  .menu-btn span { display: block; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+  .site-header.is-menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .site-header.is-menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .site-header.is-menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .site-header .wrap { padding-bottom: 14px; }
+  .site-header .wrap::after { display: none; }
+  .site-header .nav, .site-header .lang { display: none; }
+  .site-header.is-menu-open .nav { display: flex; order: 4; flex: 1 1 100%; flex-direction: column; gap: 0; margin: 4px 0 0; padding: 0; overflow: visible; white-space: normal; -webkit-mask-image: none; mask-image: none; font-size: 17px; }
+  .site-header.is-menu-open .nav a { padding: 14px 2px; border-top: 1px solid var(--line, #d9d7d2); }
+  .site-header.is-menu-open .lang { display: flex; order: 5; flex: 1 1 100%; padding: 12px 0 0; margin: 0; border-top: 1px solid var(--line, #d9d7d2); font-size: 14px; gap: 8px; }
+}
+@media (max-width: 640px) {
+  .site-header .wrap { gap: 8px; }
+  .header-actions .btn { padding: 0 12px; }
+}
+@media (max-width: 360px) { .header-actions .btn { display: none; } }

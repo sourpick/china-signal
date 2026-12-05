@@ -42,6 +42,16 @@
     });
   }
 
+  // ---------- 휴대폰 메뉴 버튼 ----------
+  var menuBtn = document.querySelector('[data-menu-toggle]');
+  var header = document.querySelector('.site-header');
+  if (menuBtn && header) {
+    var setMenu = function (open) { header.classList.toggle('is-menu-open', open); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    menuBtn.addEventListener('click', function () { setMenu(!header.classList.contains('is-menu-open')); });
+    header.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+
   // ---------- 휴대폰 메뉴: 오른쪽에 더 있으면 흐리게, 끝까지 밀면 흐림 제거 ----------
   var nav = document.querySelector('.nav');
   if (nav) {
