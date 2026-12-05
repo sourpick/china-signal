@@ -40,6 +40,15 @@
     });
   }
 
+  // ---------- 휴대폰 메뉴: 오른쪽에 더 있으면 흐리게, 끝까지 밀면 흐림 제거 ----------
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var navEnd = function () { nav.classList.toggle('is-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 4); };
+    nav.addEventListener('scroll', navEnd, { passive: true });
+    window.addEventListener('resize', navEnd);
+    navEnd();
+  }
+
   // ---------- 새 글 표시: 안 본 데일리·월간 리포트가 있으면 메뉴에 NEW ----------
   // 처음 온 방문자는 오늘(데일리)·이번 달(월간호, 한국 시간) 것일 때만 표시
   var kstToday = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
