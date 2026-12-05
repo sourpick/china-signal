@@ -426,3 +426,12 @@ h1, h2, h3 { text-wrap: balance; }
   .formula { flex-direction: column; gap: 8px; padding: 28px 20px; }
   .formula__op { font-size: 28px; line-height: 1; }
 }
+
+/* 새 글 팝업 알림 */
+.toast { position: fixed; top: 56px; right: 16px; z-index: 50; display: flex; align-items: center; gap: 4px; max-width: calc(100vw - 32px); padding: 10px 8px 10px 14px; border-radius: 12px; background: #FFFFFF; color: #161616; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 8px 24px rgba(0,0,0,.14); font-size: 13px; opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s; }
+.toast.is-in { opacity: 1; transform: none; }
+.toast__link { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.toast__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); flex: none; }
+.toast__go { margin-left: 6px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.toast__close { border: 0; background: none; color: #8A8883; font-size: 18px; line-height: 1; padding: 2px 6px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }

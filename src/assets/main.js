@@ -63,7 +63,29 @@
     var isNew = seen ? latest > seen : latest === kstToday.slice(0, latest.length);
     var badge = a.querySelector('.nav-new');
     if (badge && isNew) badge.hidden = false;
+    if (isNew) showToast(a, key, latest);
   });
+
+  // 새 글 팝업: 오른쪽 위에 작게, 같은 글은 한 번만, 6초 뒤 자동으로 사라짐
+  var toastShown = false;
+  function showToast(a, key, latest) {
+    if (toastShown) return;
+    var tkey = key + 'Toast', told = '';
+    try { told = localStorage.getItem(tkey) || ''; } catch (e) {}
+    if (told === latest) return;
+    toastShown = true;
+    try { localStorage.setItem(tkey, latest); } catch (e) {}
+    var label = key === 'reportSeen' ? '새 월간 리포트가 나왔어요' : '오늘의 데일리 뉴스가 올라왔어요';
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    t.innerHTML = '<a class="toast__link" href="' + a.getAttribute('href') + '"><span class="toast__dot" aria-hidden="true"></span>' + label + '<span class="toast__go">보기 →</span></a><button type="button" class="toast__close" aria-label="알림 닫기">×</button>';
+    document.body.appendChild(t);
+    var hide = function () { t.classList.remove('is-in'); setTimeout(function () { t.remove(); }, 300); };
+    t.querySelector('.toast__close').addEventListener('click', hide);
+    setTimeout(function () { t.classList.add('is-in'); }, 600);
+    setTimeout(hide, 6600);
+  }
 
   // ---------- 아카이브 카테고리 필터 (#beauty 같은 주소로 바로 열림) ----------
   var filters = document.querySelectorAll('[data-filter]');
