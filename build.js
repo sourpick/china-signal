@@ -193,6 +193,7 @@ const days = (fs.existsSync(P.dailyDir) ? fs.readdirSync(P.dailyDir) : [])
         if (!n[k]) throw new Error(`${where} 의 items[${i}]: '${k}' 가 비어 있습니다`);
       });
       if (!/^https?:\/\//.test(n.url)) throw new Error(`${where} 의 items[${i}]: url 은 http(s):// 로 시작해야 합니다`);
+      if (n.origin && !['cn', 'kr'].includes(n.origin)) throw new Error(`${where} 의 items[${i}]: origin 은 cn 또는 kr 이어야 합니다`);
     });
     return d;
   })
@@ -437,8 +438,8 @@ function newsBrief() {
 
 // ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
 function dailyList(d) {
-  return `<ol class="daily__list">
-      ${d.items.map((n) => `<li>
+  const list = (items) => `<ol class="daily__list">
+      ${items.map((n) => `<li>
         <span class="pill pill--soft">${esc(n.field)}</span>
         <div>
           <a class="daily__title" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
@@ -448,6 +449,14 @@ function dailyList(d) {
         </div>
       </li>`).join('\n      ')}
     </ol>`;
+  // origin: 'cn'(중국 매체, 기본) / 'kr'(한국 매체). 한국 기사가 있는 날만 둘로 나눠 보여 준다
+  const kr = d.items.filter((n) => n.origin === 'kr');
+  if (!kr.length) return list(d.items);
+  const cn = d.items.filter((n) => n.origin !== 'kr');
+  return [[cn, '중국 보도', 'CHINA'], [kr, '한국 보도', 'KOREA']]
+    .filter(([items]) => items.length)
+    .map(([items, ko, en]) => `<h3 class="daily__group"><span>${en}</span>${ko}</h3>\n    ${list(items)}`)
+    .join('\n    ');
 }
 function dailyHome(root) {
   if (!days.length) return '';
