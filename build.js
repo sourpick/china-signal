@@ -916,7 +916,7 @@ ${markdown(fs.readFileSync(P.about, 'utf8'))}
   </div>
 ${brandSections()}
 </main>`;
-  write('about.html', layout({ title: 'About', description: '中SIGNAL(중시그널)은 브랜드 마케터 sourpick이 중국 소비 시장의 변화를 매달 기록하는 아카이브입니다. 이름과 심볼에 담긴 의미를 소개합니다.', root, active: 'about', body }));
+  write('about.html', layout({ title: '중시그널 소개', description: '中SIGNAL(중시그널)은 브랜드 마케터 sourpick이 중국 소비 시장의 변화를 매달 기록하는 아카이브입니다. 이름과 심볼에 담긴 의미를 소개합니다.', root, active: 'about', body }));
 }
 
 // ---------- 브랜드 스토리 ----------
