@@ -31,6 +31,13 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (rel, content) => {
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  // 검색엔진용 대표 주소(canonical): 확장자 없는 주소를 정식 주소로 둔다
+  if (typeof content === 'string' && content.includes('<!--CANONICAL-->')) {
+    const base = (site.url || '').replace(/\/?$/, '/');
+    const page = rel.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+    const url = base + page;
+    content = content.replace('<!--CANONICAL-->', site.url ? `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">` : '');
+  }
   fs.writeFileSync(file, content);
 };
 const copyDir = (from, to) => {
@@ -256,7 +263,7 @@ const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
 function layout({ title, description, root, active, body }) {
-  const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
+  const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국 소비 트렌드·마케팅 월간 아카이브`;
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -267,6 +274,10 @@ function layout({ title, description, root, active, body }) {
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description || site.description)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="中SIGNAL (중시그널)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="${site.url || root}assets/icons/icon-512.png">
+<!--CANONICAL-->
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
@@ -278,7 +289,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="中SIGNAL">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
+${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: ['중시그널', 'China Signal', '차이나 시그널'], url: site.url || undefined, description: site.description, inLanguage: 'ko', author: { '@type': 'Person', name: site.author } })}</script>\n` : ''}<link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
@@ -319,7 +330,7 @@ ${body}
     ${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('\n    ')}
     <span>${esc(site.email)}</span>
   </nav>
-  <p class="copy">© ${new Date().getFullYear()} ${esc(site.author)}. 각 수치의 출처는 글마다 표기했습니다.</p>
+  <p class="copy">© ${new Date().getFullYear()} 中SIGNAL(중시그널) · ${esc(site.author)}. 각 수치의 출처는 글마다 표기했습니다.</p>
 </div></footer>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
 <script src="${root}assets/search-index.js"></script>
@@ -529,6 +540,94 @@ function buzzGroups(items) {
   const kr = items.filter((b) => b.origin === 'kr');
   if (!kr.length) return [[items, '', '']];
   return [[items.filter((b) => b.origin !== 'kr'), '중국에서', 'CHINA'], [kr, '한국에서', 'KOREA']].filter(([l]) => l.length);
+}
+
+
+// ---------- 다국어 페이지 (zh/, en/): 한국어 페이지를 만든 뒤 번역 사전으로 바꿔 쓴다 ----------
+// 사전: src/i18n/strings.json ("한국어": ["中文", "English"]), 데일리는 각 항목의 zh/en 필드.
+const LANGS = [{ code: 'zh', html: 'zh-CN', idx: 0, label: '中文' }, { code: 'en', html: 'en', idx: 1, label: 'EN' }];
+const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily' };
+const WEEK = { '일': ['周日', 'Sun'], '월': ['周一', 'Mon'], '화': ['周二', 'Tue'], '수': ['周三', 'Wed'], '목': ['周四', 'Thu'], '금': ['周五', 'Fri'], '토': ['周六', 'Sat'] };
+const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function i18nDict(lang) {
+  const file = path.join(SRC, 'i18n', 'strings.json');
+  const raw = fs.existsSync(file) ? readJSON(file) : {};
+  const dict = new Map();
+  for (const [k, v] of Object.entries(raw)) if (Array.isArray(v) && v[lang.idx]) dict.set(k, v[lang.idx]);
+  days.forEach((d) => d.items.forEach((n) => {
+    const t = n[lang.code];
+    if (!t) return;
+    ['title', 'summary', 'view'].forEach((k) => { if (n[k] && t[k]) dict.set(n[k], t[k]); });
+  }));
+  return dict;
+}
+function i18nText(text, dict, lang, miss) {
+  const t = text.trim();
+  if (!t || !/[가-힣]/.test(t)) return text;
+  let out = dict.get(unesc(t));
+  if (!out) {
+    let m;
+    if ((m = /^출처:\s*(.+)$/.exec(unesc(t)))) {
+      const src = dict.get(m[1]) || m[1].replace(/\s*\(([^)]*?)\s*전재\)/, lang.idx === 0 ? '（$1转载）' : ' (via $1)').replace('전재', lang.idx === 0 ? '转载' : 'via');
+      out = (lang.idx === 0 ? '来源：' : 'Source: ') + src;
+    } else if ((m = /^\((.)\)$/.exec(t)) && WEEK[m[1]]) out = `(${WEEK[m[1]][lang.idx]})`;
+    else if ((m = /^(\d\d\.\d\d) \((.)\) 중국 경제·소비 뉴스$/.exec(t)) && WEEK[m[2]]) out = lang.idx === 0 ? `${m[1]}（${WEEK[m[2]][0]}）中国经济·消费新闻` : `${m[1]} (${WEEK[m[2]][1]}) China economy & consumer news`;
+  }
+  if (!out || /[가-힣]/.test(out) && out === unesc(t)) { miss.add(unesc(t)); return text; }
+  return text.replace(t, esc(out));
+}
+function i18nPages() {
+  const LOCAL = new Set(['', './', 'about', 'daily']);
+  const switcher = (cur, page) => `<nav class="lang" aria-label="Language">${[['ko', 'KO'], ...LANGS.map((l) => [l.code, l.label])].map(([c, label]) => {
+    const href = (cur === 'ko' ? '' : '../') + (c === 'ko' ? '' : c + '/') + (page || '');
+    return `<a href="${href || './'}" hreflang="${c}"${c === cur ? ' aria-current="true"' : ''}>${label}</a>`;
+  }).join('')}</nav>`;
+  // 한국어 페이지 전체에 언어 선택 넣기 (번역 페이지가 없는 글·아카이브는 번역 홈으로)
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
+  for (const file of walk(OUT)) {
+    const rel = path.relative(OUT, file).split(path.sep).join('/');
+    if (rel === 'brand.html') continue;
+    const depth = rel.split('/').length - 1;
+    const up = '../'.repeat(depth);
+    const page = I18N_PAGES[rel];
+    let html = fs.readFileSync(file, 'utf8');
+    const sw = page !== undefined ? switcher('ko', page) : switcher('ko', '').replace(/href="(zh|en)\/"/g, (m0, c) => `href="${up}${c}/"`).replace('href="./"', `href="${up}${rel}"`.replace(/\.html"$/, '"'));
+    html = html.replace('<div class="header-actions">', `<div class="header-actions">\n    ${sw}`);
+    if (page !== undefined) {
+      const alt = ['ko', ...LANGS.map((l) => l.code)].map((c) => `<link rel="alternate" hreflang="${c === 'zh' ? 'zh-CN' : c}" href="${site.url || ''}${c === 'ko' ? '' : c + '/'}${page}">`).join('\n');
+      html = html.replace('</head>', `${alt}\n</head>`);
+    }
+    fs.writeFileSync(file, html);
+  }
+  for (const lang of LANGS) {
+    const dict = i18nDict(lang);
+    const miss = new Set();
+    for (const [rel, page] of Object.entries(I18N_PAGES)) {
+      let html = fs.readFileSync(path.join(OUT, rel), 'utf8');
+      html = html.replace('<html lang="ko">', `<html lang="${lang.html}">`);
+      html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, switcher(lang.code, page));
+      html = html.replace(/window\.SITE_ROOT = "";/, 'window.SITE_ROOT = "../";');
+      // 주소: 번역 페이지끼리는 그대로, 나머지는 한국어 페이지로
+      html = html.replace(/\b(href|src)="([^"]*)"/g, (m0, attr, url) => {
+        if (/^(https?:|mailto:|data:|#|\/|\.\.\/)/.test(url)) return m0;
+        const base = url.split('#')[0];
+        if (attr === 'href' && LOCAL.has(base)) return m0;
+        return `${attr}="../${url}"`;
+      });
+      html = html.replace(/(<link rel="canonical" href="[^"]*?)(chinasignal\.kr\/)([^"]*)"/, `$1$2${lang.code}/$3"`).replace(/(<meta property="og:url" content="[^"]*?chinasignal\.kr\/)([^"]*)"/, `$1${lang.code}/$2"`);
+      // 텍스트·속성 번역 (script/style 제외)
+      html = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/).map((part, i) => {
+        if (i % 2) return part;
+        return part
+          .replace(/>([^<]+)</g, (m0, t) => '>' + i18nText(t, dict, lang, miss) + '<')
+          .replace(/\b(placeholder|aria-label|content|alt)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
+      }).join('');
+      const note = lang.idx === 0 ? '本页为翻译版。文章正文和部分内容为韩文。' : 'This is a translated page. Full articles and some content are in Korean.';
+      html = html.replace(/(<main[^>]*>)/, `$1\n<p class="i18n-note">${note}</p>`);
+      write(`${lang.code}/${rel}`, html);
+    }
+    if (miss.size) console.log(`  · ${lang.code}: 번역 없는 문장 ${miss.size}개 (한국어로 표시)${process.env.I18N_MISS ? '\n    ' + [...miss].join('\n    ') : ''}`);
+  }
 }
 
 // ---------- 홈 ----------
@@ -908,6 +1007,7 @@ brand();
 favicon();
 posts.forEach(postPage);
 searchIndex();
+i18nPages();
 sitemap();
 rss();
 write('.nojekyll', '');
