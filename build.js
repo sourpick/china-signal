@@ -641,7 +641,7 @@ function i18nPages() {
       html = html.replace(/\b(href|src)="([^"]*)"/g, (m0, attr, url) => {
         if (/^(https?:|mailto:|data:|#|\/)/.test(url)) return m0;
         const [base] = url.split('#');
-        const target = path.posix.normalize(path.posix.join(dir, base || '.')).replace(/\.html$/, '').replace(/^\.$/, '').replace(/\/$/, '');
+        const target = path.posix.normalize(path.posix.join(dir, base || '.')).replace(/\.html$/, '').replace(/\/$/, '').replace(/^\.$/, ''); // 홈('./', '../')은 '' 로
         if (attr === 'href' && SITE_PATHS.has(target)) return m0;
         return `${attr}="../${url}"`;
       });
