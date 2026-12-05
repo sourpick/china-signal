@@ -12,6 +12,8 @@ cover: 游
 stats: 20.1% | 국경절 해외여행 희망지 한국 (1위) ;; +137% | 더현대 서울 중국인 매출
 source: 서울경제 2026.10.02, 연합뉴스 2026.10.09
 keywords: 国庆 국경절, 免税 면세, 便利店 편의점
+image: national-day-korea.jpg
+imageCredit: 사진 [kallerna](https://commons.wikimedia.org/wiki/File:The_Hyundai_Seoul_Yeoui-dong_3.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 일본 대신 한국

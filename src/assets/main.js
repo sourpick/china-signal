@@ -150,6 +150,51 @@
     });
   });
 
+  // ---------- 데일리 달력: 날짜를 누르면 그날 뉴스만 보여 줌 ----------
+  var cal = document.querySelector('[data-cal]');
+  if (cal) {
+    var months = cal.querySelectorAll('[data-cal-month]');
+    var days = document.querySelectorAll('.daily--page');
+    var allBtn = cal.querySelector('[data-cal-all]');
+    var cur = months.length - 1;
+    var showMonth = function (i) {
+      cur = Math.max(0, Math.min(months.length - 1, i));
+      months.forEach(function (m, j) {
+        m.hidden = j !== cur;
+        m.querySelector('[data-cal-step="-1"]').disabled = j === 0;
+        m.querySelector('[data-cal-step="1"]').disabled = j === months.length - 1;
+      });
+    };
+    var pick = function (date) {
+      days.forEach(function (d) { d.hidden = date && d.id !== 'd-' + date; });
+      cal.querySelectorAll('[data-cal-day]').forEach(function (a) { a.classList.toggle('is-active', a.dataset.calDay === date); });
+      allBtn.hidden = !date;
+    };
+    cal.addEventListener('click', function (e) {
+      var step = e.target.closest('[data-cal-step]');
+      if (step) { showMonth(cur + Number(step.dataset.calStep)); return; }
+      var day = e.target.closest('[data-cal-day]');
+      if (day) {
+        e.preventDefault();
+        pick(day.dataset.calDay);
+        try { history.replaceState(null, '', '#d-' + day.dataset.calDay); } catch (err) {}
+        var sec = document.getElementById('d-' + day.dataset.calDay);
+        if (sec && window.innerWidth < 900) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (e.target.closest('[data-cal-all]')) {
+        pick('');
+        try { history.replaceState(null, '', location.pathname); } catch (err) {}
+      }
+    });
+    var h = /^#d-(\d{4}-\d\d-\d\d)$/.exec(location.hash);
+    if (h && document.getElementById('d-' + h[1])) {
+      months.forEach(function (m, j) { if (m.dataset.calMonth === h[1].slice(0, 7)) cur = j; });
+      pick(h[1]);
+    }
+    showMonth(cur);
+  }
+
   // ---------- 구독 폼 ----------
   document.querySelectorAll('[data-subscribe]').forEach(function (form) {
     form.addEventListener('submit', function (e) {

@@ -454,7 +454,7 @@ function newsBrief() {
 function newsGroups(items) {
   const kr = items.filter((n) => n.origin === 'kr');
   if (!kr.length) return [[items, '', '']];
-  return [[items.filter((n) => n.origin !== 'kr'), '중국 보도', 'CHINA'], [kr, '한국 보도', 'KOREA']].filter(([l]) => l.length);
+  return [[items.filter((n) => n.origin !== 'kr'), '중국 경제 뉴스', 'CHINA'], [kr, '한국 경제 뉴스', 'KOREA']].filter(([l]) => l.length);
 }
 
 // ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
@@ -474,7 +474,7 @@ function dailyList(d) {
   const kr = d.items.filter((n) => n.origin === 'kr');
   if (!kr.length) return list(d.items);
   const cn = d.items.filter((n) => n.origin !== 'kr');
-  return [[cn, '중국 보도', 'CHINA'], [kr, '한국 보도', 'KOREA']]
+  return [[cn, '중국 경제 뉴스', 'CHINA'], [kr, '한국 경제 뉴스', 'KOREA']]
     .filter(([items]) => items.length)
     .map(([items, ko, en]) => `<h3 class="daily__group"><span>${en}</span>${ko}</h3>\n    ${list(items)}`)
     .join('\n    ');
@@ -484,26 +484,52 @@ function dailyHome(root) {
   const d = days[0];
   return `<section class="section daily" id="daily">
     <div class="daily__head">
-      <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국 경제·소비 뉴스</span></h2>
+      <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국·한국 경제 뉴스</span></h2>
       <a class="more" href="${root}daily">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
     ${dailyList(d)}
   </section>`;
 }
+// 데일리 달력: 월별 표를 모두 만들고, main.js가 한 달씩 보여 준다. 뉴스가 있는 날만 누를 수 있다
+function dailyCalendar() {
+  const have = new Set(days.map((d) => d.date));
+  const months = [...new Set(days.map((d) => d.date.slice(0, 7)))].sort();
+  const grid = (ym) => {
+    const [y, m] = ym.split('-').map(Number);
+    const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const cells = Array(first).fill('<span></span>');
+    for (let i = 1; i <= last; i++) {
+      const date = `${ym}-${String(i).padStart(2, '0')}`;
+      cells.push(have.has(date) ? `<a href="#d-${date}" data-cal-day="${date}">${i}</a>` : `<span class="is-off">${i}</span>`);
+    }
+    return `<div class="cal__month" data-cal-month="${ym}" hidden>
+        <div class="cal__head"><button type="button" class="cal__nav" data-cal-step="-1" aria-label="Previous month">‹</button><b>${y}.${String(m).padStart(2, '0')}</b><button type="button" class="cal__nav" data-cal-step="1" aria-label="Next month">›</button></div>
+        <div class="cal__grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w) => `<i>${w}</i>`).join('')}${cells.join('')}</div>
+      </div>`;
+  };
+  return `<div class="cal" data-cal>
+      ${months.map(grid).join('\n      ')}
+      <button type="button" class="cal__all" data-cal-all hidden>전체 날짜 보기</button>
+    </div>`;
+}
 function dailyPage() {
   if (!days.length) return;
   const root = '';
   const body = `<main class="wrap">
-  <section class="page-title">
-    <h1>DAILY SIGNAL</h1>
-    <p>매일 오전 8시에 올라오는 중국 경제·소비·플랫폼·브랜드 뉴스입니다.<br>정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
+  <section class="page-title page-title--cal">
+    <div>
+      <h1>DAILY SIGNAL</h1>
+      <p>매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스입니다.<br>정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
+    </div>
+    ${dailyCalendar()}
   </section>
   ${days.map((d) => `<section class="section daily daily--page" id="d-${esc(d.date)}">
     <div class="daily__head"><h2><span class="en">${esc(d.date.replace(/-/g, '.'))}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
     ${dailyList(d)}
   </section>`).join('\n  ')}
 </main>`;
-  write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국 경제·소비·플랫폼·브랜드 뉴스와 마케터의 시선', root, active: 'daily', body }));
+  write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스와 마케터의 시선', root, active: 'daily', body }));
 }
 
 // ---------- 이달의 중국 검색어 (issues/*.json 의 buzz, 비어 있으면 섹션 숨김) ----------
@@ -604,7 +630,7 @@ function i18nText(text, dict, lang, miss) {
       const src = dict.get(m[1]) || m[1].replace(/\s*\(([^)]*?)\s*전재\)/, lang.idx === 0 ? '（$1转载）' : ' (via $1)').replace('전재', lang.idx === 0 ? '转载' : 'via');
       out = (lang.idx === 0 ? '来源：' : 'Source: ') + src;
     } else if ((m = /^\((.)\)$/.exec(t)) && WEEK[m[1]]) out = `(${WEEK[m[1]][lang.idx]})`;
-    else if ((m = /^(\d\d\.\d\d) \((.)\) 중국 경제·소비 뉴스$/.exec(t)) && WEEK[m[2]]) out = lang.idx === 0 ? `${m[1]}（${WEEK[m[2]][0]}）中国经济·消费新闻` : `${m[1]} (${WEEK[m[2]][1]}) China economy & consumer news`;
+    else if ((m = /^(\d\d\.\d\d) \((.)\) 중국·한국 경제 뉴스$/.exec(t)) && WEEK[m[2]]) out = lang.idx === 0 ? `${m[1]}（${WEEK[m[2]][0]}）中韩经济新闻` : `${m[1]} (${WEEK[m[2]][1]}) China & Korea business news`;
   }
   if (!out || /[가-힣]/.test(out) && out === unesc(t)) { miss.add(unesc(t)); return text; }
   return text.replace(t, esc(out));

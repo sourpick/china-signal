@@ -478,3 +478,18 @@ html:lang(zh-CN) body { word-break: normal; }
 .korea__more .korea__close { display: none; }
 .korea__more[aria-expanded="true"] .korea__open { display: none; }
 .korea__more[aria-expanded="true"] .korea__close { display: inline; }
+
+/* 데일리 달력 */
+.page-title--cal { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+.cal { width: 280px; max-width: 100%; }
+.cal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-family: var(--font-display); font-size: 18px; }
+.cal__nav { width: 32px; height: 32px; border: 1px solid var(--line, #ccc); border-radius: 50%; background: transparent; color: var(--ink); font-size: 18px; line-height: 1; cursor: pointer; }
+.cal__nav:disabled { opacity: .25; cursor: default; }
+.cal__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 14px; }
+.cal__grid i { font-style: normal; font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+.cal__grid span, .cal__grid a { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 50%; }
+.cal__grid .is-off { color: var(--muted); opacity: .45; }
+.cal__grid a { color: var(--ink); font-weight: 700; background: color-mix(in srgb, var(--accent) 18%, transparent); text-decoration: none; }
+.cal__grid a:hover, .cal__grid a.is-active { background: var(--accent); color: #fff; }
+.cal__all { margin-top: 12px; width: 100%; padding: 10px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 640px) { .cal { width: 100%; max-width: 320px; } }

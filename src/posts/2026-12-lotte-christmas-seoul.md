@@ -12,6 +12,8 @@ cover: 冬
 stats: 2배+ | 명동 본점 외국인 매출 (1~10월, 전년 대비) ;; 30분 | 크리스마스 마켓 주말 빠른 입장권 매진
 source: 한국경제 2026.11.27, 이데일리 2026.11.29
 keywords: 圣诞市集 크리스마스 마켓, 明洞 명동, 打卡 인증샷
+image: lotte-christmas-seoul.jpg
+imageCredit: 사진 [서울연구원](https://commons.wikimedia.org/wiki/File:Night_view_of_Euljiro_1-ga_intersection_and_the_Sogong-dong_Lotte_town.jpg) / CC BY 4.0, Wikimedia Commons
 ---
 
 ## 01 지하철 통로를 관광지로

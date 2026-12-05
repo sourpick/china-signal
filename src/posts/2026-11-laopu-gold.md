@@ -12,6 +12,8 @@ cover: 金
 stats: 첫 할인 | 회사 설립 후 처음 (국경절) ;; 190.18억 위안 | 6월 말 재고
 source: 中国证券报 2026.10.06, 21世纪经济报道 2026.11.07
 keywords: 老铺黄金 라오푸골드, 古法黄金 전통 공예 금, 打折 할인
+image: laopu-gold.jpg
+imageCredit: 사진 [WulsimBorfuooS](https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_Metro_%E6%B7%B1%E5%9C%B3%E8%90%AC%E8%B1%A1%E5%9F%8E_Shenzhen_MIXC_Shopping_Mall_Landmark_Di_Wang_Square_shop_%E8%80%81%E9%8B%AA%E9%BB%83%E9%87%91_Laopu_Gold_n_Jewellery_July_2023_Px3_01.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 올리지만 내리지 않던 브랜드

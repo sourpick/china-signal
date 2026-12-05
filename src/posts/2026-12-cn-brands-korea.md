@@ -12,6 +12,8 @@ cover: 锅
 stats: 1,177억 원 | 하이디라오 한국 매출 (2025년, +50.9%) ;; 202억 원 | 영업이익 (+84.6%)
 source: 한국경제 2026.10.09
 keywords: 海底捞 하이디라오, 霸王茶姬 차지, 茶百道 차백도
+image: cn-brands-korea.jpg
+imageCredit: 사진 [Wpcpey](https://commons.wikimedia.org/wiki/File:Haidilao_Hot_Pot_in_OP_Mall_202005.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 하이디라오, 1인 훠궈로 백화점에

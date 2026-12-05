@@ -14,6 +14,8 @@ cover: 车
 stats: 1,594대 | 10월 판매 (전월 대비 -39%) ;; 11,675대 | 상반기 판매 (수입차 4위)
 source: 뉴시스 2026.11.06
 keywords: 比亚迪 BYD, 电动车 전기차, 售后 사후관리
+image: byd-korea.jpg
+imageCredit: 사진 [Alexander-93](https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0371.jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 가격으로 1년 만에 4위

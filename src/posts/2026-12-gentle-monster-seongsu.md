@@ -12,6 +12,8 @@ cover: 镜
 stats: 1,315억 원 | 지난해 중국 매출 (+8.9%) ;; 17% | 전체 매출 중 중국 비중
 source: 아시아투데이 2026.09.23
 keywords: 墨镜 선글라스, 圣水洞 성수동, 联名 협업
+image: gentle-monster-seongsu.jpg
+imageCredit: 사진 [Tomás Del Coro from Fabulous Las Vegas, Nevada, USA](https://commons.wikimedia.org/wiki/File:Gentle_Monster_The_Forum_Shops_at_Caesar%27s_Palace_(54671002450).jpg) / CC BY-SA 4.0, Wikimedia Commons
 ---
 
 ## 01 중국에서 이미 아는 브랜드
