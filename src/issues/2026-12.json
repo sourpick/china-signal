@@ -20,7 +20,10 @@
   "featureCase": "visa-free-2028",
   "cases": [
     "buldak-china",
-    "amore-greater-china"
+    "amore-greater-china",
+    "musinsa-seoul-china",
+    "gentle-monster-seongsu",
+    "lotte-christmas-seoul"
   ],
   "numbers": [
     {
@@ -222,21 +225,5 @@
       "url": "https://kr.listeningmind.com/2026-year-end-trend-report/",
       "view": "연말 소비가 ‘물건’에서 ‘가서 보는 경험’으로 옮겨 가는 흐름은 중국의 서비스 소비와 닮았다. 방한 일정이 서울 밖으로 넓어지면 지방 축제도 중국 관광객과의 접점이 될 수 있다."
     }
-  ],
-  "lens": {
-    "krkr": [
-      "musinsa-seoul-china",
-      "gentle-monster-seongsu",
-      "lotte-christmas-seoul"
-    ],
-    "cncn": [
-      "chagee-q3",
-      "luckin-q3",
-      "popmart-cooldown"
-    ],
-    "krcn": [
-      "cn-brands-korea",
-      "byd-korea"
-    ]
-  }
+  ]
 }

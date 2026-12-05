@@ -3,7 +3,6 @@ title: 명동 지하 광장과 잠실 크리스마스 마켓, 롯데가 외국�
 slug: lotte-christmas-seoul
 issue: 2026-12
 type: case
-lens: krkr
 category: retail
 date: 2026-12-05
 read: 3

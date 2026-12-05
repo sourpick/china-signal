@@ -3,7 +3,6 @@ title: 명동점 매출 55%가 외국인, 무신사 스탠다드는 서울에서
 slug: musinsa-seoul-china
 issue: 2026-12
 type: case
-lens: krkr
 category: fashion
 date: 2026-12-05
 read: 4

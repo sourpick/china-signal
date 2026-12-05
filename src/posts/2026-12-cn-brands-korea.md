@@ -3,7 +3,6 @@ title: 길거리에서 백화점으로, 한국에 자리 잡는 중국 F&B 브�
 slug: cn-brands-korea
 issue: 2026-12
 type: brand
-lens: krcn
 category: fnb
 date: 2026-12-05
 read: 3

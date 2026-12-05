@@ -3,7 +3,6 @@ title: 한국 수입차 4위까지 오른 BYD, 무기는 가격
 slug: byd-korea
 issue: 2026-12
 type: brand
-lens: krcn
 category: retail
 date: 2026-12-05
 read: 3

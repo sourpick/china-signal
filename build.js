@@ -760,8 +760,6 @@ function home() {
     </div>
   </section>
 
-  ${brandLens(root)}
-
   ${newsBrief()}
 
   ${chinaBuzz()}
@@ -799,7 +797,7 @@ function home() {
 // ---------- 글 상세 ----------
 function postPage(p) {
   const root = '../';
-  const sameIssue = posts.filter((x) => x.issue === p.issue && x.slug !== p.slug).slice(0, 4);
+  const sameIssue = posts.filter((x) => x.issue === p.issue && x.slug !== p.slug);
   const iss = issues.find((i) => i.id === p.issue);
   const typeLabel = { report: 'COVER STORY', trend: 'TREND', case: 'K-BRAND CASE', brand: 'BRAND LENS' }[p.type] || p.type.toUpperCase();
   const body = `<main class="wrap">
