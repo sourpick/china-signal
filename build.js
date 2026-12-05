@@ -557,6 +557,7 @@ function koreaNow() {
         ${k.value ? `<b class="korea__value">${esc(k.value)}</b>` : ''}
         <h3>${esc(k.title)}</h3>
         <p>${esc(k.text)}</p>
+        ${k.view && !TODO.test(k.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(k.view)}</p></div>` : ''}
         <p class="source">출처: <a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.source)}</a></p>
       </li>`).join('\n      ')}
     </ol>

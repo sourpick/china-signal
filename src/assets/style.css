@@ -469,3 +469,4 @@ html:lang(zh-CN) body { word-break: normal; }
   .nav { order: 4; flex: 1 1 0; min-width: 0; margin-right: 0; padding-right: 8px; }
   .lang { order: 5; align-self: flex-start; padding-bottom: 14px; margin-top: 1px; }
 }
+.korea__item .insight { align-self: stretch; }
