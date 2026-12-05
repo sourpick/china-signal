@@ -65,6 +65,11 @@
     if (badge && isNew) badge.hidden = false;
     if (isNew) showToast(a, key, latest);
   });
+  // 미리보기: 주소 끝에 ?toast 를 붙이면 기록과 상관없이 데일리 팝업을 띄운다
+  if (/[?&]toast\b/.test(location.search)) {
+    var dl = document.querySelector('[data-new-key="dailySeen"]');
+    if (dl) { try { localStorage.removeItem('dailySeenToast'); } catch (e) {} showToast(dl, 'dailySeen', 'preview'); }
+  }
 
   // 새 글 팝업: 오른쪽 위에 작게, 같은 글은 한 번만, 6초 뒤 자동으로 사라짐
   var toastShown = false;
@@ -74,7 +79,7 @@
     try { told = localStorage.getItem(tkey) || ''; } catch (e) {}
     if (told === latest) return;
     toastShown = true;
-    try { localStorage.setItem(tkey, latest); } catch (e) {}
+    if (latest !== 'preview') { try { localStorage.setItem(tkey, latest); } catch (e) {} }
     var label = key === 'reportSeen' ? '새 월간 리포트가 나왔어요' : '오늘의 데일리 뉴스가 올라왔어요';
     var t = document.createElement('div');
     t.className = 'toast';
@@ -84,7 +89,7 @@
     var hide = function () { t.classList.remove('is-in'); setTimeout(function () { t.remove(); }, 300); };
     t.querySelector('.toast__close').addEventListener('click', hide);
     setTimeout(function () { t.classList.add('is-in'); }, 600);
-    setTimeout(hide, 6600);
+    setTimeout(hide, latest === 'preview' ? 15600 : 6600);
   }
 
   // ---------- 아카이브 카테고리 필터 (#beauty 같은 주소로 바로 열림) ----------
