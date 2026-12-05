@@ -438,3 +438,4 @@ h1, h2, h3 { text-wrap: balance; }
 .news__group { display: flex; align-items: baseline; gap: 8px; margin: 28px 0 4px; padding-bottom: 8px; font-size: 15px; font-weight: 700; border-bottom: 1px solid var(--line, rgba(0,0,0,.12)); }
 .news__group:first-of-type { margin-top: 8px; }
 .news__group span { font-family: var(--font-display); font-size: 11px; font-weight: 900; letter-spacing: .08em; color: var(--accent); }
+.buzz__kr { font-weight: 800; letter-spacing: -.01em; }

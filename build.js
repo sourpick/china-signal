@@ -508,19 +508,27 @@ function chinaBuzz() {
   return `<section class="section" id="buzz">
     <div class="section-rule">
       <h2>CHINA BUZZ</h2>
-      <p>${esc(issue.label)} 중국 온라인에서 화제가 된 말</p>
+      <p>${esc(issue.label)} ${(issue.buzz || []).some((b) => b.origin === 'kr') ? '중국과 한국에서 화제가 된 말' : '중국 온라인에서 화제가 된 말'}</p>
     </div>
+    ${buzzGroups(items).map(([list, ko, en]) => `${en ? `<h3 class="news__group"><span>${en}</span>${ko}</h3>` : ''}
     <ol class="buzz">
-      ${items.map((b) => `<li class="buzz__item">
+      ${list.map((b) => `<li class="buzz__item">
         <span class="pill pill--soft">${esc(b.platform)}</span>
-        <h3 class="han${[...b.keyword].length > 8 ? ' buzz__long' : ''}">${esc(b.keyword)}</h3>
+        <h3 class="${b.origin === 'kr' ? 'buzz__kr' : 'han'}${[...b.keyword].length > 8 ? ' buzz__long' : ''}">${esc(b.keyword)}</h3>
         <p class="buzz__ko">${esc(b.ko)}</p>
         ${b.why ? `<p class="buzz__why">${esc(b.why)}</p>` : ''}
         ${b.view && !TODO.test(b.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(b.view)}</p></div>` : ''}
         <p class="source">출처: ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
       </li>`).join('\n      ')}
     </ol>
+`).join('\n    ')}
   </section>`;
+}
+
+function buzzGroups(items) {
+  const kr = items.filter((b) => b.origin === 'kr');
+  if (!kr.length) return [[items, '', '']];
+  return [[items.filter((b) => b.origin !== 'kr'), '중국에서', 'CHINA'], [kr, '한국에서', 'KOREA']].filter(([l]) => l.length);
 }
 
 // ---------- 홈 ----------
