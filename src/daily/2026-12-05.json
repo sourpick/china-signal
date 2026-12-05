@@ -8,7 +8,17 @@
       "view": "‘전 인터넷 최저가’ 요구가 규제 대상에 오르면 가격으로 버티는 플랫폼 경쟁은 약해진다. K브랜드도 최저가 맞추기보다 플랫폼별 구성·혜택을 달리하는 쪽으로 협상 카드를 바꿀 때다.",
       "source": "21世纪经济报道",
       "url": "https://www.21jingji.com/article/20261203/herald/ba08bbe1a7f827de1b6a27df3fb003cb.html",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "市场监管总局将在“十五五”期间制定修订平台反垄断指南，并研究算法合谋与“全网最低价”问题",
+        "summary": "在12月2日的反垄断发布会上表示，将规制利用数据、算法、平台规则实施的新型垄断行为，并研究算法合谋、“全网最低价”和扼杀式并购。未公布具体案件数量或罚款金额。",
+        "view": "“全网最低价”要求一旦被纳入监管，靠价格硬撑的平台竞争就会减弱。韩国品牌也应把谈判筹码从“比价最低”转向按平台区分组合与权益。"
+      },
+      "en": {
+        "title": "SAMR to draft and revise platform antitrust guidelines in the 15th Five-Year Plan period and study algorithmic collusion and 'lowest price online' clauses",
+        "summary": "At a 2 Dec antitrust briefing it said it will regulate new monopolistic conduct using data, algorithms and platform rules, and study algorithmic collusion, 'lowest price online' demands and killer acquisitions. No case counts or fines were given.",
+        "view": "If 'lowest price online' demands come under regulation, platform competition by price alone will weaken. K-brands should shift their bargaining from matching the lowest price to varying bundles and perks by platform."
+      }
     },
     {
       "field": "소비",
@@ -17,7 +27,17 @@
       "view": "추운 날 얼음과 훠궈가 같이 팔린 건 집에서 매장 경험을 재현하는 ‘홈 다이닝’ 수요 때문이다. 계절보다 먹는 장면을 기준으로 상품을 묶으면 비수기에도 팔 거리가 생긴다.",
       "source": "劳动报(新浪 전재)",
       "url": "https://k.sina.cn/article_5953189932_162d6782c067055k4n.html",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "盒马：初冬食用冰与店内火锅同步增长",
+        "summary": "盒马公布的同比数据：袋装食用冰销量增长96%，杯冰增长52%，店内火锅订单增长4.3倍。盒马称今年推出了50多款地方特色火锅底料。数据为盒马自行发布，未公开绝对销量。",
+        "view": "冷天里冰和火锅一起热卖，可能是因为在家重现门店体验的“家庭聚餐”需求。按“吃的场景”而非季节来组合商品，淡季也能有东西可卖。"
+      },
+      "en": {
+        "title": "Freshippo: edible ice and in-store hot pot both rose in early winter",
+        "summary": "Freshippo's year-on-year figures: bagged edible ice up 96%, cup ice up 52%, in-store hot pot orders up 4.3x. It said it launched over 50 regional hot pot broths this year. Company figures; absolute volumes were not disclosed.",
+        "view": "Ice and hot pot selling together in the cold may reflect 'home dining' demand — recreating the restaurant at home. Bundling products by eating occasion rather than season creates sales even off-season."
+      }
     },
     {
       "field": "브랜드",
@@ -26,7 +46,17 @@
       "view": "하이난 면세는 이제 사는 곳을 넘어 브랜드를 체험하는 곳이 되고 있다. K뷰티도 할인 판매보다 진단·체험형 매장으로 첫 경험을 만드는 전략이 필요하다.",
       "source": "DFNI",
       "url": "https://dfnionline.com/latest-news/the-estee-lauder-companies-strengthens-hainan-presence-with-multibrand-activations-04-12-2026",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "雅诗兰黛集团在海南免税渠道同时开展9个品牌体验活动",
+        "summary": "11月，雅诗兰黛、海蓝之谜、倩碧、MAC等在海南免税店开展新品体验、肌肤检测和年末礼赠活动。海南省政府和中国中免等参与合作，MAC开设了首家旅游零售旗舰店。",
+        "view": "海南免税正从“买东西的地方”变成“体验品牌的地方”。韩妆也需要用检测、体验型门店来创造第一次接触，而不只是打折销售。"
+      },
+      "en": {
+        "title": "Estée Lauder Companies runs simultaneous activations for 9 brands in Hainan duty-free",
+        "summary": "In November, Estée Lauder, La Mer, Clinique, MAC and others ran product trials, skin diagnostics and year-end gifting in Hainan duty-free stores, with the Hainan government and CDFG; MAC opened its first travel-retail flagship.",
+        "view": "Hainan duty-free is becoming a place to experience brands, not just buy them. K-beauty needs diagnostic, experiential stores to create first encounters rather than discount sales."
+      }
     },
     {
       "field": "브랜드",
@@ -35,7 +65,17 @@
       "summary": "LF 자회사 씨티닷츠가 운영하는 던스트가 항저우의 프리미엄 쇼핑몰 헝롱광장에 팝업을 열었다고 4일 밝혔다. 매출 목표나 기간 같은 수치는 공개되지 않았다.",
       "view": "K패션의 중국 첫발이 팝업으로 이어지고 있다. 팝업은 정식 매장 전에 현지 반응을 적은 비용으로 확인하는 테스트 무대로 쓰이는 것으로 보인다.",
       "source": "한국경제",
-      "url": "https://www.hankyung.com/article/2026120404821"
+      "url": "https://www.hankyung.com/article/2026120404821",
+      "zh": {
+        "title": "LF旗下休闲品牌Dunst在杭州恒隆广场开设快闪店",
+        "summary": "LF子公司C-Dots运营的Dunst于4日宣布，在杭州高端商场恒隆广场开设快闪店。未公布销售目标或期限等数据。",
+        "view": "韩国时尚品牌进入中国的第一步正越来越多地以快闪店形式展开。快闪店似乎被当作正式开店前低成本测试本地反应的舞台。"
+      },
+      "en": {
+        "title": "LF's casual brand Dunst opens a pop-up at Hang Lung Plaza, Hangzhou",
+        "summary": "Dunst, run by LF subsidiary C-Dots, said on the 4th it opened a pop-up at the premium Hang Lung Plaza in Hangzhou. No sales targets or duration were disclosed.",
+        "view": "K-fashion's first steps into China increasingly take the form of pop-ups, which appear to serve as a low-cost stage for testing local response before a full store."
+      }
     }
   ]
 }

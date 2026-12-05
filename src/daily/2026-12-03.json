@@ -8,7 +8,17 @@
       "view": "즉시소매 경쟁이 앱 안의 할인에서 ‘마지막 100m’ 배송 인프라로 옮겨 가고 있다. 빨리 받는 경험이 플랫폼 선택 기준이 된다.",
       "source": "新浪财经",
       "url": "http://finance.sina.com.cn/roll/2026-12-03/doc-inkavunh9001404.shtml",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "淘宝闪购新增3万个骑手3秒进门的“骑手友好社区”",
+        "summary": "通过支付宝“碰一下开门”缩短骑手进门时间。成都、长沙物业管理协会和大型物业企业参与协议。数字为公司公布的计划。",
+        "view": "即时零售竞争正从App内的补贴转向“最后100米”的配送基础设施。收货快的体验正成为选择平台的标准。"
+      },
+      "en": {
+        "title": "Taobao Instant Commerce adds 30,000 'rider-friendly' compounds riders can enter in 3 seconds",
+        "summary": "Alipay 'tap to open' cuts riders' entry time. Property management associations in Chengdu and Changsha and large property firms joined the pact. The figure is the company's plan.",
+        "view": "Instant-retail competition is moving from in-app subsidies to 'last 100 metres' delivery infrastructure. Fast delivery is becoming the criterion for choosing a platform."
+      }
     },
     {
       "field": "브랜드",
@@ -17,7 +27,17 @@
       "view": "명품도 ‘로고만으로 팔리는 시대’가 끝나 가고 있다. 프리미엄 K브랜드도 가격만큼의 이유를 보여 줘야 한다.",
       "source": "华夏时报(新浪 전재)",
       "url": "https://finance.sina.com.cn/wm/2026-12-03/doc-inkavunf2304506.shtml",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "路易威登拟更换中国区CEO——LVMH三季度亚洲（不含日本）销售下降5%",
+        "summary": "这是全球唯一下降的地区。路易威登总部CEO将于2027年1月1日更换，中国区CEO调任日本仍在内部讨论中。",
+        "view": "奢侈品“靠logo就能卖”的时代也在结束。高端韩国品牌同样要拿出配得上价格的理由。"
+      },
+      "en": {
+        "title": "Louis Vuitton to replace its China CEO — LVMH Q3 Asia ex-Japan sales down 5%",
+        "summary": "It was the only region to decline. Louis Vuitton's global CEO changes on 1 Jan 2027, and moving the China CEO to Japan is under internal discussion.",
+        "view": "Even luxury's 'sells on the logo alone' era is ending. Premium K-brands also need to show a reason worth the price."
+      }
     },
     {
       "field": "소비",
@@ -26,7 +46,17 @@
       "view": "전체 소비가 약해도 화장품은 평균보다 다섯 배 빨리 컸다. K뷰티는 ‘작지만 확실한 취향’을 파는 니치 포지션이 유리하다.",
       "source": "etnet(Longbridge 전재)",
       "url": "https://longbridge.com/en/news/307428497",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "里昂证券：“中国消费信心未见改善”——1~10月化妆品+5.6%，运动服饰+3.8%",
+        "summary": "同期社会消费品零售总额增长1.0%，珠宝-5.4%。小众品牌快于大众品牌，户外品牌快于耐克、安踏。预计明年全面复苏的可能性不大。",
+        "view": "即使整体消费疲软，化妆品增速仍是平均水平的五倍。韩妆适合以“小而确定的偏好”为卖点的小众定位。"
+      },
+      "en": {
+        "title": "CLSA: 'No sign of improving consumer sentiment in China' — Jan–Oct cosmetics +5.6%, sportswear +3.8%",
+        "summary": "Over the same period total retail sales grew 1.0% and jewellery fell 5.4%. Niche brands outgrew mass brands, and outdoor brands outgrew Nike and Anta. A full recovery next year is seen as unlikely.",
+        "view": "Even with weak overall spending, cosmetics grew five times faster than average. K-beauty is well placed in niche positions selling 'small but certain tastes'."
+      }
     },
     {
       "field": "브랜드",
@@ -35,7 +65,17 @@
       "summary": "라이선스 계약을 끝내고 현지 법인 직접 운영으로 바꾼 데 이어, 지금까지 100% 국내에서 만들던 중국 판매 의류를 현지에서 생산한다. 내년 상반기 상하이 안푸루에 약 740㎡ 규모 첫 직영 플래그십을 열 계획이다.",
       "view": "직접 운영에 현지 생산까지 더하면 가격과 신상품 속도를 중국 시장에 맞출 수 있다. K패션이 ‘수입 브랜드’에서 ‘현지에서 운영되는 브랜드’로 넘어가는 신호로 보인다.",
       "source": "한국경제",
-      "url": "https://www.hankyung.com/article/2026120255001"
+      "url": "https://www.hankyung.com/article/2026120255001",
+      "zh": {
+        "title": "韩国时尚品牌Mardi Mercredi明年春夏季起在中国本地生产对华销售商品",
+        "summary": "在结束授权、转为本地法人直营之后，原本100%在韩国生产的对华销售服装将改在中国生产。计划明年上半年在上海安福路开设约740㎡的首家直营旗舰店。",
+        "view": "直营再加上本地生产，价格和上新速度都能贴合中国市场。这看起来是韩国时尚从“进口品牌”走向“本地运营品牌”的信号。"
+      },
+      "en": {
+        "title": "K-fashion brand Mardi Mercredi to make China-bound stock locally from next spring/summer",
+        "summary": "After ending its licence and switching to direct operation through a local entity, it will move production of China-bound apparel — until now 100% made in Korea — to China. A first directly run flagship of about 740㎡ is planned on Shanghai's Anfu Road in H1 next year.",
+        "view": "Direct operation plus local production lets pricing and new-product speed match the Chinese market — a sign K-fashion is moving from 'imported brand' to 'locally run brand'."
+      }
     }
   ]
 }

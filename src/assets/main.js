@@ -80,11 +80,12 @@
     if (told === latest) return;
     toastShown = true;
     if (latest !== 'preview') { try { localStorage.setItem(tkey, latest); } catch (e) {} }
-    var label = key === 'reportSeen' ? '새 월간 리포트가 나왔어요' : '오늘의 데일리 뉴스가 올라왔어요';
+    var L = { zh: ['新一期月度报告已发布', '今日每日资讯已更新', '查看 →', '关闭提醒'], en: ['A new monthly report is out', "Today's daily news is up", 'View →', 'Close'] }[(document.documentElement.lang || 'ko').slice(0, 2)] || ['새 월간 리포트가 나왔어요', '오늘의 데일리 뉴스가 올라왔어요', '보기 →', '알림 닫기'];
+    var label = key === 'reportSeen' ? L[0] : L[1];
     var t = document.createElement('div');
     t.className = 'toast';
     t.setAttribute('role', 'status');
-    t.innerHTML = '<a class="toast__link" href="' + a.getAttribute('href') + '"><span class="toast__dot" aria-hidden="true"></span>' + label + '<span class="toast__go">보기 →</span></a><button type="button" class="toast__close" aria-label="알림 닫기">×</button>';
+    t.innerHTML = '<a class="toast__link" href="' + a.getAttribute('href') + '"><span class="toast__dot" aria-hidden="true"></span>' + label + '<span class="toast__go">' + L[2] + '</span></a><button type="button" class="toast__close" aria-label="' + L[3] + '">×</button>';
     document.body.appendChild(t);
     var hide = function () { t.classList.remove('is-in'); setTimeout(function () { t.remove(); }, 300); };
     t.querySelector('.toast__close').addEventListener('click', hide);

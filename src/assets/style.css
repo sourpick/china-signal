@@ -47,6 +47,11 @@ img { max-width: 100%; display: block; }
 .nav-new { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; vertical-align: super; }
 .nav-new[hidden] { display: none; }
 .header-actions { display: flex; gap: 10px; align-items: center; }
+.lang { display: flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 700; margin-right: 4px; }
+.lang a { padding: 4px 6px; border-radius: 6px; color: #8A8883; text-decoration: none; }
+.lang a:hover { color: var(--ink, #161616); }
+.lang a[aria-current] { color: var(--accent); }
+.i18n-note { margin: 16px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(200,16,46,.06); color: #6B6963; font-size: 13px; }
 .icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 .btn { height: 44px; padding: 0 20px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; font-family: inherit; }
 .btn:hover { color: #fff; filter: brightness(.92); }
@@ -407,6 +412,8 @@ img { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .site-header .wrap { gap: 12px; padding-top: 14px; padding-bottom: 0; }
   .header-actions { margin-left: auto; gap: 8px; }
+  .lang { font-size: 11px; margin-right: 0; }
+  .lang a { padding: 4px 3px; }
   .header-actions .icon-btn { width: 40px; height: 40px; }
   .header-actions .btn { height: 40px; padding: 0 16px; font-size: 13px; }
   .nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; margin: 0 -24px; padding: 4px 24px 14px; -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent); mask-image: linear-gradient(90deg, #000 84%, transparent); }

@@ -8,7 +8,17 @@
       "view": "쌍12가 ‘하루 승부’에서 열흘짜리 시즌으로 바뀌고, 쿠폰 창구가 AI 앱까지 넓어졌다. 당일 할인 폭보다 기간 내내 노출되고 다시 사게 만드는 동선 설계가 중요해진다.",
       "source": "新京报(新浪 전재)",
       "url": "https://finance.sina.com.cn/tech/roll/2026-12-03/doc-inkavyuc2228158.shtml",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "天猫双12销售期翻倍至10天，抖音开售推迟两天",
+        "summary": "天猫自12月4日20点至14日，比去年提前76小时开始。抖音12月5日开售，并首次把AI应用豆包纳入消费券发放渠道。",
+        "view": "双12从“一天决胜”变成十天的购物季，发券入口扩展到AI应用。比起当天折扣力度，贯穿整个周期的曝光和复购动线设计更重要。"
+      },
+      "en": {
+        "title": "Tmall doubles its Double 12 window to 10 days; Douyin starts two days later",
+        "summary": "Tmall runs from 8 p.m. on 4 Dec to the 14th, starting 76 hours earlier than last year. Douyin opens on 5 Dec and, for the first time, distributes coupons through its AI app Doubao.",
+        "view": "Double 12 has gone from a one-day battle to a ten-day season, with coupons now flowing through AI apps. Designing exposure and repurchase paths across the whole period matters more than the day-one discount."
+      }
     },
     {
       "field": "산업",
@@ -17,7 +27,17 @@
       "view": "점유율 70% 돌파로 신에너지차 전환은 사실상 끝났지만, 판매는 줄었다. 소득 기대가 약할 때 큰돈 드는 소비부터 미룬다는 신호로, 고가 제품은 ‘지금 사야 할 이유’를 따로 만들어야 한다.",
       "source": "CnEVPost",
       "url": "https://cnevpost.com/2026/12/03/china-nov-2026-nev-retail-preliminary-cpca/",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "11月中国新能源车零售下降10%，但渗透率首次突破70%",
+        "summary": "乘联会初步数据显示，新能源车零售118.9万辆（连续11个月下降），乘用车整体零售169.3万辆，下降24%。分析认为家庭收入预期偏弱，换车周期拉长。",
+        "view": "渗透率突破70%，新能源转型基本完成，但销量在下降。收入预期偏弱时，人们先推迟大额消费——高价产品需要另外创造“现在就买的理由”。"
+      },
+      "en": {
+        "title": "China's November NEV retail sales fell 10%, but penetration topped 70% for the first time",
+        "summary": "CPCA preliminary data: NEV retail of 1.189 million (11th straight monthly decline); total passenger-car retail 1.693 million, down 24%. Weak household income expectations are lengthening replacement cycles.",
+        "view": "With penetration past 70%, the NEV shift is essentially done, yet sales are falling. When income expectations are weak, big-ticket purchases get postponed first — premium products need a separate 'reason to buy now'."
+      }
     },
     {
       "field": "브랜드",
@@ -26,7 +46,17 @@
       "view": "제조사와 플랫폼이 전용 상품을 함께 만드는 협력이 늘고 있다. K브랜드도 단순 입점보다 플랫폼 전용 규격·패키지를 함께 기획하는 것이 협상 카드가 될 수 있다.",
       "source": "财闻(新浪 전재)",
       "url": "http://k.sina.com.cn/article_5953189932_162d6782c067055mx0.html",
-      "origin": "cn"
+      "origin": "cn",
+      "zh": {
+        "title": "伊利与京东签署覆盖流通、营销、物流、AI的战略协议",
+        "summary": "12月3日在北京签署。双方将共同开发在京东销售的高端、多规格产品，并共同探索乳品专属AI解决方案和出海。",
+        "view": "制造商与平台共同打造专供商品的合作越来越多。韩国品牌与其单纯入驻，不如与平台共同策划专属规格和包装，作为谈判筹码。"
+      },
+      "en": {
+        "title": "Yili and JD.com sign a strategic pact spanning distribution, marketing, logistics and AI",
+        "summary": "Signed in Beijing on 3 Dec. They will co-develop premium, multi-size products for JD.com and explore dairy-specific AI solutions and overseas expansion together.",
+        "view": "Manufacturer–platform co-developed exclusives are increasing. Rather than simply listing, K-brands can use platform-exclusive sizes and packaging as a bargaining chip."
+      }
     },
     {
       "field": "한중",
@@ -35,7 +65,17 @@
       "summary": "졸스가 한중 왕복 크루즈 선내 화장품 공급을 추진하고, 케이제이글로벌은 싼야 하이요우면세점에 한국 상품을 시범 공급한다. 올해 1~8월 크루즈 방한객은 128만 명으로 12.0% 늘었고, 8월 기준 중국 국적 비중은 57.7%였다.",
       "view": "중국 관광객과 만나는 접점이 시내 면세점에서 바다 위와 하이난으로 넓어지고 있다. 이동 중에 처음 써 보게 하는 체험형 진열이 관광객을 브랜드 고객으로 바꾸는 입구가 될 수 있다.",
       "source": "쿠키뉴스",
-      "url": "https://www.kukinews.com/article/view/kuk202612030215"
+      "url": "https://www.kukinews.com/article/view/kuk202612030215",
+      "zh": {
+        "title": "韩妆借中韩邮轮和海南免税店扩大中国游客营销",
+        "summary": "Jolse正推进向中韩往返邮轮供应化妆品，KJ Global在三亚海旅免税城试点供应韩国商品。今年1~8月邮轮访韩游客128万人次，增长12.0%；8月中国籍占比57.7%。",
+        "view": "与中国游客的接触点正从市内免税店扩展到海上和海南。在旅途中让人第一次试用的体验式陈列，可能成为把游客变成品牌顾客的入口。"
+      },
+      "en": {
+        "title": "K-beauty widens its reach to Chinese tourists via Korea–China cruises and Hainan duty-free",
+        "summary": "Jolse is pursuing cosmetics supply for Korea–China cruises, and KJ Global is trialling Korean products at Sanya's Haiyou duty-free mall. Cruise visitors to Korea reached 1.28 million in Jan–Aug, up 12.0%; Chinese nationals were 57.7% in August.",
+        "view": "Touchpoints with Chinese tourists are widening from city duty-free to the sea and Hainan. Experiential displays that let travellers try products en route could turn tourists into brand customers."
+      }
     }
   ]
 }
