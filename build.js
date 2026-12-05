@@ -262,7 +262,7 @@ const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}imag
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
-function layout({ title, description, root, active, body }) {
+function layout({ title, description, root, active, body, image, ogType, jsonld }) {
   const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국 소비 트렌드·마케팅 월간 아카이브`;
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -273,10 +273,11 @@ function layout({ title, description, root, active, body }) {
 <meta name="description" content="${esc(description || site.description)}">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(description || site.description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:site_name" content="中SIGNAL (중시그널)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="${site.url || root}assets/icons/icon-512.png">
+<meta property="og:image" content="${site.url || root}${image ? `images/${esc(image)}` : 'assets/icons/icon-512.png'}">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}
 <!--CANONICAL-->
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -774,7 +775,15 @@ ${markdown(p.body)}
   </div>
   ${subscribe()}
 </main>`;
-  write(`posts/${p.slug}.html`, layout({ title: p.title, description: p.dek, root, active: p.type === 'report' ? 'report' : '', body }));
+  const base = (site.url || '').replace(/\/?$/, '/');
+  const jsonld = site.url ? {
+    '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek || undefined,
+    image: p.image ? [`${base}images/${p.image}`] : undefined, datePublished: p.date || `${p.issue}-01`,
+    author: { '@type': 'Person', name: site.author, url: `${base}about` },
+    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${base}assets/icons/icon-512.png` } },
+    mainEntityOfPage: `${base}posts/${p.slug}`, inLanguage: 'ko', keywords: [...p.tags, ...p.keywords].join(', ') || undefined,
+  } : null;
+  write(`posts/${p.slug}.html`, layout({ title: p.title, description: p.dek, root, active: p.type === 'report' ? 'report' : '', body, image: p.image, ogType: 'article', jsonld }));
 }
 
 // ---------- 아카이브 ----------
@@ -799,7 +808,7 @@ function archive() {
   ${groups}
   <p class="empty" data-empty hidden>이 카테고리의 글은 준비 중입니다.</p>
 </main>`;
-  write('archive.html', layout({ title: '아카이브', root, active: 'archive', body }));
+  write('archive.html', layout({ title: '아카이브', description: '중국 소비 트렌드, 플랫폼 변화, 한국 브랜드의 중국 마케팅 사례를 월호와 분야별로 모아 봅니다.', root, active: 'archive', body }));
 }
 
 // ---------- About ----------
@@ -826,7 +835,7 @@ ${markdown(fs.readFileSync(P.about, 'utf8'))}
   </div>
 ${brandSections()}
 </main>`;
-  write('about.html', layout({ title: 'About', root, active: 'about', body }));
+  write('about.html', layout({ title: 'About', description: '中SIGNAL(중시그널)은 브랜드 마케터 sourpick이 중국 소비 시장의 변화를 매달 기록하는 아카이브입니다. 이름과 심볼에 담긴 의미를 소개합니다.', root, active: 'about', body }));
 }
 
 // ---------- 브랜드 스토리 ----------
