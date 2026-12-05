@@ -980,6 +980,7 @@ function sitemap() {
     { loc: base + 'about', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
+    ...['zh', 'en'].flatMap((c) => ['', 'about', ...(days.length ? ['daily'] : [])].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
