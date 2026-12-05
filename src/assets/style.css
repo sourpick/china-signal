@@ -425,10 +425,10 @@ img { max-width: 100%; display: block; }
 h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- 본문 숫자 카드: 숫자가 두 줄로 쪼개지지 않게 ---------- */
-.prose .stats .number b { font-size: clamp(30px, 2.6vw, 44px); white-space: nowrap; }
+.prose .stats .number b { font-size: clamp(22px, 2vw, 30px); white-space: nowrap; }
 
 @media (max-width: 640px) {
-  .prose .stats .number b { font-size: 38px; }
+  .prose .stats .number b { font-size: 28px; }
   /* 브랜드 공식(말풍선 + 中 + 신호 = 中SIGNAL)을 세로 한 줄로 */
   .formula { flex-direction: column; gap: 8px; padding: 28px 20px; }
   .formula__op { font-size: 28px; line-height: 1; }
