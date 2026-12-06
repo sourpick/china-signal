@@ -1136,7 +1136,7 @@ write('.nojekyll', '');
     if (bySlug[from]) continue;
     for (const pre of ['', ...LANGS.map((l) => l.code + '/')]) {
       const url = `${site.url || ''}${pre}posts/${to}`;
-      fs.writeFileSync(path.join(OUT, pre, 'posts', `${from}.html`), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(bySlug[to].title)}</title><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head><body><a href="${to}">${esc(bySlug[to].title)}</a></body></html>\n`);
+      fs.writeFileSync(path.join(OUT, pre, 'posts', `${from}.html`), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>中SIGNAL</title><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head><body><a href="${to}">${url}</a></body></html>\n`);
     }
   }
 }
