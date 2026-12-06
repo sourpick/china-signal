@@ -10,7 +10,7 @@
   "cover": "double11-service",
   "heroSide": [
     "instant-retail",
-    "buldak-china"
+    "kbrand-china-slowdown"
   ],
   "trending": [
     "popmart-cooldown",
@@ -19,13 +19,9 @@
   ],
   "featureCase": "visa-free-2028",
   "cases": [
-    "buldak-china",
-    "amore-greater-china",
-    "musinsa-seoul-china",
-    "gentle-monster-seongsu",
-    "lotte-christmas-seoul",
-    "korea-yearend-play",
-    "hwahae-rebrand"
+    "kbrand-china-slowdown",
+    "seoul-store-china",
+    "korea-yearend-play"
   ],
   "numbers": [
     {

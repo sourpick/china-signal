@@ -142,6 +142,13 @@ function customBlock(kind, content) {
     }).join('');
     return `<figure class="stats">${items}${src ? `<figcaption>출처: ${inline(src.replace('source:', '').trim())}</figcaption>` : ''}</figure>`;
   }
+  if (kind === 'compare') {
+    const src = lines.find((l) => l.startsWith('source:'));
+    const cap = lines.find((l) => l.startsWith('title:'));
+    const rows = lines.filter((l) => !/^(source|title):/.test(l)).map((l) => l.split('|').map((c) => c.trim()));
+    const [head, ...body] = rows;
+    return `<figure class="compare">${cap ? `<p class="eyebrow">${inline(cap.replace('title:', '').trim())}</p>` : ''}<div class="compare__wrap"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c, i) => i ? `<td>${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${src ? `<figcaption>출처: ${inline(src.replace('source:', '').trim())}</figcaption>` : ''}</figure>`;
+  }
   if (kind === 'checklist') {
     return `<div class="checklist"><p class="eyebrow">MARKETER CHECKLIST</p>${listHTML(lines, false)}</div>`;
   }
