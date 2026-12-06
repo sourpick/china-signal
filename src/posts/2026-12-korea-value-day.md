@@ -12,6 +12,7 @@ cover: 省
 source: 한국경제·서울신문·글로벌이코노믹 2026.11
 keywords: 性价比 가성비, 消费降级 하향 소비, 大创 다이소
 image: korea-value-day.jpg
+imagePos: 50% 5%
 imageCredit: 사진 [Kirakirameister](https://commons.wikimedia.org/wiki/File:Daiso_Namdaemun-ro_No.1_store.JPG) / CC BY-SA 3.0, Wikimedia Commons
 ---
 

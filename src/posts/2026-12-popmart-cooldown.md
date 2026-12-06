@@ -12,6 +12,7 @@ cover: 潮玩
 source: 第一财经·每日经济新闻 2026.10
 keywords: 潮玩 트렌디 토이, 泡泡玛特 팝마트, IP经济 IP 경제
 image: popmart-cooldown.jpg
+imagePos: 50% 24%
 imageCredit: 사진 [Zhou Guanhuai](https://commons.wikimedia.org/wiki/File:Pop_Mart_Store.jpg) / CC0, Wikimedia Commons
 ---
 
