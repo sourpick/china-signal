@@ -335,7 +335,7 @@ img { max-width: 100%; display: block; }
   .hero__label { left: 24px; top: 20px; }
   .hero__main .tile__char { font-size: 220px; }
   .card--row { flex-direction: column; }
-  .card--row .card__thumb { flex-basis: 140px; }
+  .card--row .card__thumb { flex: none; height: auto; min-height: 0; aspect-ratio: 16 / 10; }
   .feature-case__body { padding: 24px; }
   .prose blockquote { padding: 22px; font-size: 19px; }
 }
