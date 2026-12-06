@@ -338,6 +338,7 @@ ${body}
   <nav aria-label="연락처">
     <a href="${root}about">About</a>
     ${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('\n    ')}
+    <a href="mailto:${esc(site.email)}?subject=${encodeURIComponent('中SIGNAL 의견')}" data-feedback>의견 보내기</a>
     <span>${esc(site.email)}</span>
   </nav>
   <p class="copy">© ${new Date().getFullYear()} 中SIGNAL(중시그널) · ${esc(site.author)}. 각 수치의 출처는 글마다 표기했습니다.</p>
@@ -352,7 +353,7 @@ ${body}
     <p>아직 처음 만들어 운영하는 사이트인 만큼 부족하거나 서툰 부분이 있을 수 있습니다. 보내주시는 의견과 피드백은 하나씩 살펴보고, 좋은 방향으로 반영해 나가겠습니다.</p>
     <p>더 나은 中SIGNAL을 만들어 갈 수 있도록 많은 관심과 피드백 부탁드립니다.</p>
     <p>방문해 주셔서 감사합니다! :)</p>
-    <p class="welcome__mail"><a href="mailto:${esc(site.email)}?subject=${encodeURIComponent('中SIGNAL 의견')}">의견 보내기</a><span>${esc(site.email)}</span></p>
+    <p class="welcome__mail"><a data-feedback href="mailto:${esc(site.email)}?subject=${encodeURIComponent('中SIGNAL 의견')}">의견 보내기</a><span>${esc(site.email)}</span></p>
     <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
     <button type="button" class="welcome__today" data-welcome-today>일주일간 보지 않기</button>
   </div>

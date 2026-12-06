@@ -275,12 +275,6 @@
 (function () {
   var w = document.getElementById('welcome');
   if (!w) return;
-  // 의견 메일 제목을 페이지 언어에 맞춘다
-  var mail = w.querySelector('.welcome__mail a'), lang = (document.documentElement.lang || 'ko').toLowerCase();
-  if (mail) {
-    var subj = lang.indexOf('zh') === 0 ? '中SIGNAL 意见反馈' : lang.indexOf('en') === 0 ? '中SIGNAL feedback' : '中SIGNAL 의견';
-    mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
-  }
   var force = /[?&]welcome\b/.test(location.search), WEEK = 7 * 24 * 60 * 60 * 1000;
   var skip = false;
   try { skip = Date.now() < Number(localStorage.getItem('cs_welcome_until') || 0) || sessionStorage.getItem('cs_welcome') === '1'; } catch (e) {}
@@ -301,4 +295,13 @@
   });
   document.addEventListener('keydown', onKey);
   var ok = w.querySelector('.welcome__ok'); if (ok) ok.focus();
+})();
+
+// 의견 메일(팝업·푸터) 제목을 페이지 언어에 맞춘다
+(function () {
+  var lang = (document.documentElement.lang || 'ko').toLowerCase();
+  var subj = lang.indexOf('zh') === 0 ? '中SIGNAL 意见反馈' : lang.indexOf('en') === 0 ? '中SIGNAL feedback' : '中SIGNAL 의견';
+  document.querySelectorAll('a[data-feedback]').forEach(function (a) {
+    a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
+  });
 })();
