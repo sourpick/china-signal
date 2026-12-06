@@ -607,3 +607,5 @@ html:lang(zh-CN) body { word-break: normal; }
 .welcome__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 14px 0 0 !important; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 .welcome__mail a { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .welcome__mail span { font-size: 13px; color: var(--muted); }
+.hero__main { padding-top: 76px; }
+@media (max-width: 760px) { .hero__main { padding-top: 60px; } }

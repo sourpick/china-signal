@@ -702,6 +702,12 @@ function i18nPages() {
   }
   for (const lang of LANGS) {
     const dict = i18nDict(lang);
+    {
+      const tx = (v) => dict.get(v) || v;
+      const idx = posts.map((p) => ({ t: tx(p.title), d: tx(p.dek || ''), c: tx(catLabel(p)), k: [...p.tags.map(tx), ...p.keywords.map(tx), p.title].join(' '), u: `posts/${p.slug}`, i: p.issue.replace('-', '.') }));
+      fs.writeFileSync(path.join(OUT, 'assets', `search-index.${lang.code}.js`), `window.SEARCH_INDEX = ${JSON.stringify(idx)};\n`);
+    }
+    rss(lang, dict);
     const miss = new Set();
     for (const [rel, page] of Object.entries(PAGES)) {
       const depth = rel.split('/').length - 1;
@@ -726,6 +732,17 @@ function i18nPages() {
           .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
+      // 공유용 언어 값, 검색 색인, 구조화 정보도 언어에 맞춘다
+      html = html.replace('<meta property="og:locale" content="ko_KR">', `<meta property="og:locale" content="${lang.code === 'zh' ? 'zh_CN' : 'en_US'}">`);
+      html = html.replace('assets/search-index.js"', `assets/search-index.${lang.code}.js"`);
+      html = html.replace(/(type="application\/rss\+xml"[^>]*href="[^"]*\/)rss\.xml"/, `$1${lang.code}/rss.xml"`);
+      html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m0, a, body, c) => {
+        try {
+          const tr = (v) => typeof v === 'string' ? (/[가-힣]/.test(v) ? (dict.get(v) || dict.get(v.replace(/ — 中SIGNAL$/, '')) || v) : v)
+            : Array.isArray(v) ? v.map(tr) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'alternateName' ? x : k === 'inLanguage' ? lang.html : k === 'keywords' && typeof x === 'string' ? x.split(', ').map(tr).join(', ') : tr(x)])) : v;
+          return a + JSON.stringify(tr(JSON.parse(body))).replace(/</g, '\\u003c') + c;
+        } catch (e) { return m0; }
+      });
       const note = lang.idx === 0 ? '本页由韩文原文翻译。' : 'Translated from the Korean original.';
       html = html.replace(/(<main[^>]*>)/, `$1\n<p class="i18n-note">${note}</p>`);
       write(`${lang.code}/${rel}`, html);
@@ -1091,21 +1108,24 @@ function searchIndex() {
 }
 
 // ---------- RSS (네이버·RSS 리더용) ----------
-function rss() {
+function rss(lang, dict) {
   if (!site.url) return;
-  const base = site.url.endsWith('/') ? site.url : site.url + '/';
+  const root0 = site.url.endsWith('/') ? site.url : site.url + '/';
+  const base = root0 + (lang ? lang.code + '/' : '');
+  const tx = (v) => (dict && dict.get(v)) || v;
+  const fieldTx = (v) => tx(v);
   const d822 = (s) => new Date(`${s}T09:00:00+09:00`).toUTCString();
   const items = [
-    ...posts.map((p) => ({ title: p.title, link: `${base}posts/${p.slug}`, desc: p.dek || '', date: p.date || `${p.issue}-01`, cat: catLabel(p) })),
-    ...days.slice(0, 14).map((d) => ({ title: `DAILY SIGNAL ${d.date.replace(/-/g, '.')}`, link: `${base}daily#d-${d.date}`, desc: d.items.map((x) => `[${x.field}] ${x.title}`).join(' / '), date: d.date, cat: '데일리' })),
+    ...posts.map((p) => ({ title: tx(p.title), link: `${base}posts/${p.slug}`, desc: tx(p.dek || ''), date: p.date || `${p.issue}-01`, cat: tx(catLabel(p)) })),
+    ...days.slice(0, 14).map((d) => ({ title: `DAILY SIGNAL ${d.date.replace(/-/g, '.')}`, link: `${base}daily#d-${d.date}`, desc: d.items.map((x) => `[${fieldTx(x.field)}] ${(lang && x[lang.code] && x[lang.code].title) || x.title}`).join(' / '), date: d.date, cat: lang ? 'Daily' : '데일리' })),
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
-  write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
+  write((lang ? lang.code + '/' : '') + 'rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>${esc(site.name)}</title>
   <link>${esc(base)}</link>
-  <description>${esc(site.description)}</description>
-  <language>ko</language>
+  <description>${esc(tx(site.description))}</description>
+  <language>${lang ? lang.html : 'ko'}</language>
   <atom:link href="${esc(base)}rss.xml" rel="self" type="application/rss+xml"/>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items.map((i) => `  <item>
