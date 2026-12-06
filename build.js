@@ -491,7 +491,7 @@ function trendLines() {
         <p class="source">출처: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a></p>
       </li>`;
   };
-  return `<h3 class="news__group" id="trendlines"><span>TREND LINES</span>숫자로 보는 흐름 · 매달 한 점씩 쌓입니다</h3>
+  return `<h3 class="news__group" id="trendlines"><span>TREND LINES</span>숫자로 보는 흐름</h3>
     <ol class="tl">
       ${all.map(card).join('\n      ')}
     </ol>`;
@@ -629,7 +629,7 @@ function dailyPage() {
   </section>`).join('\n  ')}
   <nav class="pager" data-pager aria-label="Pages"></nav>
 </main>`;
-  write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
+  write('daily.html', layout({ title: '데일리 중국·한국 경제 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
 }
 
 // ---------- 이달의 중국 검색어 (issues/*.json 의 buzz, 비어 있으면 섹션 숨김) ----------
@@ -997,7 +997,7 @@ function notFound() {
   const body = `<main class="wrap">
   <section class="page-title">
     <h1>404</h1>
-    <p>찾는 페이지가 없어요. 주소가 바뀌었거나 삭제된 글일 수 있습니다.</p>
+    <p>찾는 페이지가 없습니다. 주소가 바뀌었거나 삭제된 글일 수 있습니다.</p>
   </section>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 96px">
     <a class="btn" href="/">홈으로 <span aria-hidden="true">→</span></a>

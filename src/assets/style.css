@@ -641,3 +641,9 @@ html:lang(zh-CN) body { word-break: normal; }
 @media (max-width: 520px) { .numbers--wide { grid-template-columns: 1fr; } }
 #followup .tl, #followup .follow { margin-top: 12px; }
 #followup .news__group { margin-top: 28px; }
+@media (max-width: 640px) {
+  .tl, .follow { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -16px; padding: 0 16px 8px 0; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tl::-webkit-scrollbar, .follow::-webkit-scrollbar { display: none; }
+  .tl > li, .follow > li { flex: 0 0 84%; scroll-snap-align: start; }
+  #daily.section .daily__list li > div > p:not(.source) { display: none; }
+}
