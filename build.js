@@ -866,8 +866,6 @@ function home() {
     </div>
   </section>
 
-  ${chips(root)}
-
   ${homeCompare(root)}
 
   <section class="section" id="trend">
