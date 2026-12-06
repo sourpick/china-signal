@@ -258,7 +258,7 @@ const tileStyle = (p) => {
   const fg = p.coverFg || 'var(--cream)';
   return `--tile-bg:${esc(bg)};--tile-fg:${esc(fg)}`;
 };
-const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}images/${esc(p.image)}" alt="" loading="lazy" decoding="async">` : '');
+const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}images/${esc(p.image)}"${p.imagePos ? ` style="object-position:${esc(p.imagePos)}"` : ''} alt="" loading="lazy" decoding="async">` : '');
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
@@ -459,14 +459,14 @@ function newsGroups(items) {
 }
 
 // ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
-function dailyList(d) {
+function dailyList(d, { brief = false } = {}) {
   const list = (items) => `<ol class="daily__list">
       ${items.map((n) => `<li>
         <span class="pill pill--soft">${esc(n.field)}</span>
         <div>
           <a class="daily__title" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
           ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
-          ${n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
+          ${!brief && n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
           <p class="source">출처: ${esc(n.source)}</p>
         </div>
       </li>`).join('\n      ')}
@@ -488,7 +488,8 @@ function dailyHome(root) {
       <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국·한국 경제 뉴스</span></h2>
       <a class="more" href="${root}daily">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
-    ${dailyList({ ...d, items: [...d.items.filter((n) => n.origin !== 'kr').slice(0, 2), ...d.items.filter((n) => n.origin === 'kr').slice(0, 2)] })}
+    ${dailyList({ ...d, items: [...d.items.filter((n) => n.origin !== 'kr').slice(0, 2), ...d.items.filter((n) => n.origin === 'kr').slice(0, 2)] }, { brief: true })}
+    <a class="daily__all" href="${root}daily">마케터의 시선까지 전체 보기 <span class="arrow">${ICON_ARROW}</span></a>
   </section>`;
 }
 // 데일리 달력: 월별 표를 모두 만들고, main.js가 한 달씩 보여 준다. 뉴스가 있는 날만 누를 수 있다
@@ -785,7 +786,7 @@ function home() {
         ${fc.source ? `<p class="source">출처: ${esc(fc.source)}</p>` : ''}
       </div>
     </a>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="grid case-grid">
       ${cases.map((p, i) => rowCard(p, root, i + 2)).join('\n      ')}
     </div>
   </section>

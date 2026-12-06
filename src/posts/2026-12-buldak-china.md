@@ -14,6 +14,7 @@ source: 머니투데이 2026.11.06
 keywords: 火鸡面 불닭볶음면, 韩国拉面 한국 라면, 零食渠道 간식 채널
 image: buldak-china.jpg
 imageCredit: 사진 [Republic of Korea](https://commons.wikimedia.org/wiki/File:Korea_International_Ramyeon_Fair_%E2%80%93_Samyang_Buldak_20250404.jpg) / CC BY-SA 2.0, Wikimedia Commons
+imagePos: 60% 50%
 ---
 
 ## 01 무슨 일이 있었나
