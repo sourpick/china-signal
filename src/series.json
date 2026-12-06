@@ -9,8 +9,22 @@
     "source": "国家统计局",
     "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965839.html",
     "points": [
-      { "period": "2026-09", "value": 1.1 },
-      { "period": "2026-10", "value": 0.4 }
+      {
+        "period": "2026-07",
+        "value": 0.6
+      },
+      {
+        "period": "2026-08",
+        "value": 0.4
+      },
+      {
+        "period": "2026-09",
+        "value": 1.1
+      },
+      {
+        "period": "2026-10",
+        "value": 0.4
+      }
     ]
   },
   {
@@ -23,24 +37,50 @@
     "source": "국가데이터처(뉴스1 2026.12.02)",
     "url": "https://www.fnnews.com/news/202612020832014763",
     "points": [
-      { "period": "2026-08", "value": 3.1 },
-      { "period": "2026-09", "value": 2.9 },
-      { "period": "2026-10", "value": 2.8 },
-      { "period": "2026-11", "value": 2.7 }
+      {
+        "period": "2026-08",
+        "value": 3.1
+      },
+      {
+        "period": "2026-09",
+        "value": 2.9
+      },
+      {
+        "period": "2026-10",
+        "value": 2.8
+      },
+      {
+        "period": "2026-11",
+        "value": 2.7
+      }
     ]
   },
   {
     "id": "kr-inbound",
     "name": "방한 외국인 관광객",
-    "note": "월간 방한객 수",
+    "note": "월간 방한객 수 (만 명 단위로 반올림)",
     "unit": "만 명",
     "deltaUnit": "만 명",
     "decimals": 0,
     "source": "한국관광공사(연합뉴스 2026.11.26)",
     "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1445325",
     "points": [
-      { "period": "2026-09", "value": 206 },
-      { "period": "2026-10", "value": 216 }
+      {
+        "period": "2026-07",
+        "value": 209
+      },
+      {
+        "period": "2026-08",
+        "value": 225
+      },
+      {
+        "period": "2026-09",
+        "value": 206
+      },
+      {
+        "period": "2026-10",
+        "value": 216
+      }
     ]
   }
 ]

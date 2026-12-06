@@ -266,7 +266,7 @@
   });
 })();
 
-// 인사 팝업: 방문(탭)마다 한 번. ‘오늘 하루 보지 않기’를 누르면 그날은 안 뜬다. 미리보기는 주소 끝에 ?welcome
+// 인사 팝업: 방문(탭)마다 한 번. ‘일주일간 보지 않기’를 누르면 7일 동안 안 뜬다. 미리보기는 주소 끝에 ?welcome
 (function () {
   var w = document.getElementById('welcome');
   if (!w) return;
@@ -276,17 +276,16 @@
     var subj = lang.indexOf('zh') === 0 ? '中SIGNAL 意见反馈' : lang.indexOf('en') === 0 ? '中SIGNAL feedback' : '中SIGNAL 의견';
     mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
   }
-  var force = /[?&]welcome\b/.test(location.search);
-  var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  var force = /[?&]welcome\b/.test(location.search), WEEK = 7 * 24 * 60 * 60 * 1000;
   var skip = false;
-  try { skip = localStorage.getItem('cs_welcome_day') === today || sessionStorage.getItem('cs_welcome') === '1'; } catch (e) {}
+  try { skip = Date.now() < Number(localStorage.getItem('cs_welcome_until') || 0) || sessionStorage.getItem('cs_welcome') === '1'; } catch (e) {}
   if (skip && !force) return;
   function close(forToday) {
     w.hidden = true;
     document.removeEventListener('keydown', onKey);
     try {
       sessionStorage.setItem('cs_welcome', '1');
-      if (forToday) localStorage.setItem('cs_welcome_day', today);
+      if (forToday) localStorage.setItem('cs_welcome_until', String(Date.now() + WEEK));
     } catch (e) {}
   }
   function onKey(e) { if (e.key === 'Escape') close(false); }

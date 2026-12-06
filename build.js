@@ -354,7 +354,7 @@ ${body}
     <p>방문해 주셔서 감사합니다! :)</p>
     <p class="welcome__mail"><a href="mailto:${esc(site.email)}?subject=${encodeURIComponent('中SIGNAL 의견')}">의견 보내기</a><span>${esc(site.email)}</span></p>
     <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
-    <button type="button" class="welcome__today" data-welcome-today>오늘 하루 보지 않기</button>
+    <button type="button" class="welcome__today" data-welcome-today>일주일간 보지 않기</button>
   </div>
 </div>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
@@ -491,25 +491,23 @@ function trendLines() {
         <p class="source">출처: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a></p>
       </li>`;
   };
-  return `<section class="section" id="trendlines">
-    <div class="section-rule">
-      <h2>TREND LINES</h2>
-      <p>숫자로 보는 흐름 · 매달 한 점씩 쌓입니다</p>
-    </div>
+  return `<h3 class="news__group" id="trendlines"><span>TREND LINES</span>숫자로 보는 흐름 · 매달 한 점씩 쌓입니다</h3>
     <ol class="tl">
       ${all.map(card).join('\n      ')}
-    </ol>
-  </section>`;
+    </ol>`;
 }
 
 function followUp(root) {
   const items = issue.followup || [];
-  if (!items.length) return '';
+  const lines = trendLines();
+  if (!items.length && !lines) return '';
   return `<section class="section" id="followup">
     <div class="section-rule">
       <h2>FOLLOW-UP</h2>
-      <p>지난 호 그 주제, 이번 달엔</p>
+      <p>지난달과 이어 보기</p>
     </div>
+    ${lines}
+    ${items.length ? `<h3 class="news__group"><span>LAST ISSUE</span>지난 호 그 주제, 이번 달엔</h3>
     <ol class="follow">
       ${items.map((f) => `<li class="follow__item">
         <h3>${f.slug && bySlug[f.slug] ? `<a href="${postUrl(bySlug[f.slug], root)}">${esc(f.topic)}</a>` : esc(f.topic)}</h3>
@@ -519,7 +517,7 @@ function followUp(root) {
         </div>
         <p class="source">출처: ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source)}</p>
       </li>`).join('\n      ')}
-    </ol>
+    </ol>` : ''}
   </section>`;
 }
 
@@ -904,38 +902,19 @@ function home() {
     </div>
   </section>
 
-  ${dailyHome(root)}
-
   ${chinaBuzz()}
   ${koreaNow()}
 
-  <section class="section split">
-    <div class="split__main">
+  <section class="section" id="numbers">
       <h2 style="margin:0 0 16px"><span class="h-en">NUMBERS OF THE MONTH</span> <span class="h-ko">이달의 숫자</span></h2>
-      <div class="numbers">
+      <div class="numbers numbers--wide">
         ${issue.numbers.map((n) => `<div class="number"><b>${esc(n.value)}</b><p>${esc(n.text)}</p><p class="source">출처: ${esc(n.source)}</p></div>`).join('\n        ')}
       </div>
-    </div>
-    <aside class="split__side" id="platform">
-      <div class="box">
-        <h2>PLATFORM GUIDE</h2>
-        <ul class="list">
-          ${site.platforms.map((pl) => `<li><a href="archive#platform">${esc(pl.name)} <span class="han">${esc(pl.han)}</span></a></li>`).join('\n          ')}
-        </ul>
-      </div>
-      <div class="box">
-        <h2>ARCHIVE</h2>
-        <ul class="list">
-          ${issues.map((is, i) => `<li><a class="${i === 0 ? 'current' : ''}" href="archive#issue-${esc(is.id)}">${esc(is.label)} · Vol.${String(is.vol).padStart(2, '0')} <span class="han">${esc(is.theme)}</span></a></li>`).join('\n          ')}
-          <li><span class="row">${nextMonth(issue.id)} · Vol.${String(issue.vol + 1).padStart(2, '0')} <span style="font-size:13px">발행 예정</span></span></li>
-        </ul>
-      </div>
-    </aside>
   </section>
 
-  ${trendLines()}
-
   ${followUp(root)}
+
+  ${dailyHome(root)}
 
   ${newsBrief()}
 

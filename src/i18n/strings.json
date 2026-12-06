@@ -1419,5 +1419,17 @@
   "한국관광공사(연합뉴스 2026.11.26)": [
     "韩国观光公社（韩联社 2026.11.26）",
     "Korea Tourism Organization (Yonhap, Nov 26, 2026)"
+  ],
+  "일주일간 보지 않기": [
+    "一周内不再显示",
+    "Don’t show for a week"
+  ],
+  "지난달과 이어 보기": [
+    "与上月对照",
+    "Picking up from last month"
+  ],
+  "월간 방한객 수 (만 명 단위로 반올림)": [
+    "月度访韩人数（四舍五入到万人）",
+    "Monthly arrivals (rounded to the nearest 10,000)"
   ]
 }
