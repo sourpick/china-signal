@@ -61,6 +61,44 @@
     {
       "field": "브랜드",
       "origin": "kr",
+      "title": "파리바게뜨, 딸기 케이크 ‘베리밤’ 6종으로 늘려…작년엔 보름 만에 25만 개",
+      "summary": "파리바게뜨가 겨울 딸기 케이크 ‘베리밤’ 시리즈를 지난해 3종에서 6종으로 늘렸다. 지난해 시리즈는 약 2주 만에 25만 개 넘게 팔렸고, 크리스마스이브 하루에만 대표 제품이 5만 개 넘게 팔렸다.",
+      "view": "딸기 케이크는 이제 크리스마스 한 철 상품이 아니라 겨울 내내 이어지는 시즌 브랜드가 됐다. 이미 검증된 이름을 유지한 채 라인을 넓히는 것이 신제품보다 안전한 선택으로 보인다.",
+      "source": "머니투데이",
+      "url": "https://www.mt.co.kr/living/2026/12/04/2026120410474142221",
+      "zh": {
+        "title": "巴黎贝甜草莓蛋糕“Berry Bomb”扩至6款，去年半个月卖出25万个",
+        "summary": "巴黎贝甜把冬季草莓蛋糕“Berry Bomb”系列从去年的3款扩充到6款。去年该系列约两周售出超过25万个，招牌产品仅平安夜一天就卖出5万多个。",
+        "view": "草莓蛋糕已不再是圣诞节的一季商品，而成了贯穿整个冬天的季节品牌。保留已被验证的名字、扩展产品线，似乎比推出全新产品更稳妥。"
+      },
+      "en": {
+        "title": "Paris Baguette expands its ‘Berry Bomb’ strawberry cakes to six; last year 250,000 sold in two weeks",
+        "summary": "Paris Baguette grew its winter strawberry cake series ‘Berry Bomb’ from three items last year to six. Last year the series sold more than 250,000 cakes in about two weeks, and the flagship sold over 50,000 on Christmas Eve alone.",
+        "view": "Strawberry cake is no longer a Christmas-only item but a season-long winter brand. Widening a proven name looks safer than launching something entirely new."
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "카카오, 루이비통과 ‘홀리데이 에디션’ 이모티콘 16종 무료 배포",
+      "summary": "카카오가 루이비통과 협업한 움직이는 이모티콘 16종을 내놨다. 카카오톡에서 루이비통 채널을 친구로 추가하면 선착순으로 무료로 받을 수 있다.",
+      "view": "명품 브랜드가 매장 대신 매일 쓰는 메신저 안으로 들어왔다. 이모티콘은 친구 추가라는 관계를 남기기 때문에, 한 번 쓰고 끝나는 광고보다 오래 남는 접점이 될 수 있다.",
+      "source": "뉴스1",
+      "url": "https://www.news1.kr/it-science/internet-platform/6376257",
+      "zh": {
+        "title": "Kakao与路易威登合作推出16款“节日版”表情，免费发放",
+        "summary": "Kakao推出与路易威登合作的16款动态表情。在KakaoTalk添加路易威登频道为好友，即可先到先得免费领取。",
+        "view": "奢侈品牌没有守在门店，而是进入了人们每天使用的聊天软件。表情会留下“加好友”这层关系，可能比用完即止的广告更持久。"
+      },
+      "en": {
+        "title": "Kakao gives away 16 free ‘Holiday Edition’ emoticons made with Louis Vuitton",
+        "summary": "Kakao released 16 animated emoticons made with Louis Vuitton. Users who add the Louis Vuitton channel as a friend on KakaoTalk can get them free, first come, first served.",
+        "view": "A luxury brand stepped into the messenger people use every day instead of waiting in stores. Because emoticons leave a ‘friend’ connection behind, they can be a longer-lasting touchpoint than a one-off ad."
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
       "title": "LF 캐주얼 브랜드 던스트, 중국 항저우 헝롱광장에 팝업스토어",
       "summary": "LF 자회사 씨티닷츠가 운영하는 던스트가 항저우의 프리미엄 쇼핑몰 헝롱광장에 팝업을 열었다고 4일 밝혔다. 매출 목표나 기간 같은 수치는 공개되지 않았다.",
       "view": "K패션의 중국 첫발이 팝업으로 이어지고 있다. 팝업은 정식 매장 전에 현지 반응을 적은 비용으로 확인하는 테스트 무대로 쓰이는 것으로 보인다.",
