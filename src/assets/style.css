@@ -526,7 +526,8 @@ html:lang(zh-CN) body { word-break: normal; }
 .case-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .case-grid > * { grid-column: span 2; }
 .case-grid > :nth-last-child(2):nth-child(3n+1), .case-grid > :last-child:nth-child(3n+2) { grid-column: span 3; }
-.case-grid > :last-child:nth-child(3n+1) { grid-column: span 6; }
+@media (min-width: 981px) { .case-grid:has(> :last-child:nth-child(3n+1)) > :nth-last-child(-n+4) { grid-column: span 3; } }
+.case-grid > :only-child { grid-column: span 6; }
 @media (max-width: 980px) {
   .case-grid > *, .case-grid > :nth-last-child(2):nth-child(3n+1), .case-grid > :last-child:nth-child(3n+2) { grid-column: span 3; }
   .case-grid > :last-child:nth-child(odd) { grid-column: span 6; }
