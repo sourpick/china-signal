@@ -342,6 +342,16 @@ ${body}
   </nav>
   <p class="copy">© ${new Date().getFullYear()} 中SIGNAL(중시그널) · ${esc(site.author)}. 각 수치의 출처는 글마다 표기했습니다.</p>
 </div></footer>
+<div class="welcome" id="welcome" hidden>
+  <div class="welcome__box" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <button type="button" class="welcome__close" aria-label="닫기" data-welcome-close>×</button>
+    <p class="eyebrow">WELCOME</p>
+    <h2 id="welcome-title">中SIGNAL에 오신 것을 환영합니다</h2>
+    <p>중국과 한국에 관심 있는 분들을 위해 만들었습니다.</p>
+    <p>관련 뉴스를 통해 경제를 조금 더 쉽게 파악하셨으면 하는 마음으로 만든 사이트입니다. 많은 이용 부탁드립니다.</p>
+    <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
+  </div>
+</div>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
 <script src="${root}assets/search-index.js"></script>
 <script src="${root}assets/main.js"></script>

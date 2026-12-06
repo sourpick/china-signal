@@ -265,3 +265,22 @@
     });
   });
 })();
+
+// 첫 방문 인사 팝업: 브라우저마다 한 번만. 미리보기는 주소 끝에 ?welcome
+(function () {
+  var w = document.getElementById('welcome');
+  if (!w) return;
+  var force = /[?&]welcome\b/.test(location.search), seen = false;
+  try { seen = localStorage.getItem('cs_welcome') === '1'; } catch (e) {}
+  if (seen && !force) return;
+  function close() {
+    w.hidden = true;
+    document.removeEventListener('keydown', onKey);
+    try { localStorage.setItem('cs_welcome', '1'); } catch (e) {}
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  w.hidden = false;
+  w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('[data-welcome-close]')) close(); });
+  document.addEventListener('keydown', onKey);
+  var ok = w.querySelector('.welcome__ok'); if (ok) ok.focus();
+})();

@@ -591,3 +591,12 @@ html:lang(zh-CN) body { word-break: normal; }
 .follow__now .follow__tag { background: var(--accent); border-color: var(--accent); color: #fff; }
 .follow__item .source { margin: auto 0 0; font-size: 12px; color: var(--muted); }
 .follow__item .source a { text-decoration: underline; text-underline-offset: 2px; }
+
+.welcome { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,20,20,.55); }
+.welcome[hidden] { display: none; }
+.welcome__box { position: relative; width: 100%; max-width: 440px; background: var(--card); border-radius: var(--radius); padding: 32px 28px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.welcome__box .eyebrow { margin: 0 0 8px; color: var(--accent); }
+.welcome__box h2 { margin: 0 0 14px; font-family: var(--font-serif); font-weight: 900; font-size: 24px; line-height: 1.35; word-break: keep-all; }
+.welcome__box p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; word-break: keep-all; }
+.welcome__ok { margin-top: 12px; width: 100%; justify-content: center; cursor: pointer; border: 0; font: inherit; font-weight: 700; }
+.welcome__close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--muted); }
