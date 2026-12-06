@@ -445,7 +445,7 @@ function newsBrief() {
   return `<section class="section" id="news">
     <div class="section-rule">
       <h2>TOP 5 NEWS</h2>
-      <p>이달의 뉴스 5 · ${esc(issue.label)} 한 달을 정리한 핵심 뉴스</p>
+      <p>지난 한 달을 정리한 핵심 뉴스 5</p>
     </div>
     <ol class="news news--top">
       ${items.slice(0, 5).map((n, i) => `<li class="news__item">
