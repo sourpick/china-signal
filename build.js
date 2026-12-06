@@ -350,6 +350,7 @@ ${body}
     <p>중국과 한국에 관심 있는 분들을 위해 만들었습니다.</p>
     <p>관련 뉴스를 통해 경제를 조금 더 쉽게 파악하셨으면 하는 마음으로 만든 사이트입니다. 많은 이용 부탁드립니다.</p>
     <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
+    <button type="button" class="welcome__today" data-welcome-today>오늘 하루 보지 않기</button>
   </div>
 </div>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>

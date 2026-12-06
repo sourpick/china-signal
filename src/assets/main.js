@@ -266,21 +266,29 @@
   });
 })();
 
-// 첫 방문 인사 팝업: 브라우저마다 한 번만. 미리보기는 주소 끝에 ?welcome
+// 인사 팝업: 방문(탭)마다 한 번. ‘오늘 하루 보지 않기’를 누르면 그날은 안 뜬다. 미리보기는 주소 끝에 ?welcome
 (function () {
   var w = document.getElementById('welcome');
   if (!w) return;
-  var force = /[?&]welcome\b/.test(location.search), seen = false;
-  try { seen = localStorage.getItem('cs_welcome') === '1'; } catch (e) {}
-  if (seen && !force) return;
-  function close() {
+  var force = /[?&]welcome\b/.test(location.search);
+  var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  var skip = false;
+  try { skip = localStorage.getItem('cs_welcome_day') === today || sessionStorage.getItem('cs_welcome') === '1'; } catch (e) {}
+  if (skip && !force) return;
+  function close(forToday) {
     w.hidden = true;
     document.removeEventListener('keydown', onKey);
-    try { localStorage.setItem('cs_welcome', '1'); } catch (e) {}
+    try {
+      sessionStorage.setItem('cs_welcome', '1');
+      if (forToday) localStorage.setItem('cs_welcome_day', today);
+    } catch (e) {}
   }
-  function onKey(e) { if (e.key === 'Escape') close(); }
+  function onKey(e) { if (e.key === 'Escape') close(false); }
   w.hidden = false;
-  w.addEventListener('click', function (e) { if (e.target === w || e.target.closest('[data-welcome-close]')) close(); });
+  w.addEventListener('click', function (e) {
+    if (e.target.closest('[data-welcome-today]')) close(true);
+    else if (e.target === w || e.target.closest('[data-welcome-close]')) close(false);
+  });
   document.addEventListener('keydown', onKey);
   var ok = w.querySelector('.welcome__ok'); if (ok) ok.focus();
 })();
