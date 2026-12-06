@@ -446,6 +446,62 @@ function subscribe() {
 
 // ---------- 이달의 뉴스 (issues/*.json 의 news, 비어 있으면 섹션 숨김) ----------
 const TODO = /\[작성 필요\]/;
+// ---------- 홈: 이달의 비교표 (월호 json의 featureCompare: 글 slug) ----------
+function homeCompare(root) {
+  const p = issue.featureCompare && bySlug[issue.featureCompare];
+  const m = p && /^:::compare\s*\n([\s\S]*?)^:::\s*$/m.exec(p.body || '');
+  if (!m) return '';
+  return `<section class="section" id="compare">
+    <div class="section-rule">
+      <h2>COMPARE</h2>
+      <p>이달의 비교표</p>
+    </div>
+    <div class="home-compare">
+      ${customBlock('compare', m[1])}
+      <a class="home-compare__link" href="${postUrl(p, root)}"><span>${esc(p.title)}</span><span class="arrow">${ICON_ARROW}</span></a>
+    </div>
+  </section>`;
+}
+
+// ---------- 홈: 숫자로 보는 흐름 (src/series.json, 매달 한 점씩 쌓는다) ----------
+function trendLines() {
+  const file = path.join(SRC, 'series.json');
+  const all = (fs.existsSync(file) ? readJSON(file) : []).filter((x) => x.points && x.points.length >= 2);
+  if (!all.length) return '';
+  const W = 280, H = 96, L = 14, R = 14, T = 26, B = 22;
+  const card = (x) => {
+    const pts = x.points.slice(-12), n = pts.length, dec = x.decimals || 0;
+    const fmt = (v) => v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const vals = pts.map((q) => q.value), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+    const X = (i) => L + (i * (W - L - R)) / (n - 1), Y = (v) => T + (1 - (v - lo) / span) * (H - T - B);
+    const lab = (q) => q.period.slice(2).replace('-', '.');
+    const last = pts[n - 1], prev = pts[n - 2], diff = last.value - prev.value;
+    const sign = diff > 0 ? '+' : diff < 0 ? '−' : '±';
+    const line = pts.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(q.value).toFixed(1)}`).join(' ');
+    const marks = pts.map((q, i) => {
+      const cx = X(i).toFixed(1), cy = Y(q.value).toFixed(1), end = i === n - 1, first = i === 0;
+      const anchor = first ? 'start' : end ? 'end' : 'middle', tx = first ? X(i) - 6 : end ? X(i) + 6 : X(i);
+      return `<g class="tl__pt${end ? ' is-last' : ''}${first || end ? ' is-labeled' : ''}" tabindex="0"><circle class="tl__hit" cx="${cx}" cy="${cy}" r="14"/><circle class="tl__dot" cx="${cx}" cy="${cy}" r="4.5"/><text class="tl__val" x="${tx.toFixed(1)}" y="${(Y(q.value) - 10).toFixed(1)}" text-anchor="${anchor}">${fmt(q.value)}</text><text class="tl__x" x="${tx.toFixed(1)}" y="${H - 4}" text-anchor="${anchor}">${lab(q)}</text></g>`;
+    }).join('');
+    return `<li class="tl__item">
+        <h3>${esc(x.name)}</h3>
+        <p class="tl__note">${esc(x.note || '')}</p>
+        <p class="tl__now"><b>${fmt(last.value)}</b><span class="tl__unit">${esc(x.unit)}</span><span class="tl__delta"><span>${lab(prev)} → ${lab(last)} · ${sign}${fmt(Math.abs(diff))}</span><span>${esc(x.deltaUnit || x.unit)}</span></span></p>
+        <svg class="tl__chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.name)}"><title>${pts.map((q) => `${lab(q)} ${fmt(q.value)}`).join(', ')}</title><path class="tl__line" d="${line}"/>${marks}</svg>
+        <p class="source">출처: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a></p>
+      </li>`;
+  };
+  return `<section class="section" id="trendlines">
+    <div class="section-rule">
+      <h2>TREND LINES</h2>
+      <p>숫자로 보는 흐름 · 매달 한 점씩 쌓입니다</p>
+    </div>
+    <ol class="tl">
+      ${all.map(card).join('\n      ')}
+    </ol>
+  </section>`;
+}
+
 function followUp(root) {
   const items = issue.followup || [];
   if (!items.length) return '';
@@ -813,6 +869,8 @@ function home() {
 
   ${chips(root)}
 
+  ${homeCompare(root)}
+
   <section class="section" id="trend">
     <div class="section-bar">
       <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 주목할 중국·한국 소비 트렌드</span></h2>
@@ -874,6 +932,8 @@ function home() {
       </div>
     </aside>
   </section>
+
+  ${trendLines()}
 
   ${followUp(root)}
 

@@ -1375,5 +1375,49 @@
   "의견 보내기": [
     "发送意见",
     "Send feedback"
+  ],
+  "이달의 비교표": [
+    "本月对比表",
+    "This month’s comparison"
+  ],
+  "숫자로 보는 흐름 · 매달 한 점씩 쌓입니다": [
+    "用数字看趋势 · 每月增加一个数据点",
+    "Trends in numbers · one new point every month"
+  ],
+  "중국 소매판매 증가율": [
+    "中国社会消费品零售总额增速",
+    "China retail sales growth"
+  ],
+  "사회소비품 소매판매, 전년 동월 대비": [
+    "社会消费品零售总额，同比",
+    "Total retail sales of consumer goods, year on year"
+  ],
+  "한국 소비자물가 상승률": [
+    "韩国消费者物价涨幅",
+    "Korea consumer price inflation"
+  ],
+  "전년 동월 대비": [
+    "同比",
+    "Year on year"
+  ],
+  "국가데이터처(뉴스1 2026.12.02)": [
+    "韩国国家数据处（News1 2026.12.02）",
+    "Statistics Korea (News1, Dec 2, 2026)"
+  ],
+  "방한 외국인 관광객": [
+    "访韩外国游客",
+    "Foreign visitors to Korea"
+  ],
+  "월간 방한객 수": [
+    "月度访韩人数",
+    "Monthly arrivals"
+  ],
+  "만 명": [
+    "万人",
+    "× 10,000 people"
+  ],
+  "한국관광공사(연합뉴스 2026.11.26)": [
+    "韩国观光公社（韩联社 2026.11.26）",
+    "Korea Tourism Organization (Yonhap, Nov 26, 2026)"
   ]
 }

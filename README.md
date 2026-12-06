@@ -133,3 +133,9 @@ npm start
 - 월호 json의 `news` 5개는 **지난달**(발행 월의 바로 전 달) 한 달을 정리한 것이다. 홈에는 ‘지난 한 달을 정리한 핵심 뉴스 5’로 보인다.
 - 지난달 `src/daily/*.json` 에 실린 뉴스 중에서 브랜드·소비 시장에 영향이 큰 순서로 고른다. 데일리에 없던 뉴스는 지난달 발표된 주요 경제지표·정책일 때만 추가하고, 원문을 확인해 출처와 url을 단다.
 - 한국 경제지표, 중국 경제지표·정책이 각각 1개 이상 들어가야 한다. 각 항목의 date는 기사 날짜(지난달)여야 한다.
+
+## 월간호: 홈 비교표·흐름 그래프 규칙
+
+- 월호 json의 `featureCompare`에 이번 호에서 가장 대표적인 비교표가 들어 있는 글의 slug를 적는다. 홈 커버 아래 ‘COMPARE · 이달의 비교표’에 그 글의 첫 번째 `:::compare` 표가 보인다.
+- `src/series.json`은 홈 ‘TREND LINES’ 그래프의 데이터다. 월간호를 만들 때 각 지표에 새로 발표된 달의 값을 `points` 끝에 한 점씩 추가한다(`{ "period": "YYYY-MM", "value": 숫자 }`). 원문에서 확인한 값만 넣고, 발표되지 않은 달은 건너뛴다. 기존 점은 지우지 않는다. 출처가 바뀌면 `source`·`url`도 최신 발표로 고친다.
+- 새 지표를 추가할 때는 매달 발표되는 것만 넣는다(id, name, note, unit, deltaUnit, decimals, source, url, points 2개 이상). name·note·unit·source는 `src/i18n/strings.json`에 번역을 추가한다.
