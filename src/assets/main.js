@@ -270,6 +270,12 @@
 (function () {
   var w = document.getElementById('welcome');
   if (!w) return;
+  // 의견 메일 제목을 페이지 언어에 맞춘다
+  var mail = w.querySelector('.welcome__mail a'), lang = (document.documentElement.lang || 'ko').toLowerCase();
+  if (mail) {
+    var subj = lang.indexOf('zh') === 0 ? '中SIGNAL 意见反馈' : lang.indexOf('en') === 0 ? '中SIGNAL feedback' : '中SIGNAL 의견';
+    mail.href = mail.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
+  }
   var force = /[?&]welcome\b/.test(location.search);
   var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
   var skip = false;
