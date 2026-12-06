@@ -601,3 +601,6 @@ html:lang(zh-CN) body { word-break: normal; }
 .welcome__ok { margin-top: 12px; width: 100%; justify-content: center; cursor: pointer; border: 0; font: inherit; font-weight: 700; }
 .welcome__close { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; color: var(--muted); }
 .welcome__today { display: block; margin: 12px auto 0; padding: 6px 8px; border: 0; background: transparent; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.welcome__box { max-width: 480px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.welcome__box p { font-size: 14.5px; }
+@media (max-width: 640px) { .welcome__box { padding: 28px 22px 22px; } .welcome__box h2 { font-size: 21px; padding-right: 24px; } .welcome__box p { font-size: 14px; line-height: 1.65; } }

@@ -347,8 +347,11 @@ ${body}
     <button type="button" class="welcome__close" aria-label="닫기" data-welcome-close>×</button>
     <p class="eyebrow">WELCOME</p>
     <h2 id="welcome-title">中SIGNAL에 오신 것을 환영합니다</h2>
-    <p>중국과 한국에 관심 있는 분들을 위해 만들었습니다.</p>
-    <p>관련 뉴스를 통해 경제를 조금 더 쉽게 파악하셨으면 하는 마음으로 만든 사이트입니다. 많은 이용 부탁드립니다.</p>
+    <p>中SIGNAL은 중국과 한국에 관심 있는 분들이 양국의 경제와 소비 시장을 조금 더 쉽고 흥미롭게 이해할 수 있도록 만든 아카이브입니다.</p>
+    <p>관련 뉴스와 시장의 변화를 꾸준히 기록하고 공유하며, 복잡하게 느껴질 수 있는 중국 시장의 흐름을 조금 더 쉽게 전달하고자 합니다.</p>
+    <p>아직 처음 만들어 운영하는 사이트인 만큼 부족하거나 서투른 부분이 있을 수 있습니다. 보내주시는 의견과 피드백은 하나씩 살펴보고, 좋은 방향으로 반영해 나가겠습니다.</p>
+    <p>더 나은 中SIGNAL을 만들어 갈 수 있도록 많은 관심과 피드백 부탁드립니다.</p>
+    <p>방문해 주셔서 감사합니다! :)</p>
     <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
     <button type="button" class="welcome__today" data-welcome-today>오늘 하루 보지 않기</button>
   </div>
