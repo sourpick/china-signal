@@ -1503,5 +1503,21 @@
   "찾는 페이지가 없습니다. 주소가 바뀌었거나 삭제된 글일 수 있습니다.": [
     "找不到该页面。地址可能已更改，或文章已被删除。",
     "Page not found. The address may have changed or the article may have been removed."
+  ],
+  "아직 처음 만들어 운영하는 사이트인 만큼 부족하거나 서툰 부분이 있을 수 있습니다. 보내주시는 의견과 피드백은 하나씩 살펴보고, 좋은 방향으로 반영해 나가겠습니다.": [
+    "这是我第一次制作并运营网站，难免有不足或生疏之处。大家的意见和反馈我都会逐一查看，并朝着更好的方向改进。",
+    "As this is the first site I have built and run, some parts may be lacking or clumsy. I will go through your comments and feedback one by one and reflect them for the better."
+  ],
+  "모든 데이터에는 출처를 표기하며, ‘마케터가 볼 것’과 체크리스트는 필자의 분석과 해석입니다.": [
+    "所有数据均标注来源，“营销人该看什么”和检查清单为笔者的分析与解读。",
+    "All data cite their sources; ‘What marketers should watch’ and the checklists are the author’s own analysis and interpretation."
+  ],
+  "페이지를 찾을 수 없습니다": [
+    "找不到页面",
+    "Page not found"
+  ],
+  "페이지를 찾을 수 없습니다 — 中SIGNAL": [
+    "找不到页面 — 中SIGNAL",
+    "Page not found — 中SIGNAL"
   ]
 }

@@ -92,7 +92,7 @@
     if (told === latest) return;
     toastShown = true;
     if (latest !== 'preview') { try { localStorage.setItem(tkey, latest); } catch (e) {} }
-    var L = { zh: ['新一期月度报告已发布', '今日每日资讯已更新', '查看 →', '关闭提醒'], en: ['A new monthly report is out', "Today's daily news is up", 'View →', 'Close'] }[(document.documentElement.lang || 'ko').slice(0, 2)] || ['새 월간 리포트가 나왔어요', '오늘의 데일리 뉴스가 올라왔어요', '보기 →', '알림 닫기'];
+    var L = { zh: ['新一期月度报告已发布', '今日每日资讯已更新', '查看 →', '关闭提醒'], en: ['A new monthly report is out', "Today's daily news is up", 'View →', 'Close'] }[(document.documentElement.lang || 'ko').slice(0, 2)] || ['새 월간 리포트가 나왔습니다', '오늘의 데일리 뉴스가 올라왔습니다', '보기 →', '알림 닫기'];
     var label = key === 'reportSeen' ? L[0] : L[1];
     var t = document.createElement('div');
     t.className = 'toast';
@@ -226,6 +226,11 @@
 
   // ---------- 구독 폼 ----------
   document.querySelectorAll('[data-subscribe]').forEach(function (form) {
+    var sl = (document.documentElement.lang || 'ko').slice(0, 2);
+    var M = {
+      zh: ['请确认邮箱地址。', '请同意收集和使用个人信息。', '正在提交…', '订阅申请已完成。请查收邮件。', '未能直接提交，将前往订阅页面。', '电子报正在准备中，开放后可在此直接订阅。'],
+      en: ['Please check your email address.', 'Please agree to the collection and use of personal information.', 'Submitting…', 'You are subscribed. Please check your inbox.', 'Could not submit here. Taking you to the subscription page.', 'The newsletter is coming soon. You will be able to sign up right here.']
+    }[sl] || ['이메일 주소를 확인해 주세요.', '개인정보 수집·이용에 동의해 주세요.', '신청하는 중입니다…', '구독 신청이 완료됐습니다. 메일함을 확인해 주세요.', '바로 신청하지 못했습니다. 구독 페이지로 이동합니다.', '뉴스레터는 준비 중입니다. 오픈하면 이 자리에서 바로 신청할 수 있습니다.'];
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.form-msg');
@@ -234,11 +239,11 @@
       if (api) {
         var email = form.querySelector('input[name=email]').value.trim();
         var consent = form.querySelector('input[name=consent]');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = '이메일 주소를 확인해 주세요.'; return; }
-        if (consent && !consent.checked) { msg.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = M[0]; return; }
+        if (consent && !consent.checked) { msg.textContent = M[1]; return; }
         var btn = form.querySelector('button[type=submit]');
         btn.disabled = true;
-        msg.textContent = '신청하는 중입니다…';
+        msg.textContent = M[2];
         fetch(api, { method: 'POST', body: new URLSearchParams({ email: email }) })
           .then(function (res) {
             if (!res.ok) throw new Error(res.status);
@@ -247,11 +252,11 @@
           .then(function (text) {
             var err = /@ERROR_MSG:([^>]*?)-->/.exec(text || '');
             if (err) { msg.textContent = err[1].trim(); return; }
-            msg.textContent = '구독 신청이 완료됐어요. 메일함을 확인해 주세요.';
+            msg.textContent = M[3];
             form.reset();
           })
           .catch(function () {
-            msg.textContent = '바로 신청하지 못했어요. 구독 페이지로 이동합니다.';
+            msg.textContent = M[4];
             if (url) window.location.href = url;
           })
           .then(function () { btn.disabled = false; });
@@ -261,7 +266,7 @@
         window.location.href = url;
         return;
       }
-      msg.textContent = '뉴스레터는 준비 중입니다. 오픈하면 이 자리에서 바로 신청할 수 있어요.';
+      msg.textContent = M[5];
     });
   });
 })();
