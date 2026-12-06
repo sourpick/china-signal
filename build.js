@@ -370,6 +370,8 @@ function designThumb(p, stat) {
   </div>`;
 }
 
+const cmpBadge = (p) => (/^:::compare/m.test(p.body || '') ? '<span class="pill pill--cmp">비교 리포트</span>' : '');
+
 function card(p, root) {
   // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
   const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
@@ -379,7 +381,7 @@ function card(p, root) {
   return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   ${thumb}
   <div class="card__body">
-    <span class="pill">${esc(catLabel(p))}</span>
+    <span class="pillrow"><span class="pill">${esc(catLabel(p))}</span>${cmpBadge(p)}</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.dek || '')}</p>
     ${p.source ? `<p class="source">출처: ${esc(p.source)}</p>` : ''}
@@ -391,7 +393,7 @@ function rowCard(p, root, n) {
   return `<a class="card card--row" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   <div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}<span class="tile__char">${esc(p.cover || '')}</span></div>
   <div class="card__body">
-    <span class="pill">${esc(catLabel(p))}${n ? ` · CASE ${String(n).padStart(2, '0')}` : ''}</span>
+    <span class="pillrow"><span class="pill">${esc(catLabel(p))}${n ? ` · CASE ${String(n).padStart(2, '0')}` : ''}</span>${cmpBadge(p)}</span>
     <h3>${esc(p.title)}</h3>
     <p>${esc(p.dek || '')}</p>
   </div>
@@ -758,8 +760,6 @@ function home() {
 
   ${chips(root)}
 
-  ${dailyHome(root)}
-
   <section class="section" id="trend">
     <div class="section-bar">
       <h2><span class="en">TRENDING NOW</span><span class="ko">이번 달 주목할 중국·한국 소비 트렌드</span></h2>
@@ -781,7 +781,7 @@ function home() {
         <span class="label">CASE 01 · ${esc(catLabel(fc).toUpperCase())}</span>
       </div>
       <div class="feature-case__body">
-        <span class="pills" style="margin:0">${[catLabel(fc), ...fc.tags].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</span>
+        <span class="pills" style="margin:0">${[catLabel(fc), ...fc.tags].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}${cmpBadge(fc)}</span>
         <h3>${esc(fc.title)}</h3>
         <p>${esc(fc.dek || '')}</p>
         ${fc.stats.length ? `<div class="stat-pair">${fc.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
@@ -792,6 +792,8 @@ function home() {
       ${cases.map((p, i) => rowCard(p, root, i + 2)).join('\n      ')}
     </div>
   </section>
+
+  ${dailyHome(root)}
 
   ${chinaBuzz()}
   ${koreaNow()}
@@ -1125,4 +1127,17 @@ i18nPages();
 sitemap();
 rss();
 write('.nojekyll', '');
+// ---------- 옮긴 글 주소 (src/redirects.json: "옛 slug": "새 slug") ----------
+{
+  const rf = path.join(SRC, 'redirects.json');
+  const map = fs.existsSync(rf) ? readJSON(rf) : {};
+  for (const [from, to] of Object.entries(map)) {
+    if (!bySlug[to]) throw new Error(`redirects.json: 없는 글 '${to}'`);
+    if (bySlug[from]) continue;
+    for (const pre of ['', ...LANGS.map((l) => l.code + '/')]) {
+      const url = `${site.url || ''}${pre}posts/${to}`;
+      fs.writeFileSync(path.join(OUT, pre, 'posts', `${from}.html`), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(bySlug[to].title)}</title><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head><body><a href="${to}">${esc(bySlug[to].title)}</a></body></html>\n`);
+    }
+  }
+}
 console.log(`✓ 빌드 완료: 글 ${posts.length}개, 호 ${issues.length}개 → dist/`);

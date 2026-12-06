@@ -569,3 +569,13 @@ html:lang(zh-CN) body { word-break: normal; }
   .prose .compare th, .prose .compare td { padding: 8px 8px 8px 0; }
   .prose .compare thead th, .prose .compare tbody th { white-space: normal; }
 }
+.pill--cmp { margin-left: 6px; background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+.pills .pill--cmp { margin-left: 0; }
+@media (max-width: 640px) {
+  .buzz, .korea, .korea.is-collapsed { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -16px; padding: 0 16px 8px 0; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .buzz::-webkit-scrollbar, .korea::-webkit-scrollbar { display: none; }
+  .buzz > li, .korea > li, .korea.is-collapsed .korea__item:nth-child(n+4) { display: flex; flex: 0 0 82%; scroll-snap-align: start; }
+  .korea__more { display: none; }
+}
+.pillrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pillrow .pill--cmp { margin-left: 0; }
