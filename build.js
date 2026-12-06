@@ -431,6 +431,27 @@ function subscribe() {
 
 // ---------- 이달의 뉴스 (issues/*.json 의 news, 비어 있으면 섹션 숨김) ----------
 const TODO = /\[작성 필요\]/;
+function followUp(root) {
+  const items = issue.followup || [];
+  if (!items.length) return '';
+  return `<section class="section" id="followup">
+    <div class="section-rule">
+      <h2>FOLLOW-UP</h2>
+      <p>지난 호 그 주제, 이번 달엔</p>
+    </div>
+    <ol class="follow">
+      ${items.map((f) => `<li class="follow__item">
+        <h3>${f.slug && bySlug[f.slug] ? `<a href="${postUrl(bySlug[f.slug], root)}">${esc(f.topic)}</a>` : esc(f.topic)}</h3>
+        <div class="follow__pair">
+          <p class="follow__prev"><span class="follow__tag">지난 호</span>${esc(f.prev)}</p>
+          <p class="follow__now"><span class="follow__tag">이번 달</span>${esc(f.now)}</p>
+        </div>
+        <p class="source">출처: ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>` : esc(f.source)}</p>
+      </li>`).join('\n      ')}
+    </ol>
+  </section>`;
+}
+
 function newsBrief() {
   const items = issue.news || [];
   if (!items.length) return '';
@@ -821,6 +842,8 @@ function home() {
       </div>
     </aside>
   </section>
+
+  ${followUp(root)}
 
   ${newsBrief()}
 

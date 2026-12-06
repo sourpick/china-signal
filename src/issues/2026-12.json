@@ -9,19 +9,18 @@
   },
   "cover": "double11-service",
   "heroSide": [
-    "instant-retail",
-    "kbrand-china-slowdown"
+    "kbrand-china-slowdown",
+    "seoul-store-china"
   ],
   "trending": [
     "popmart-cooldown",
-    "korea-value-day",
-    "ai-cart"
+    "korea-value-and-play",
+    "cn-tea-coffee-q3"
   ],
   "featureCase": "visa-free-2028",
   "cases": [
     "kbrand-china-slowdown",
-    "seoul-store-china",
-    "korea-yearend-play"
+    "seoul-store-china"
   ],
   "numbers": [
     {
@@ -218,6 +217,32 @@
       "source": "리스닝마인드 2026.10",
       "url": "https://kr.listeningmind.com/2026-year-end-trend-report/",
       "view": "연말 소비가 ‘물건’에서 ‘가서 보는 경험’으로 옮겨 가는 흐름은 중국의 서비스 소비와 닮았다. 방한 일정이 서울 밖으로 넓어지면 지방 축제도 중국 관광객과의 접점이 될 수 있다."
+    }
+  ],
+  "followup": [
+    {
+      "topic": "K패션의 중국 진출",
+      "prev": "마르디 메크르디 샤오홍슈 콘텐츠 누적 조회 1.8억 회",
+      "now": "중국 판매 물량을 내년 봄·여름 시즌부터 현지 생산, 상하이 안푸루에 약 740㎡ 첫 직영 플래그십 계획",
+      "slug": "kfashion-wanghong",
+      "source": "한국경제 2026.12.02",
+      "url": "https://www.hankyung.com/article/2026120255001"
+    },
+    {
+      "topic": "중국 뷰티 시장의 수입 브랜드",
+      "prev": "중국 뷰티 시장에서 수입 브랜드 비중 42.6%",
+      "now": "그중 한국 브랜드 비중은 4%(2025년). 프랑스 12%, 미국 11.74%, 일본 6.39%",
+      "slug": "local-beauty",
+      "source": "서울경제 2026.11.18",
+      "url": "https://m.sedaily.com/article/20115542"
+    },
+    {
+      "topic": "방한 중국인 소비",
+      "prev": "국경절 연휴 더현대 서울 중국인 매출 +137%",
+      "now": "1~10월 서울을 찾은 중국인 466만 명(외국인의 31.5%), 서울 외국인 카드 소비 +51.3%",
+      "slug": "national-day-korea",
+      "source": "헤럴드경제 2026.12.02",
+      "url": "https://biz.heraldcorp.com/article/10957229"
     }
   ]
 }
