@@ -540,3 +540,5 @@ html:lang(zh-CN) body { word-break: normal; }
   .stat-pair b { font-size: 26px; white-space: nowrap; }
   .toast { top: auto; bottom: 16px; left: 16px; right: 16px; transform: translateY(8px); }
 }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.btn--ghost:hover { color: var(--ink); background: rgba(0,0,0,.04); filter: none; }

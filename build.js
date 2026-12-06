@@ -276,7 +276,8 @@ function layout({ title, description, root, active, body, image, ogType, jsonld 
 <meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:site_name" content="中SIGNAL (중시그널)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="${site.url || root}${image ? `images/${esc(image)}` : 'assets/icons/icon-512.png'}">
+<meta property="og:image" content="${site.url || root}${image ? `images/${esc(image)}` : 'assets/og.png'}">
+${image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}
 <!--CANONICAL-->
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -894,6 +895,21 @@ function archive() {
 }
 
 // ---------- About ----------
+function notFound() {
+  const root = '/';
+  const body = `<main class="wrap">
+  <section class="page-title">
+    <h1>404</h1>
+    <p>찾는 페이지가 없어요. 주소가 바뀌었거나 삭제된 글일 수 있습니다.</p>
+  </section>
+  <p style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 96px">
+    <a class="btn" href="/">홈으로 <span aria-hidden="true">→</span></a>
+    <a class="btn btn--ghost" href="/archive">전체 글 보기</a>
+    <a class="btn btn--ghost" href="/daily">데일리 뉴스</a>
+  </p>
+</main>`;
+  write('404.html', layout({ title: '페이지를 찾을 수 없어요', description: '요청한 페이지를 찾을 수 없습니다.', root, active: '', body }).replace('<!--CANONICAL-->', '<meta name="robots" content="noindex">'));
+}
 function about() {
   const root = '';
   const body = `<main class="wrap">
@@ -909,7 +925,7 @@ ${markdown(fs.readFileSync(P.about, 'utf8'))}
       <div class="box">
         <h2>CONTACT</h2>
         <ul class="list">
-          <li><span class="row" style="color:var(--ink)">이메일 <span>${esc(site.email)}</span></span></li>
+          <li><a href="mailto:${esc(site.email)}">이메일 <span>${esc(site.email)}</span></a></li>
           ${site.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} <span aria-hidden="true">↗</span></a></li>`).join('\n          ')}
         </ul>
       </div>
@@ -1099,6 +1115,7 @@ home();
 archive();
 dailyPage();
 about();
+notFound();
 brand();
 favicon();
 posts.forEach(postPage);
