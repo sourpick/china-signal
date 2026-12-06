@@ -542,3 +542,13 @@ html:lang(zh-CN) body { word-break: normal; }
 }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
 .btn--ghost:hover { color: var(--ink); background: rgba(0,0,0,.04); filter: none; }
+.news--top .news__item { flex-wrap: nowrap; align-items: flex-start; }
+.news__no { flex: 0 0 56px; font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -.03em; color: var(--accent); }
+.news--top .news__meta { flex: 0 0 210px; }
+.news__origin { font-family: inherit; font-size: 12px; font-weight: 700; color: var(--muted); }
+@media (max-width: 760px) {
+  .news--top .news__item { flex-wrap: wrap; gap: 8px 14px; }
+  .news__no { flex: none; font-size: 28px; }
+  .news--top .news__meta { flex: 1 1 auto; }
+  .news--top .news__body { flex-basis: 100%; }
+}

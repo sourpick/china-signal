@@ -432,23 +432,22 @@ function newsBrief() {
     });
     if (n.url && !/^https?:\/\//.test(n.url)) throw new Error(`${where}: url 은 http(s):// 로 시작해야 합니다`);
   });
+  // 월간 요약: 데일리와 구분되도록 중국/한국으로 나누지 않고 json 순서대로 번호를 붙인다
   return `<section class="section" id="news">
     <div class="section-rule">
-      <h2>NEWS BRIEF</h2>
-      <p>${esc(issue.label)} 중국 소비와 한국 브랜드에 영향을 준 뉴스</p>
+      <h2>TOP 5 NEWS</h2>
+      <p>이달의 뉴스 5 · ${esc(issue.label)} 한 달을 정리한 핵심 뉴스</p>
     </div>
-    ${newsGroups(items).map(([list, ko, en]) => `${en ? `<h3 class="news__group"><span>${en}</span>${ko}</h3>` : ''}
-    <ol class="news">
-      ${list.map((n) => `<li class="news__item">
-        <span class="news__meta"><span class="pill pill--soft">${esc(n.field)}</span><time>${esc(n.date)}</time></span>
+    <ol class="news news--top">
+      ${items.slice(0, 5).map((n, i) => `<li class="news__item">
+        <span class="news__no">${String(i + 1).padStart(2, '0')}</span>
+        <span class="news__meta"><span class="pill pill--soft">${esc(n.field)}</span><time>${esc(n.date)}</time><span class="news__origin">${n.origin === 'kr' ? '한국' : '중국'}</span></span>
         <div class="news__body">
           <h3>${esc(n.title)}</h3>
-          ${n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
           <p class="source">출처: ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source)}</a>` : esc(n.source)}</p>
         </div>
       </li>`).join('\n      ')}
     </ol>
-`).join('\n    ')}
   </section>`;
 }
 
@@ -460,14 +459,13 @@ function newsGroups(items) {
 }
 
 // ---------- 데일리 목록 (홈: 가장 최근 하루 / daily.html: 전체) ----------
-function dailyList(d, { brief = false } = {}) {
+function dailyList(d) {
   const list = (items) => `<ol class="daily__list">
       ${items.map((n) => `<li>
         <span class="pill pill--soft">${esc(n.field)}</span>
         <div>
           <a class="daily__title" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
           ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
-          ${!brief && n.view && !TODO.test(n.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(n.view)}</p></div>` : ''}
           <p class="source">출처: ${esc(n.source)}</p>
         </div>
       </li>`).join('\n      ')}
@@ -489,8 +487,7 @@ function dailyHome(root) {
       <h2><span class="en">DAILY SIGNAL</span><span class="ko">${esc(dayLabel(d.date))} 중국·한국 경제 뉴스</span></h2>
       <a class="more" href="${root}daily">지난 데일리 <span class="arrow">${ICON_ARROW}</span></a>
     </div>
-    ${dailyList({ ...d, items: [...d.items.filter((n) => n.origin !== 'kr').slice(0, 2), ...d.items.filter((n) => n.origin === 'kr').slice(0, 2)] }, { brief: true })}
-    <a class="daily__all" href="${root}daily">마케터의 시선까지 전체 보기 <span class="arrow">${ICON_ARROW}</span></a>
+    ${dailyList({ ...d, items: [...d.items.filter((n) => n.origin !== 'kr').slice(0, 2), ...d.items.filter((n) => n.origin === 'kr').slice(0, 2)] })}
   </section>`;
 }
 // 데일리 달력: 월별 표를 모두 만들고, main.js가 한 달씩 보여 준다. 뉴스가 있는 날만 누를 수 있다
@@ -533,7 +530,7 @@ function dailyPage() {
   </section>`).join('\n  ')}
   <nav class="pager" data-pager aria-label="Pages"></nav>
 </main>`;
-  write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스와 마케터의 시선', root, active: 'daily', body }));
+  write('daily.html', layout({ title: '데일리 중국 소비 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
 }
 
 // ---------- 이달의 중국 검색어 (issues/*.json 의 buzz, 비어 있으면 섹션 숨김) ----------
@@ -559,7 +556,6 @@ function chinaBuzz() {
         <h3 class="${b.origin === 'kr' ? 'buzz__kr' : 'han'}${[...b.keyword].length > 8 ? ' buzz__long' : ''}">${esc(b.keyword)}</h3>
         <p class="buzz__ko">${esc(b.ko)}</p>
         ${b.why ? `<p class="buzz__why">${esc(b.why)}</p>` : ''}
-        ${b.view && !TODO.test(b.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(b.view)}</p></div>` : ''}
         <p class="source">출처: ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
       </li>`).join('\n      ')}
     </ol>
@@ -587,7 +583,6 @@ function koreaNow() {
         ${k.value ? `<b class="korea__value">${esc(k.value)}</b>` : ''}
         <h3>${esc(k.title)}</h3>
         <p>${esc(k.text)}</p>
-        ${k.view && !TODO.test(k.view) ? `<div class="insight"><b>마케터의 시선</b><p>${esc(k.view)}</p></div>` : ''}
         <p class="source">출처: <a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.source)}</a></p>
       </li>`).join('\n      ')}
     </ol>
@@ -783,7 +778,6 @@ function home() {
         <h3>${esc(fc.title)}</h3>
         <p>${esc(fc.dek || '')}</p>
         ${fc.stats.length ? `<div class="stat-pair">${fc.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
-        ${fc.insight ? `<div class="insight"><b>마케터의 시선</b><p>${esc(fc.insight)}</p></div>` : ''}
         ${fc.source ? `<p class="source">출처: ${esc(fc.source)}</p>` : ''}
       </div>
     </a>
@@ -791,8 +785,6 @@ function home() {
       ${cases.map((p, i) => rowCard(p, root, i + 2)).join('\n      ')}
     </div>
   </section>
-
-  ${newsBrief()}
 
   ${chinaBuzz()}
   ${koreaNow()}
@@ -820,6 +812,8 @@ function home() {
       </div>
     </aside>
   </section>
+
+  ${newsBrief()}
 
   ${subscribe()}
 </main>`;
