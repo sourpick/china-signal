@@ -155,3 +155,8 @@ npm start
 
 - 글마다 공유용 이미지(카톡·링크드인 미리보기)가 따로 있다: `src/assets/og/<slug>.png`. 새 글을 올린 뒤 맥에서 `node tools/make-og.js`를 실행하면 없는 것만 만든다(Chrome 필요). 파일이 없는 글은 글 사진이 대신 쓰인다.
 - 데일리는 날짜마다 페이지가 따로 만들어진다(`/daily/YYYY-MM-DD`). 빌드가 자동으로 만들고 사이트맵·RSS에도 넣는다.
+
+## 샤오홍슈용 데일리 이미지
+
+- `npm run xhs` : 최신 데일리 뉴스를 받아(git pull) 샤오홍슈용 이미지 3장(3:4)과 글(제목·본문·해시태그)을 `newsletter/xhs/`에 만든다. 날짜를 지정하려면 `node tools/make-xhs.js 2026-12-08`.
+- 데일리 뉴스의 중국어 번역(zh)을 그대로 쓰므로 AI를 쓰지 않는다. 맥의 Chrome이 필요하다. `newsletter/` 폴더는 GitHub에 올라가지 않는다.

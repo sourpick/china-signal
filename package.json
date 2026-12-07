@@ -5,7 +5,11 @@
   "description": "中 SIGNAL — 중국 마케팅 트렌드 월간 아카이브",
   "scripts": {
     "build": "node build.js",
-    "start": "node build.js && node serve.js"
+    "start": "node build.js && node serve.js",
+    "xhs": "git pull -q --rebase origin main && node tools/make-xhs.js",
+    "og": "node tools/make-og.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
