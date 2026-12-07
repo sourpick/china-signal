@@ -9,9 +9,13 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const DAILY = path.join(ROOT, 'src', 'daily');
-const OUT = path.join(ROOT, 'newsletter', 'xhs');
+// XHS_OUT: 저장 폴더(기본 newsletter/xhs), XHS_NAME: 파일 이름에 붙는 말(기본 每日). GitHub 빌드에서는 dist/xhs 에 daily 로 만든다.
+const OUT = process.env.XHS_OUT ? path.resolve(process.env.XHS_OUT) : path.join(ROOT, 'newsletter', 'xhs');
+const NAME = process.env.XHS_NAME || '每日';
 const SRC = path.join(OUT, 'src');
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find((c) => fs.existsSync(c));
+if (!CHROME) { console.error('Chrome을 찾지 못했습니다.'); process.exit(1); }
+const CI_ARGS = process.env.GITHUB_ACTIONS ? ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] : [];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const date = process.argv[2] || fs.readdirSync(DAILY).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().pop().replace('.json', '');
@@ -44,9 +48,9 @@ const p3 = cards(kr.length && cn.length ? cn : (kr.length ? kr : cn).slice(0, 2)
 
 fs.mkdirSync(SRC, { recursive: true });
 [p1, p2, p3].forEach((html, i) => {
-  const h = path.join(SRC, `${date}-每日-${i + 1}.html`);
+  const h = path.join(SRC, `${date}-${NAME}-${i + 1}.html`);
   fs.writeFileSync(h, html);
-  const args = ['--headless', '--hide-scrollbars', `--screenshot=${path.join(OUT, `${date}-每日-${i + 1}.png`)}`, '--window-size=1080,1440', '--virtual-time-budget=9000', `file://${h}`];
+  const args = ['--headless', ...CI_ARGS, '--hide-scrollbars', `--screenshot=${path.join(OUT, `${date}-${NAME}-${i + 1}.png`)}`, '--window-size=1080,1440', '--virtual-time-budget=9000', `file://${h}`];
   for (let t = 0; t < 3; t++) { // Chrome이 가끔 바로 꺼져서 최대 3번 시도한다
     try { execFileSync(CHROME, args, { stdio: 'ignore' }); break; } catch (e) { if (t === 2) throw e; }
   }
@@ -59,9 +63,10 @@ ${kr.length ? `🇰🇷 今天的韩国\n${kr.map(bullet).join('\n')}\n\n` : ''}
 
 这些变化你注意到了吗？评论区告诉我～`;
 const title = `${md} 中韩消费新闻速览｜今日${items.length}条`;
-fs.writeFileSync(path.join(OUT, `${date}-每日.md`), `# 샤오홍슈 ${date} · 데일리 뉴스
+fs.writeFileSync(path.join(OUT, `${date}-${NAME}.json`), JSON.stringify({ date, title, body, tags: '#韩国生活 #韩国消费 #韩国品牌 #中韩 #品牌营销 #韩国新闻 #韩国人在小红书', ko: items.map((x) => `[${x.origin === 'kr' ? '한국' : '중국'}] ${x.title}`) }));
+fs.writeFileSync(path.join(OUT, `${date}-${NAME}.md`), `# 샤오홍슈 ${date} · 데일리 뉴스
 
-이미지: ${date}-每日-1.png ~ 3.png (원본 HTML은 src/)
+이미지: ${date}-${NAME}-1.png ~ 3.png (원본 HTML은 src/)
 원문: https://chinasignal.kr/zh/daily/${date}
 
 ## 제목 (샤오홍슈 제목은 20자까지)
@@ -76,4 +81,4 @@ ${body}
 ## 한국어로 본 오늘 뉴스 (확인용)
 ${items.map((x) => `- [${x.origin === 'kr' ? '한국' : '중국'}] ${x.title} — ${x.source}`).join('\n')}
 `);
-console.log(`✓ 샤오홍슈 ${date}: 이미지 3장 + 글 → newsletter/xhs/`);
+console.log(`✓ 샤오홍슈 ${date}: 이미지 3장 + 글 → ${path.relative(ROOT, OUT)}/`);
