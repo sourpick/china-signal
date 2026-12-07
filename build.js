@@ -789,6 +789,14 @@ function i18nPages() {
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
       // 중국어 홈: 중국 독자가 먼저 볼 KOREA NOW를 커버 바로 아래로 올린다
       if (lang.code === 'zh' && rel === 'index.html') {
+        // TRENDING 카드 순서도 중국 독자용(월호 json의 trendingZh)으로 바꾼다
+        if (Array.isArray(issue.trendingZh)) {
+          html = html.replace(/(<section class="section" id="trend">[\s\S]*?<div class="grid">)([\s\S]*?)(<\/div>\s*<\/section>)/, (m0, a1, cards, z) => {
+            const list = cards.split(/(?=<a class="card")/).map((c) => c.trim()).filter(Boolean);
+            const rank = (c) => { const i = issue.trendingZh.findIndex((sl) => c.includes(`posts/${sl}"`)); return i < 0 ? 99 : i; };
+            return a1 + '\n      ' + list.sort((x, y) => rank(x) - rank(y)).join('\n      ') + '\n    ' + z;
+          });
+        }
         const m = /\n?\s*<section class="section" id="korea">[\s\S]*?<\/section>/.exec(html);
         const at = html.search(/<section class="section" id="(compare|trend)">/);
         if (m && at > -1 && m.index > at) html = html.slice(0, at) + m[0].trim() + '\n\n  ' + html.slice(at, m.index) + html.slice(m.index + m[0].length);

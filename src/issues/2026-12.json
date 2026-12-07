@@ -13,9 +13,9 @@
     "seoul-store-china"
   ],
   "trending": [
+    "popmart-cooldown",
     "k-beauty-price-tiers",
-    "korea-value-and-play",
-    "popmart-cooldown"
+    "korea-value-and-play"
   ],
   "featureCase": "visa-free-2028",
   "cases": [
@@ -245,5 +245,10 @@
       "url": "https://biz.heraldcorp.com/article/10957229"
     }
   ],
-  "featureCompare": "cn-tea-coffee-q3"
+  "featureCompare": "cn-tea-coffee-q3",
+  "trendingZh": [
+    "k-beauty-price-tiers",
+    "korea-value-and-play",
+    "popmart-cooldown"
+  ]
 }
