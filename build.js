@@ -270,7 +270,7 @@ const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
 function layout({ title, description, root, active, body, image, ogType, jsonld }) {
-  const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국 소비 트렌드·마케팅 월간 아카이브`;
+  const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국·한국 소비 트렌드 월간 아카이브`;
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -349,7 +349,7 @@ ${body}
     <p class="eyebrow">WELCOME</p>
     <h2 id="welcome-title">中SIGNAL에 오신 것을 환영합니다</h2>
     <p>中SIGNAL은 중국과 한국에 관심 있는 분들이 양국의 경제와 소비 시장을 조금 더 쉽고 흥미롭게 이해할 수 있도록 만든 아카이브입니다.</p>
-    <p>관련 뉴스와 시장의 변화를 꾸준히 기록하고 공유하며, 복잡하게 느껴질 수 있는 중국 시장의 흐름을 조금 더 쉽게 전달하고자 합니다.</p>
+    <p>관련 뉴스와 시장의 변화를 꾸준히 기록하고 공유하며, 복잡하게 느껴질 수 있는 두 나라 시장의 흐름을 조금 더 쉽게 전달하고자 합니다.</p>
     <p>아직 처음 만들어 운영하는 사이트인 만큼 부족하거나 서툰 부분이 있을 수 있습니다. 보내주시는 의견과 피드백은 하나씩 살펴보고, 좋은 방향으로 반영해 나가겠습니다.</p>
     <p>더 나은 中SIGNAL을 만들어 갈 수 있도록 많은 관심과 피드백 부탁드립니다.</p>
     <p>방문해 주셔서 감사합니다! :)</p>
@@ -787,6 +787,12 @@ function i18nPages() {
           .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
+      // 중국어 홈: 중국 독자가 먼저 볼 KOREA NOW를 커버 바로 아래로 올린다
+      if (lang.code === 'zh' && rel === 'index.html') {
+        const m = /\n?\s*<section class="section" id="korea">[\s\S]*?<\/section>/.exec(html);
+        const at = html.search(/<section class="section" id="(compare|trend)">/);
+        if (m && at > -1 && m.index > at) html = html.slice(0, at) + m[0].trim() + '\n\n  ' + html.slice(at, m.index) + html.slice(m.index + m[0].length);
+      }
       // 공유용 언어 값, 검색 색인, 구조화 정보도 언어에 맞춘다
       html = html.replace('<meta property="og:locale" content="ko_KR">', `<meta property="og:locale" content="${lang.code === 'zh' ? 'zh_CN' : 'en_US'}">`);
       html = html.replace('assets/search-index.js"', `assets/search-index.${lang.code}.js"`);
