@@ -269,7 +269,7 @@ const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}imag
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
-function layout({ title, description, root, active, body, image, ogType, jsonld }) {
+function layout({ title, description, root, active, body, image, ogType, jsonld, ogCard }) {
   const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국·한국 소비 트렌드 월간 아카이브`;
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -283,8 +283,8 @@ function layout({ title, description, root, active, body, image, ogType, jsonld 
 <meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:site_name" content="中SIGNAL (중시그널)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="${site.url || root}${image ? `images/${esc(image)}` : 'assets/og.png'}">
-${image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${site.url || root}${ogCard ? `assets/og/${esc(ogCard)}` : image ? `images/${esc(image)}` : 'assets/og.png'}">
+${image && !ogCard ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}
 <!--CANONICAL-->
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -625,12 +625,39 @@ function dailyPage() {
     ${dailyCalendar()}
   </section>
   ${days.map((d) => `<section class="section daily daily--page" id="d-${esc(d.date)}">
-    <div class="daily__head"><h2><span class="en">${esc(d.date.replace(/-/g, '.'))}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
+    <div class="daily__head"><h2><a class="daily__date" href="daily/${esc(d.date)}"><span class="en">${esc(d.date.replace(/-/g, '.'))}</span></a><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
     ${dailyList(d)}
   </section>`).join('\n  ')}
   <nav class="pager" data-pager aria-label="Pages"></nav>
 </main>`;
   write('daily.html', layout({ title: '데일리 중국·한국 경제 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
+}
+
+// ---------- 데일리 날짜별 페이지 (daily/YYYY-MM-DD): 검색에 하루치씩 잡히도록 ----------
+function dailyDayPages() {
+  const root = '../';
+  days.forEach((d, i) => {
+    const newer = days[i - 1], older = days[i + 1];
+    const label = d.date.replace(/-/g, '.');
+    const body = `<main class="wrap">
+  <section class="page-title">
+    <div>
+      <p class="crumbs"><a href="${root}daily">DAILY SIGNAL</a> / ${esc(label)}</p>
+      <h1>DAILY SIGNAL</h1>
+    </div>
+  </section>
+  <section class="section daily daily--page" id="d-${esc(d.date)}">
+    <div class="daily__head"><h2><span class="en">${esc(label)}</span><span class="ko">${esc(dayLabel(d.date).split(' ')[1])}</span></h2></div>
+    ${dailyList(d)}
+  </section>
+  <nav class="day-nav" aria-label="Days">
+    ${older ? `<a href="${esc(older.date)}">← ${esc(older.date.replace(/-/g, '.'))}</a>` : '<span></span>'}
+    <a href="${root}daily">DAILY SIGNAL</a>
+    ${newer ? `<a href="${esc(newer.date)}">${esc(newer.date.replace(/-/g, '.'))} →</a>` : '<span></span>'}
+  </nav>
+</main>`;
+    write(`daily/${d.date}.html`, layout({ title: `DAILY SIGNAL ${label}`, description: d.items.map((x) => x.title).slice(0, 1).join(''), root, active: 'daily', body }));
+  });
 }
 
 // ---------- 이달의 중국 검색어 (issues/*.json 의 buzz, 비어 있으면 섹션 숨김) ----------
@@ -701,7 +728,7 @@ function buzzGroups(items) {
 // 사전: src/i18n/strings.json ("한국어": ["中文", "English"]), 데일리는 각 항목의 zh/en 필드.
 const LANGS = [{ code: 'zh', html: 'zh-CN', idx: 0, label: '中文' }, { code: 'en', html: 'en', idx: 1, label: 'EN' }];
 const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
-const i18nAllPages = () => ({ ...I18N_PAGES, ...Object.fromEntries(posts.map((p) => [`posts/${p.slug}.html`, `posts/${p.slug}`])) });
+const i18nAllPages = () => ({ ...I18N_PAGES, ...Object.fromEntries(posts.map((p) => [`posts/${p.slug}.html`, `posts/${p.slug}`])), ...Object.fromEntries(days.map((d) => [`daily/${d.date}.html`, `daily/${d.date}`])) });
 const WEEK = { '일': ['周日', 'Sun'], '월': ['周一', 'Mon'], '화': ['周二', 'Tue'], '수': ['周三', 'Wed'], '목': ['周四', 'Thu'], '금': ['周五', 'Fri'], '토': ['周六', 'Sat'] };
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function i18nDict(lang) {
@@ -976,7 +1003,7 @@ ${markdown(p.body)}
     publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${base}assets/icons/icon-512.png` } },
     mainEntityOfPage: `${base}posts/${p.slug}`, inLanguage: 'ko', keywords: [...p.tags, ...p.keywords].join(', ') || undefined,
   } : null;
-  write(`posts/${p.slug}.html`, layout({ title: p.title, description: p.dek, root, active: p.type === 'report' ? 'report' : '', body, image: p.image, ogType: 'article', jsonld }));
+  write(`posts/${p.slug}.html`, layout({ title: p.title, description: p.dek, root, active: p.type === 'report' ? 'report' : '', body, image: p.image, ogType: 'article', jsonld, ogCard: fs.existsSync(path.join(SRC, 'assets', 'og', `${p.slug}.png`)) ? `${p.slug}.png` : '' }));
 }
 
 // ---------- 아카이브 ----------
@@ -1169,7 +1196,7 @@ function rss(lang, dict) {
   const d822 = (s) => new Date(`${s}T09:00:00+09:00`).toUTCString();
   const items = [
     ...posts.map((p) => ({ title: tx(p.title), link: `${base}posts/${p.slug}`, desc: tx(p.dek || ''), date: p.date || `${p.issue}-01`, cat: tx(catLabel(p)) })),
-    ...days.slice(0, 14).map((d) => ({ title: `DAILY SIGNAL ${d.date.replace(/-/g, '.')}`, link: `${base}daily#d-${d.date}`, desc: d.items.map((x) => `[${fieldTx(x.field)}] ${(lang && x[lang.code] && x[lang.code].title) || x.title}`).join(' / '), date: d.date, cat: lang ? 'Daily' : '데일리' })),
+    ...days.slice(0, 14).map((d) => ({ title: `DAILY SIGNAL ${d.date.replace(/-/g, '.')}`, link: `${base}daily/${d.date}`, desc: d.items.map((x) => `[${fieldTx(x.field)}] ${(lang && x[lang.code] && x[lang.code].title) || x.title}`).join(' / '), date: d.date, cat: lang ? 'Daily' : '데일리' })),
   ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
   write((lang ? lang.code + '/' : '') + 'rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -1204,7 +1231,8 @@ function sitemap() {
     { loc: base + 'about', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
-    ...['zh', 'en'].flatMap((c) => ['', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
+    ...days.map((d) => ({ loc: `${base}daily/${d.date}`, lastmod: d.date })),
+    ...['zh', 'en'].flatMap((c) => ['', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`), ...days.map((d) => `daily/${d.date}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1227,6 +1255,7 @@ copyDir(P.imagesDir, path.join(OUT, 'images'));
 home();
 archive();
 dailyPage();
+dailyDayPages();
 about();
 notFound();
 brand();

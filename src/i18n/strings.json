@@ -1519,5 +1519,129 @@
   "페이지를 찾을 수 없습니다 — 中SIGNAL": [
     "找不到页面 — 中SIGNAL",
     "Page not found — 中SIGNAL"
+  ],
+  "뉴스핌": [
+    "Newspim",
+    "Newspim"
+  ],
+  "이투데이": [
+    "Etoday",
+    "Etoday"
+  ],
+  "파이낸셜뉴스": [
+    "Financial News（韩国）",
+    "Financial News"
+  ],
+  "한겨레": [
+    "韩民族日报",
+    "Hankyoreh"
+  ],
+  "경향신문": [
+    "京乡新闻",
+    "Kyunghyang Shinmun"
+  ],
+  "중앙일보": [
+    "中央日报",
+    "JoongAng Ilbo"
+  ],
+  "동아일보": [
+    "东亚日报",
+    "Dong-A Ilbo"
+  ],
+  "조선일보": [
+    "朝鲜日报",
+    "Chosun Ilbo"
+  ],
+  "한국일보": [
+    "韩国日报",
+    "Hankook Ilbo"
+  ],
+  "디지털타임스": [
+    "Digital Times",
+    "Digital Times"
+  ],
+  "전자신문": [
+    "电子新闻",
+    "ETNews"
+  ],
+  "아주경제": [
+    "亚洲经济（Aju）",
+    "Aju Business Daily"
+  ],
+  "비즈워치": [
+    "BizWatch",
+    "BizWatch"
+  ],
+  "세계일보": [
+    "世界日报",
+    "Segye Ilbo"
+  ],
+  "국민일보": [
+    "国民日报",
+    "Kukmin Ilbo"
+  ],
+  "서울신문": [
+    "首尔新闻",
+    "Seoul Shinmun"
+  ],
+  "문화일보": [
+    "文化日报",
+    "Munhwa Ilbo"
+  ],
+  "노컷뉴스": [
+    "Nocut News",
+    "Nocut News"
+  ],
+  "더팩트": [
+    "The Fact",
+    "The Fact"
+  ],
+  "뉴스웨이": [
+    "Newsway",
+    "Newsway"
+  ],
+  "패션비즈": [
+    "Fashionbiz",
+    "Fashionbiz"
+  ],
+  "어패럴뉴스": [
+    "Apparel News",
+    "Apparel News"
+  ],
+  "뷰티누리": [
+    "Beautynury",
+    "Beautynury"
+  ],
+  "코스인": [
+    "CosIn",
+    "CosIn"
+  ],
+  "아이뉴스24": [
+    "inews24",
+    "inews24"
+  ],
+  "디지털데일리": [
+    "Digital Daily",
+    "Digital Daily"
+  ],
+  "지디넷코리아": [
+    "ZDNet Korea",
+    "ZDNet Korea"
+  ],
+  "더구루": [
+    "The Guru",
+    "The Guru"
+  ],
+  "한경비즈니스": [
+    "韩经商业",
+    "Hankyung Business"
+  ],
+  "매경이코노미": [
+    "每经Economy",
+    "Maekyung Economy"
+  ],
+  "SBS Biz": [
+    "SBS Biz",
+    "SBS Biz"
   ]
 }

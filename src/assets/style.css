@@ -647,3 +647,8 @@ html:lang(zh-CN) body { word-break: normal; }
   .tl > li, .follow > li { flex: 0 0 84%; scroll-snap-align: start; }
   #daily.section .daily__list li > div > p:not(.source) { display: none; }
 }
+.daily__date { color: inherit; text-decoration: none; }
+.daily__date:hover { text-decoration: underline; text-underline-offset: 4px; }
+.day-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 28px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 14px; }
+.day-nav a { padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px; }
+.day-nav a:hover { background: var(--ink); color: var(--paper); }
