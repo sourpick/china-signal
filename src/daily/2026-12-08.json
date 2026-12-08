@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "field": "경제지표",
+      "origin": "cn",
+      "title": "중국 1~3분기 GDP 4.6% 성장…상품 소매판매는 1.1%에 그쳐 서비스 소비가 버팀목",
+      "summary": "21세기경제보도는 올해 1~3분기 중국 GDP 성장률이 4.6%로 연간 목표 범위(4.5~5%) 안에 있다고 전했다. 상품 소매판매는 1.1% 늘어 낮은 증가세인데, 기사는 3년간의 이구환신 보조금이 자동차·가전·가구 수요를 앞당긴 영향으로 풀이했다. 상품·서비스를 합친 소매판매는 2.6%, 서비스 소매판매는 5.0% 증가했다.",
+      "source": "21世纪经济报道",
+      "url": "https://www.21jingji.com/article/20261208/herald/4e14dceb8ef1a624aa7f78b49000fd27.html",
+      "zh": {
+        "title": "中国前三季度GDP增长4.6%：商品零售仅增1.1%，服务消费成支撑",
+        "summary": "21世纪经济报道称，今年前三季度中国GDP增长4.6%，处于全年4.5%—5%的目标区间内。商品零售额增长1.1%，增速偏低，文章认为主要是三年来以旧换新补贴提前释放了汽车、家电、家具的需求。商品和服务合计零售额增长2.6%，服务零售额增长5.0%。"
+      },
+      "en": {
+        "title": "China's GDP up 4.6% in first three quarters: goods retail sales only 1.1%, with services consumption providing support",
+        "summary": "21st Century Business Herald reports that China's GDP grew 4.6% in the first three quarters of this year, within the full-year target range of 4.5–5%. Goods retail sales rose only 1.1%, which the article attributes mainly to three years of trade-in subsidies pulling forward demand for autos, appliances and furniture. Combined goods and services retail sales rose 2.6%, and services retail sales rose 5.0%."
+      }
+    },
+    {
+      "field": "정책",
+      "origin": "cn",
+      "title": "중국 이구환신 보조금 올해 2억 8천만 명 넘게 혜택…장쑤성 웨어러블 기기 소매 167% 증가",
+      "summary": "인민일보는 올해 이구환신 보조금 혜택을 받은 사람이 2억 8천만 명을 넘었다고 전했다. 장쑤성은 11월 30일 기준 소비 보조금 184억 1천만 위안이 쓰였고 1,969억 8천만 위안의 판매를 이끌었다. 1~10월 장쑤성 스마트 웨어러블 기기 소매판매는 167.2% 늘었고, 스마트 이어폰은 8월 29일부터 보조금 대상에 들어갔다.",
+      "source": "人民日报(21经济网 전재)",
+      "url": "https://21jingji.com/article/20261207/herald/037aade2dca55f07f4326746b5dcabcf.html",
+      "zh": {
+        "title": "以旧换新补贴今年已惠及2.8亿多人次：江苏可穿戴智能设备零售额增长167%",
+        "summary": "人民日报报道，今年以旧换新补贴惠及人数已超过2.8亿。江苏截至11月30日已使用消费补贴资金184.1亿元，拉动销售1969.8亿元。1—10月江苏限额以上可穿戴智能设备零售额增长167.2%，智能耳机自8月29日起纳入补贴范围。"
+      },
+      "en": {
+        "title": "China's trade-in subsidies have reached over 280 million people this year; Jiangsu wearable device retail sales up 167%",
+        "summary": "People's Daily reports that trade-in subsidies have reached more than 280 million people this year. As of Nov. 30, Jiangsu had used 18.41 billion yuan in consumer subsidy funds, which drove 196.98 billion yuan in sales. From January to October, Jiangsu's retail sales of smart wearable devices rose 167.2%, and smart earphones were added to the subsidy list from Aug. 29."
+      }
+    },
+    {
+      "field": "산업",
+      "origin": "kr",
+      "title": "이마트 에브리데이 통합 PL 매출 1~11월 117% 증가…초저가 ‘5K프라이스’ 248%↑",
+      "summary": "이마트 에브리데이의 올해 1~11월 통합 PL 상품 매출이 전년 동기보다 117% 늘었다. 5K프라이스는 248%, 피코크는 33%, 자연주의는 29% 증가했고, 5K프라이스는 출시 1년 만에 400여 종 4,000만 개 이상 팔렸다. 3분기 총매출은 3,995억 원(7.7%↑), 영업이익은 110억 원(11.1%↑)이다.",
+      "source": "뉴스핌",
+      "url": "https://www.newspim.com/news/view/20261206000098",
+      "zh": {
+        "title": "E-mart Everyday综合自有品牌1—11月销售额增长117%，超低价“5K Price”增长248%",
+        "summary": "E-mart Everyday今年1—11月综合自有品牌（PL）商品销售额同比增长117%。其中5K Price增长248%，Peacock增长33%，自然主义增长29%；5K Price上市一年售出400多种、4000万件以上。第三季度总销售额为3995亿韩元（增长7.7%），营业利润为110亿韩元（增长11.1%）。"
+      },
+      "en": {
+        "title": "Emart Everyday's combined private-label sales up 117% in Jan–Nov, ultra-low-price ‘5K Price’ up 248%",
+        "summary": "Emart Everyday's combined private-label sales for January to November rose 117% from a year earlier. 5K Price grew 248%, Peacock 33% and Natural Seed 29%, and 5K Price sold over 40 million units across more than 400 items in its first year. Third-quarter revenue was 399.5 billion won (up 7.7%) and operating profit was 11 billion won (up 11.1%)."
+      }
+    },
+    {
+      "field": "소비",
+      "origin": "kr",
+      "title": "포근한 초겨울에 편의점 아이스크림·냉면 판매 급증…핫팩은 감소",
+      "summary": "12월 1~3일 CU의 아이스크림 매출은 20.5%, 아이스커피는 29.7% 늘었고 핫팩은 전주보다 23.3% 줄었다. GS25에서는 지난달 28일~이달 2일 반바지가 21.7%, 냉면이 206.1% 증가했다. 기온이 예년보다 높은 초겨울이 이어지며 겨울 비수기 상품이 강세라는 설명이다.",
+      "source": "한국경제",
+      "url": "https://www.hankyung.com/article/2026120620197",
+      "zh": {
+        "title": "初冬天气温暖，便利店冰淇淋、冷面销量激增，暖宝宝下滑",
+        "summary": "12月1—3日，CU的冰淇淋销售额增长20.5%，冰咖啡增长29.7%，暖宝宝较前一周下降23.3%。GS25在上月28日至本月2日期间，短裤销售额增长21.7%，冷面增长206.1%。报道称，初冬气温高于往年，冬季淡季商品表现强势。"
+      },
+      "en": {
+        "title": "Mild early winter lifts convenience-store ice cream and cold noodle sales, while hand warmers decline",
+        "summary": "From Dec. 1 to 3, CU's ice cream sales rose 20.5% and iced coffee 29.7%, while hand warmers fell 23.3% from the previous week. At GS25, shorts sales rose 21.7% and cold noodles 206.1% between Nov. 28 and Dec. 2. The report says an early winter warmer than usual is boosting off-season products."
+      }
+    }
+  ]
+}
