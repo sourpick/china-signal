@@ -63,7 +63,16 @@ ${kr.length ? `🇰🇷 今天的韩国\n${kr.map(bullet).join('\n')}\n\n` : ''}
 
 这些变化你注意到了吗？评论区告诉我～`;
 const title = `${md} 中韩消费新闻速览｜今日${items.length}条`;
-fs.writeFileSync(path.join(OUT, `${date}-${NAME}.json`), JSON.stringify({ date, title, body, tags: '#韩国生活 #韩国消费 #韩国品牌 #中韩 #品牌营销 #韩国新闻 #韩国人在小红书', ko: items.map((x) => `[${x.origin === 'kr' ? '한국' : '중국'}] ${x.title}`) }));
+// 웨이보용: 첫 줄에 대표 뉴스, 짧게, 해시태그는 앞뒤로 #, 끝에 링크
+const rest = items.filter((x) => x !== lead).slice(0, 2);
+const weibo = `【${md} 中韩消费新闻】${lead.zh.title}。
+
+${rest.map((x) => `· ${x.zh.title}`).join('\n')}
+
+我在韩国做品牌营销，每天整理中韩两边的消费新闻。全部${items.length}条和出处：https://chinasignal.kr/zh/daily/${date}
+
+#韩国# #品牌营销# #消费趋势#`;
+fs.writeFileSync(path.join(OUT, `${date}-${NAME}.json`), JSON.stringify({ date, title, body, tags: '#韩国生活 #韩国消费 #韩国品牌 #中韩 #品牌营销 #韩国新闻 #韩国人在小红书', weibo, ko: items.map((x) => `[${x.origin === 'kr' ? '한국' : '중국'}] ${x.title}`) }));
 fs.writeFileSync(path.join(OUT, `${date}-${NAME}.md`), `# 샤오홍슈 ${date} · 데일리 뉴스
 
 이미지: ${date}-${NAME}-1.png ~ 3.png (원본 HTML은 src/)
@@ -77,6 +86,9 @@ ${body}
 
 ## 해시태그
 #韩国生活 #韩国消费 #韩国品牌 #中韩 #品牌营销 #韩国新闻 #韩国人在小红书
+
+## 웨이보용 글
+${weibo}
 
 ## 한국어로 본 오늘 뉴스 (확인용)
 ${items.map((x) => `- [${x.origin === 'kr' ? '한국' : '중국'}] ${x.title} — ${x.source}`).join('\n')}
