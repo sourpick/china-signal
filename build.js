@@ -620,7 +620,7 @@ function dailyPage() {
   <section class="page-title page-title--cal">
     <div>
       <h1>DAILY SIGNAL</h1>
-      <p>매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스입니다.<br>정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
+      <p>매일 낮 12시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스입니다.<br>정치·연예 뉴스는 소비·브랜드와 이어질 때만 다룹니다.</p>
     </div>
     ${dailyCalendar()}
   </section>
@@ -630,7 +630,7 @@ function dailyPage() {
   </section>`).join('\n  ')}
   <nav class="pager" data-pager aria-label="Pages"></nav>
 </main>`;
-  write('daily.html', layout({ title: '데일리 중국·한국 경제 뉴스', description: '매일 오전 8시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
+  write('daily.html', layout({ title: '데일리 중국·한국 경제 뉴스', description: '매일 낮 12시에 올라오는 중국·한국 경제·소비·플랫폼·브랜드 뉴스', root, active: 'daily', body }));
 }
 
 // ---------- 데일리 날짜별 페이지 (daily/YYYY-MM-DD): 검색에 하루치씩 잡히도록 ----------
