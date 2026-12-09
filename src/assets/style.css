@@ -652,3 +652,10 @@ html:lang(zh-CN) body { word-break: normal; }
 .day-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 28px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 14px; }
 .day-nav a { padding: 10px 16px; border: 1px solid var(--ink); border-radius: 999px; }
 .day-nav a:hover { background: var(--ink); color: var(--paper); }
+.channels { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: var(--card); border-radius: var(--radius); padding: 24px 28px; }
+.channels h2 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.channels h2 .en { font-family: var(--font-display); font-weight: 900; font-size: 22px; letter-spacing: -.01em; }
+.channels h2 .ko { font-size: 14px; font-weight: 500; color: var(--muted); }
+.channels__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.channels__list a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 999px; font-weight: 700; font-size: 14px; }
+.channels__list a:hover { background: var(--ink); color: var(--paper); }

@@ -428,6 +428,17 @@ function chips(root, { asButtons = false } = {}) {
   return `<nav class="chips" aria-label="카테고리">${all}${items.join('')}</nav>`;
 }
 
+// ---------- 홈: 채널 모음 (site.json 의 links) ----------
+function channels() {
+  if (!site.links || !site.links.length) return '';
+  return `<section class="section channels" id="channels">
+    <h2><span class="en">CHANNELS</span><span class="ko">다른 곳에서도 만나요</span></h2>
+    <div class="channels__list">
+      ${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} <span aria-hidden="true">↗</span></a>`).join('\n      ')}
+    </div>
+  </section>`;
+}
+
 function subscribe() {
   return `<section class="subscribe" id="subscribe">
   <span class="subscribe__char" aria-hidden="true">信号</span>
@@ -957,6 +968,8 @@ function home() {
   ${dailyHome(root)}
 
   ${newsBrief()}
+
+  ${channels()}
 
   ${subscribe()}
 </main>`;

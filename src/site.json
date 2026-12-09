@@ -6,7 +6,7 @@
   "role": "브랜드 마케터",
   "bio": "중국과 한국 시장의 신호를 읽고 기록합니다.",
   "email": "sourpick11@gmail.com",
-    "url": "https://chinasignal.kr/",
+  "url": "https://chinasignal.kr/",
   "googleVerification": "MAgymZ1iZ_4xg2ieTYHHroKPxcH2zhWD-GDr37mJFmk",
   "naverVerification": "",
   "newsletterUrl": "https://page.stibee.com/subscriptions/530204",
@@ -19,6 +19,18 @@
     {
       "name": "블로그",
       "url": "https://blog.naver.com/sour-pick"
+    },
+    {
+      "name": "유튜브",
+      "url": "https://www.youtube.com/@chinasignal_kr"
+    },
+    {
+      "name": "웨이보",
+      "url": "https://weibo.com/u/7466840857"
+    },
+    {
+      "name": "샤오홍슈",
+      "url": "https://www.rednote.com/user/profile/69dee3e80000000026001549"
     }
   ],
   "categories": [
