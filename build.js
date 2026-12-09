@@ -361,6 +361,7 @@ ${body}
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
 <script src="${root}assets/search-index.js"></script>
 <script src="${root}assets/main.js"></script>
+<script data-goatcounter="https://chinasignal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
