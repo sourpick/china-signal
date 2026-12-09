@@ -69,7 +69,7 @@ const weibo = `【${md} 中韩消费新闻】${lead.zh.title}。
 
 ${rest.map((x) => `· ${x.zh.title}`).join('\n')}
 
-我在韩国做品牌营销，每天整理中韩两边的消费新闻。全部${items.length}条和出处：https://chinasignal.kr/zh/daily/${date}
+我在韩国做品牌营销，每天整理中韩两边的消费新闻。全部${items.length}条和出处：https://chinasignal.kr/zh/daily/${date}?utm_source=weibo&utm_medium=social&utm_campaign=daily-${date}
 
 #韩国# #品牌营销# #消费趋势#`;
 fs.writeFileSync(path.join(OUT, `${date}-${NAME}.json`), JSON.stringify({ date, title, body, tags: '#韩国生活 #韩国消费 #韩国品牌 #中韩 #品牌营销 #韩国新闻 #韩国人在小红书', weibo, ko: items.map((x) => `[${x.origin === 'kr' ? '한국' : '중국'}] ${x.title}`) }));
