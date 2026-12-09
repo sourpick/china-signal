@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-09",
+  "items": [
+    {
+      "field": "경제지표",
+      "origin": "cn",
+      "title": "중국 11월 소비자물가 0.6% 상승…식품 3.7% 하락, 비식품 1.6% 상승",
+      "summary": "국가통계국 발표에 따르면 11월 중국 소비자물가(CPI)는 전년 동월보다 0.6% 올랐고 전월 대비로는 0.2% 내렸다. 식품 가격은 3.7% 내리고 비식품은 1.6% 올랐으며, 소비재는 0.4%, 서비스는 1.0% 상승했다. 1~11월 평균 CPI 상승률은 0.9%다.",
+      "source": "21世纪经济报道",
+      "url": "https://www.21jingji.com/article/20261209/herald/a8653f69da720db9ac2a2007b573b15f.html",
+      "zh": {
+        "title": "11月份全国居民消费价格同比上涨0.6%：食品下降3.7%，非食品上涨1.6%",
+        "summary": "据国家统计局发布的数据，11月份中国居民消费价格（CPI）同比上涨0.6%，环比下降0.2%。食品价格同比下降3.7%，非食品价格上涨1.6%；消费品价格上涨0.4%，服务价格上涨1.0%。1—11月平均CPI同比上涨0.9%。"
+      },
+      "en": {
+        "title": "China's November CPI up 0.6%: food prices down 3.7%, non-food up 1.6%",
+        "summary": "According to the National Bureau of Statistics, China's consumer price index rose 0.6% year on year in November and fell 0.2% month on month. Food prices fell 3.7% while non-food prices rose 1.6%; consumer goods prices rose 0.4% and services 1.0%. The January–November average CPI rose 0.9%."
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "GS25 ‘흑백요리사’ 셰프 협업 상품 누적 2천만 개 판매…에드워드 리 신제품 2종 출시",
+      "summary": "GS25는 셰프 협업 상품 누적 판매량이 2년여 만에 2천만 개를 넘었다고 밝혔다. 시즌 1·2 셰프와 만든 상품이 60종 넘고, 에드워드 리 상품은 도시락 저녁 시간대 판매 비중을 10%포인트 넘게 끌어올렸다. 9일에는 연말 홈파티용 ‘BBQ 치킨스테이크 도시락’과 ‘자메이칸 통닭다리’ 2종을 새로 내놨다.",
+      "source": "머니투데이",
+      "url": "https://supple.kr/news/cmxfhdn1lfwgmdgw0msqkv46g",
+      "zh": {
+        "title": "GS25“黑白厨师”主厨联名商品累计售出2000万件，推出爱德华·李新品2款",
+        "summary": "GS25表示，主厨联名商品两年多来累计销量已突破2000万件。与第一、二季主厨合作的商品超过60种，其中爱德华·李的商品使便当晚间时段的销售占比提高了10个百分点以上。12月9日，GS25又推出两款面向年末家庭派对的新品：“BBQ鸡排便当”和“牙买加整只鸡腿”。"
+      },
+      "en": {
+        "title": "GS25's ‘Culinary Class Wars’ chef collab products pass 20 million units sold; two new Edward Lee items launch",
+        "summary": "GS25 said cumulative sales of its chef collaboration products have passed 20 million units in a little over two years. Chefs from seasons 1 and 2 have produced more than 60 products, and Edward Lee's items raised the dinner-time share of lunchbox sales by over 10 percentage points. On Dec. 9 it launched two year-end home-party items: a ‘BBQ Chicken Steak Lunchbox’ and a ‘Jamaican Whole Drumstick’."
+      }
+    }
+  ]
+}
