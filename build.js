@@ -1292,32 +1292,4 @@ write('.nojekyll', '');
     }
   }
 }
-// ---------- 샤오홍슈용 데일리 이미지 (GitHub 빌드에서만): /xhs 페이지에서 휴대폰으로 저장 ----------
-// 맥이 꺼져 있어도 매일 데일리가 올라오면 자동으로 만들어진다. 검색에는 잡히지 않게 한다(noindex, 사이트맵 제외).
-if (process.env.GITHUB_ACTIONS || process.env.XHS_WEB) {
-  try {
-    const { execFileSync } = require('child_process');
-    const dir = path.join(OUT, 'xhs');
-    fs.mkdirSync(dir, { recursive: true });
-    const done = [];
-    for (const d of days.slice(0, 3)) {
-      try {
-        execFileSync(process.execPath, [path.join(__dirname, 'tools', 'make-xhs.js'), d.date], { env: { ...process.env, XHS_OUT: dir, XHS_NAME: 'daily' }, stdio: 'inherit', timeout: 180000 });
-        done.push(JSON.parse(fs.readFileSync(path.join(dir, `${d.date}-daily.json`), 'utf8')));
-      } catch (e) { console.log(`  · 샤오홍슈 ${d.date} 건너뜀: ${e.message.split('\n')[0]}`); }
-    }
-    fs.rmSync(path.join(dir, 'src'), { recursive: true, force: true });
-    const box = (id, label, text) => `<div class="b"><div class="h"><b>${label}</b><button data-copy="${id}">복사</button></div><pre id="${id}">${esc(text)}</pre></div>`;
-    fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>샤오홍슈 오늘 올릴 것 · 中SIGNAL</title>
-<style>body{margin:0;background:#F3F2EF;color:#141414;font-family:-apple-system,'Noto Sans KR',sans-serif;padding:20px 16px 60px;max-width:640px;margin:0 auto}h1{font-size:22px;margin:8px 0 4px}p.s{font-size:13px;color:#555;margin:0 0 20px;line-height:1.6}h2{font-size:20px;margin:36px 0 12px;padding-top:20px;border-top:2px solid #141414}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g a{display:block}.g img{width:100%;display:block;border-radius:8px}.b{background:#fff;border-radius:12px;padding:14px;margin-top:12px}.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px}button{border:0;background:#C8102E;color:#fff;font-weight:700;border-radius:999px;padding:8px 16px;font-size:14px}pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.6;margin:0}.ko{font-size:13px;color:#555;line-height:1.7;margin-top:12px}</style></head><body>
-<h1>샤오홍슈·웨이보 오늘 올릴 것</h1><p class="s">매일 아침 데일리 뉴스가 올라오면 자동으로 만들어집니다. 이미지를 길게 눌러 저장하고, 글은 ‘복사’를 눌러 붙여 넣으세요.</p>
-${done.length ? done.map((x) => `<h2>${esc(x.date)}</h2><div class="g">${[1, 2, 3].map((n) => `<a href="${x.date}-daily-${n}.png"><img src="${x.date}-daily-${n}.png" alt="${n}"></a>`).join('')}</div>
-${box(`t-${x.date}`, '제목', x.title)}${box(`b-${x.date}`, '본문', x.body)}${box(`h-${x.date}`, '해시태그', x.tags)}${x.weibo ? box(`w-${x.date}`, '웨이보용 글 (이미지는 같은 3장)', x.weibo) : ''}
-<div class="ko"><b>한국어로 본 뉴스</b><br>${x.ko.map(esc).join('<br>')}</div>`).join('\n') : '<p>아직 만들어진 이미지가 없습니다.</p>'}
-<script>document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨';setTimeout(function(){b.textContent='복사'},1500)}).catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));var s=getSelection();s.removeAllRanges();s.addRange(r)})})})</script>
-</body></html>
-`);
-    console.log(`  · 샤오홍슈 페이지: ${done.length}일치 → dist/xhs/`);
-  } catch (e) { console.log(`  · 샤오홍슈 이미지 생성 실패(빌드는 계속): ${e.message.split('\n')[0]}`); }
-}
 console.log(`✓ 빌드 완료: 글 ${posts.length}개, 호 ${issues.length}개 → dist/`);
