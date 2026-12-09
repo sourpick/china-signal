@@ -533,8 +533,8 @@
     "Search"
   ],
   "키워드로 검색 (예: 샤오홍슈, 뷰티)": [
-    "按关键词搜索（韩文，如：샤오홍슈、뷰티）",
-    "Search by keyword (in Korean, e.g. 샤오홍슈, 뷰티)"
+    "按关键词搜索（如：小红书、美妆）",
+    "Search by keyword (e.g. Xiaohongshu, beauty)"
   ],
   "이번 호 커버스토리": [
     "本期封面故事",
@@ -1679,5 +1679,37 @@
   "다른 곳에서도 만나요": [
     "在其他平台也能看到我们",
     "Find us elsewhere"
+  ],
+  "구글 검색": [
+    "谷歌搜索",
+    "Google Search"
+  ],
+  "민생지원금": [
+    "民生支援金",
+    "Livelihood relief payment"
+  ],
+  "올해의 검색어 종합 3위": [
+    "年度热搜综合第3名",
+    "No. 3 overall in Year in Search"
+  ],
+  "구글코리아가 12월 9일 발표한 ‘2026 올해의 검색어’ 종합 순위에서 제미나이, 2026 FIFA 월드컵에 이어 3위에 올랐다. 이 순위는 검색량 합계가 아니라 지난해보다 검색이 얼마나 늘었는지로 매긴다.": [
+    "在谷歌韩国12月9日发布的“2026年度热搜”综合榜中，排在Gemini、2026年世界杯之后，位列第3。该榜单不看搜索总量，而是看搜索量比去年增长了多少。",
+    "It ranked third overall in Google Korea’s “Year in Search 2026,” released on December 9, behind Gemini and the 2026 FIFA World Cup. The ranking reflects growth in searches over the previous year, not total volume."
+  ],
+  "두쫀쿠": [
+    "杜拜软糯曲奇",
+    "Dujjonku"
+  ],
+  "두바이 쫀득 쿠키": [
+    "迪拜风味软糯曲奇",
+    "Dubai-style chewy cookie"
+  ],
+  "같은 발표에서 분야별 인기 검색어에 올랐다. 디저트 관심은 연초 두쫀쿠에서 3월 버터떡, 4월 우베로 옮겨 갔다고 기사는 전한다.": [
+    "在同一份榜单中进入分类热搜。报道称，甜点热度从年初的“杜拜软糯曲奇”转向3月的黄油年糕、4月的紫薯（Ube）。",
+    "It appeared among the category search terms in the same release. The article says dessert interest moved from this cookie early in the year to butter rice cake in March and ube in April."
+  ],
+  "구글코리아 ‘2026 올해의 검색어’ (더피알 2026.12.09)": [
+    "谷歌韩国“2026年度热搜”（The PR 2026.12.09）",
+    "Google Korea “Year in Search 2026” (The PR, 2026.12.09)"
   ]
 }
