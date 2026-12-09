@@ -1,5 +1,5 @@
 ---
-title: 한국 화장품은 지금 세 가격대로 팔린다: 5천 원, 올리브영, 60만 원
+title: 5천 원 다이소부터 60만 원 백화점까지, 한국 화장품의 가격 양극화
 slug: k-beauty-price-tiers
 issue: 2026-12
 type: trend
