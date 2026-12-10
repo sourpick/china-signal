@@ -445,7 +445,7 @@ function subscribe() {
   <span class="subscribe__char" aria-hidden="true">信号</span>
   <div>
     <p class="eyebrow">NEWSLETTER</p>
-    <h2>매월 초,<br>이달의 중국 소비 신호를<br>메일로 받아 보세요.</h2>
+    <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드려요.</h2>
   </div>
   <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
     <label class="sr-only" for="email">이메일 주소</label>
