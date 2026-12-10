@@ -255,7 +255,7 @@ img { max-width: 100%; display: block; }
 .subscribe__char { position: absolute; right: -20px; bottom: -80px; font-family: var(--font-han); font-weight: 900; font-size: 280px; line-height: 1; color: var(--accent); opacity: .5; pointer-events: none; }
 .subscribe > div, .subscribe form { position: relative; flex: 1 1 380px; }
 .subscribe .eyebrow { color: #CFCDC7; }
-.subscribe h2 { margin: 0; font-family: var(--font-serif); font-weight: 900; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; }
+.subscribe h2 { margin: 0; font-family: var(--font-serif); font-weight: 900; font-size: clamp(21px, 2.2vw, 27px); line-height: 1.4; }
 .subscribe form { display: flex; flex-wrap: wrap; gap: 10px; }
 .subscribe input { flex: 1 1 220px; height: 52px; border-radius: 999px; border: 1px solid var(--muted); background: #232323; color: var(--paper); padding: 0 20px; font-size: 15px; font-family: inherit; }
 .subscribe .btn { height: 52px; padding: 0 26px; font-size: 15px; }
