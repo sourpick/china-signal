@@ -35,14 +35,14 @@ files.forEach((f, i) => {
   const size = title.length > 34 ? 46 : title.length > 24 ? 54 : 62;
   const bigSize = big.length > 9 ? 110 : big.length > 6 ? 150 : 190;
   const html = `<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;0,900;1,900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+KR:wght@700;900&family=Noto+Serif+SC:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;0,900;1,900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Serif+SC:wght@900&display=swap">
 <style>*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:${bg};color:${fg};font-family:'Noto Sans KR',sans-serif;padding:56px 72px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:8px;font-family:'Archivo';font-weight:900;font-style:italic;font-size:34px}.logo b{font-family:'Noto Serif SC';font-style:normal;color:${ac};font-size:40px}
 .vol{font-family:'Archivo';font-weight:800;font-size:18px;letter-spacing:.14em;opacity:.7}
 .big{font-family:'Archivo','Noto Sans KR';font-weight:900;font-size:${bigSize}px;line-height:1;letter-spacing:-.03em;color:${ac};margin:0;white-space:nowrap}
 .label{font-size:24px;font-weight:700;margin:14px 0 0;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-h1{font-family:'Noto Serif KR';font-weight:900;font-size:${size}px;line-height:1.3;margin:0;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+h1{font-family:'Noto Sans KR';font-weight:700;font-size:${size}px;line-height:1.3;margin:0;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .rule{height:3px;background:${fg};margin-bottom:22px}</style>
 <div class="top"><div class="logo"><b>中</b>SIGNAL</div><div class="vol">${esc(get('issue').replace('-', '.'))} · CHINASIGNAL.KR</div></div>
 ${big ? `<div><p class="big">${esc(big)}</p><p class="label">${esc(label)}</p></div>` : ''}
