@@ -710,3 +710,18 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .card .tile__img, .feature-case .tile__img { transition: transform .35s ease; }
 .card:hover .tile__img, .feature-case:hover .tile__img { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .card .tile__img, .feature-case .tile__img { transition: none; } .card:hover .tile__img, .feature-case:hover .tile__img { transform: none; } }
+/* 2026-12-11: 구독 영역 장식 한자·둥근 상자 제거, 글 태그·아카이브 분류 버튼을 글자형으로 */
+.subscribe { border-radius: var(--radius); }
+.subscribe__char { display: none; }
+.subscribe input { border-radius: 2px; }
+.subscribe .btn { border-radius: 2px; }
+.post-head .pill, .post-head .pill:first-child { border: 0; padding: 0; border-radius: 0; font-size: 13px; font-weight: 700; color: var(--faint); letter-spacing: .02em; }
+.post-head .pill:first-child { color: var(--accent); }
+.post-head .pill + .pill::before { content: "·"; margin-right: 8px; color: var(--faint); font-weight: 400; }
+.chips { gap: 4px 22px; border-bottom: 1px solid var(--line); padding-bottom: 0; }
+.chip { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 0 10px; gap: 6px; color: var(--muted); margin-bottom: -1px; }
+.chip__dot { display: none; }
+.chip.is-active, .chip--dark { background: none; color: var(--ink); border-color: var(--ink); }
+.chip.is-active .chip__count, .chip--dark .chip__count { color: var(--faint); }
+.chip:hover { border-color: var(--line); color: var(--ink); }
+.chip.is-active:hover { border-color: var(--ink); }
