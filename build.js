@@ -534,7 +534,7 @@ function newsBrief() {
   return `<section class="section" id="news">
     <div class="section-rule">
       <h2>TOP 5 NEWS</h2>
-      <p>지난 한 달을 정리한 핵심 뉴스 다섯 가지</p>
+      <p>지난 한 달을 정리한 핵심 뉴스 TOP 5</p>
     </div>
     <ol class="news news--top">
       ${items.slice(0, 5).map((n, i) => `<li class="news__item">
