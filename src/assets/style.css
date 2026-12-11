@@ -733,3 +733,8 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .subscribe__links a { color: #F3F2EF; text-decoration: underline; text-underline-offset: 3px; }
 .subscribe__links a:hover { color: #fff; }
 @media (min-width: 861px) { #issue-posts .grid { grid-template-columns: repeat(3, 1fr); } }
+/* 2026-12-11: 상자를 없앤 뒤 케이스 글이 안쪽으로 들어가 보이던 여백 정리 */
+.feature-case { gap: 0 36px; }
+.feature-case__body { padding: 8px 0; }
+@media (max-width: 640px) { .feature-case__body { padding: 16px 0 0; } }
+.card--row { padding: 0; }

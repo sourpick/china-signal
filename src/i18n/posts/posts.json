@@ -1847,9 +1847,9 @@
     "升至韩国进口车第4的比亚迪，武器是价格 — 中SIGNAL",
     "BYD climbs to No. 4 among imported cars in Korea, armed with price — 中SIGNAL"
   ],
-  "中 브랜드": [
+  "중국 브랜드": [
     "中国品牌",
-    "C-brand"
+    "Chinese brand"
   ],
   "1년 만에 10위에서 4위로": [
     "一年从第10升到第4",
@@ -4234,5 +4234,9 @@
   "같은 매장 실적과 고객 수는 두 회사가 발표하는 기준이 달라 표에서 뺐다. 루이싱은 직영점의 같은 매장 매출이 11.1% 줄었고, 월 결제 고객은 약 1억 2,300만 명이다. 차지는 전 세계 같은 매장 거래액이 1.9% 늘었고, 등록 회원은 2억 7,100만 명이다. 표의 순이익률은 순이익을 매출로 나눈 계산값이다. 차지의 순이익은 회계 기준(GAAP) 순이익이고, 루이싱은 기사에 ‘순이익’으로만 나와 기준이 적혀 있지 않다.": [
     "同店表现和用户规模两家公司的统计口径不同，因此未列入表格。瑞幸直营门店同店销售额下降11.1%，月均交易客户约1.23亿。霸王茶姬全球同店GMV增长1.9%，注册会员2.71亿。表中的净利率为净利润除以营收的计算值。霸王茶姬的净利润为GAAP净利润，瑞幸在报道中仅写作“净利润”，未注明口径。",
     "Same-store figures and customer counts are reported on different bases, so they are left out of the table. Luckin’s same-store sales at directly operated stores fell 11.1%, and it had about 123 million monthly transacting customers. Chagee’s global same-store GMV rose 1.9%, and it had 271 million registered members. The net margin in the table is net profit divided by revenue, calculated by the author. Chagee’s figure is GAAP net profit; the article on Luckin says only “net profit” without stating the basis."
+  ],
+  "F&B · 중국 브랜드": [
+    "餐饮 · 中国品牌",
+    "F&B · Chinese brand"
   ]
 }
