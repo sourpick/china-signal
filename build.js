@@ -928,7 +928,7 @@ function home() {
         <span class="label">CASE 01 · ${esc(catLabel(fc).toUpperCase())}</span>
       </div>
       <div class="feature-case__body">
-        <span class="pills" style="margin:0">${[catLabel(fc), ...fc.tags].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}${cmpBadge(fc)}</span>
+        <span class="pills" style="margin:0">${[...new Set([catLabel(fc), ...fc.tags])].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}${cmpBadge(fc)}</span>
         <h3>${esc(fc.title)}</h3>
         <p>${esc(fc.dek || '')}</p>
         ${fc.stats.length ? `<div class="stat-pair">${fc.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
@@ -1103,7 +1103,7 @@ ${brandSections()}
 function brandSections() {
   const meanings = [
     ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 / 일어나는 변화와 트렌드를 / 매달 기록합니다.'],
-    ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, / 양쪽의 목소리를 듣고 / 서로의 언어로 연결하는 / 역할을 합니다.'],
+    ['zhōng', '가운데', '우리가 서 있는 자리', '한국과 중국 사이, / 양쪽 소비자와 브랜드의 / 이야기를 서로의 언어로 / 전합니다.'],
     ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 / 뜻도 있습니다.|시장의 변화를 정확히 포착하고 / 그 안에서 핵심을 짚어낸다는 / 의미를 담았습니다.'],
   ];
   const colors = [
@@ -1172,8 +1172,8 @@ function brandSections() {
 
   <section class="brand-sec brand-mission">
     <div class="brand-sec__head"><span class="num">05</span><h2>왜 만들었나</h2></div>
-    <p>${phr('본사의 메시지가 / 중국 소비자에게 / 제대로 전달되고,|중국 소비자의 목소리가 / 본사에 온전히 / 닿을 수 있도록.')}</p>
-    <p>${phr('그 사이에서 매달 / 중국 시장의 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
+    <p>${phr('중국 시장을 읽으려고 / 시작했고,|지금은 한국의 소비 트렌드도 / 중국 독자에게 전합니다.')}</p>
+    <p>${phr('두 시장 사이에서 매달 / 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
     <p>${phr('그것이 中SIGNAL이 / 존재하는 이유입니다.')}</p>
     <a class="btn" href="archive">아카이브 보러 가기</a>
   </section>

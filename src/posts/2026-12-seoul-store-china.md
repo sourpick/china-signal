@@ -1,5 +1,5 @@
 ---
-title: 서울 매장이 중국 마케팅이 될 때, 무신사·젠틀몬스터·롯데의 세 가지 방식
+title: 서울 매장에서 중국 소비자를 만나는 법: 무신사·젠틀몬스터·롯데
 slug: seoul-store-china
 issue: 2026-12
 type: case
