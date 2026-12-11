@@ -1266,7 +1266,8 @@ function sitemap() {
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
+  // 맨 아래 줄은 다음(Daum) 웹마스터 도구 사이트 소유 확인용 PIN (2026-12-11)
+  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n#DaumWebMasterTool:9af98fd88850a09f26777ab467b010baafa25bed7d9f4d450ed0aa2f3c1d1e0a:B5EkreSpcB4xXMZcGTwTDQ==\n`);
 }
 
 // ---------- 실행 ----------
