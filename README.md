@@ -143,8 +143,9 @@ npm start
 
 ## 월간호: 홈 비교표·흐름 그래프 규칙
 
-- 월호 json의 `featureCompare`에 이번 호에서 가장 대표적인 비교표가 들어 있는 글의 slug를 적는다. 홈 커버 아래 ‘COMPARE · 이달의 비교표’에 그 글의 첫 번째 `:::compare` 표가 보인다.
-- `src/series.json`은 홈 ‘TREND LINES’ 그래프의 데이터다. 월간호를 만들 때 각 지표에 새로 발표된 달의 값을 `points` 끝에 한 점씩 추가한다(`{ "period": "YYYY-MM", "value": 숫자 }`). 원문에서 확인한 값만 넣고, 발표되지 않은 달은 건너뛴다. 기존 점은 지우지 않는다. 출처가 바뀌면 `source`·`url`도 최신 발표로 고친다.
+- 2026-12-11부터 홈은 커버 → 데일리 → TRENDING → K-BRAND CASE → BUZZ WORDS → KOREA NOW → 구독만 보인다. 비교표, 이달의 숫자, 지난달과 이어 보기(흐름 그래프 포함), TOP 5 뉴스는 월간 리포트 페이지(`/monthly`, 메뉴 ‘월간 리포트’)에 그 달 글 목록과 함께 보인다. 월호 json의 칸(featureCompare, numbers, followup, news)은 그대로 채운다.
+- 월호 json의 `featureCompare`에 이번 호에서 가장 대표적인 비교표가 들어 있는 글의 slug를 적는다. 월간 리포트 페이지(`/monthly`)의 ‘COMPARE · 이달의 비교표’에 그 글의 첫 번째 `:::compare` 표가 보인다.
+- `src/series.json`은 월간 리포트 페이지 ‘TREND LINES’ 그래프의 데이터다. 월간호를 만들 때 각 지표에 새로 발표된 달의 값을 `points` 끝에 한 점씩 추가한다(`{ "period": "YYYY-MM", "value": 숫자 }`). 원문에서 확인한 값만 넣고, 발표되지 않은 달은 건너뛴다. 기존 점은 지우지 않는다. 출처가 바뀌면 `source`·`url`도 최신 발표로 고친다.
 - 새 지표를 추가할 때는 매달 발표되는 것만 넣는다(id, name, note, unit, deltaUnit, decimals, source, url, points 2개 이상). name·note·unit·source는 `src/i18n/strings.json`에 번역을 추가한다.
 
 ## 월간호: 한중 양방향 규칙 (2026-12-08~)

@@ -311,7 +311,7 @@ ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'h
 <header class="site-header"><div class="wrap">
   <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" id="site-nav" aria-label="주요 메뉴">
-    <a href="${postUrl(pick(issue.cover), root)}" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
+    <a href="${root}monthly" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily" data-new-key="dailySeen" data-new-latest="${days[0].date}"${active === 'daily' ? ' aria-current="page"' : ''}>데일리<span class="nav-new" hidden>NEW</span></a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
@@ -431,6 +431,7 @@ function subscribe() {
   <div>
     <p class="eyebrow">NEWSLETTER</p>
     <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드려요.</h2>
+    ${site.links && site.links.length ? `<p class="subscribe__links"><span>다른 곳에서도 만나요</span>${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('')}</p>` : ''}
   </div>
   <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
     <label class="sr-only" for="email">이메일 주소</label>
@@ -724,7 +725,7 @@ function buzzGroups(items) {
 // ---------- 다국어 페이지 (zh/, en/): 한국어 페이지를 만든 뒤 번역 사전으로 바꿔 쓴다 ----------
 // 사전: src/i18n/strings.json ("한국어": ["中文", "English"]), 데일리는 각 항목의 zh/en 필드.
 const LANGS = [{ code: 'zh', html: 'zh-CN', idx: 0, label: '中文' }, { code: 'en', html: 'en', idx: 1, label: 'EN' }];
-const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
+const I18N_PAGES = { 'index.html': '', 'monthly.html': 'monthly', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
 const i18nAllPages = () => ({ ...I18N_PAGES, ...Object.fromEntries(posts.map((p) => [`posts/${p.slug}.html`, `posts/${p.slug}`])), ...Object.fromEntries(days.map((d) => [`daily/${d.date}.html`, `daily/${d.date}`])) });
 const WEEK = { '일': ['周日', 'Sun'], '월': ['周一', 'Mon'], '화': ['周二', 'Tue'], '수': ['周三', 'Wed'], '목': ['周四', 'Thu'], '금': ['周五', 'Fri'], '토': ['周六', 'Sat'] };
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -822,7 +823,7 @@ function i18nPages() {
           });
         }
         const m = /\n?\s*<section class="section" id="korea">[\s\S]*?<\/section>/.exec(html);
-        const at = html.search(/<section class="section" id="(compare|trend)">/);
+        const at = html.search(/<section class="section[^"]*" id="(daily|compare|trend)">/);
         if (m && at > -1 && m.index > at) html = html.slice(0, at) + m[0].trim() + '\n\n  ' + html.slice(at, m.index) + html.slice(m.index + m[0].length);
       }
       // 공유용 언어 값, 검색 색인, 구조화 정보도 언어에 맞춘다
@@ -904,7 +905,7 @@ function home() {
     </div>
   </section>
 
-  ${homeCompare(root)}
+  ${dailyHome(root)}
 
   <section class="section" id="trend">
     <div class="section-bar">
@@ -942,6 +943,37 @@ function home() {
   ${chinaBuzz()}
   ${koreaNow()}
 
+  <p class="home-more"><a href="monthly">이달의 비교표·숫자·TOP 5 뉴스는 월간 리포트에서 ${ICON_ARROW}</a></p>
+
+  ${subscribe()}
+</main>`;
+  write('index.html', layout({ root, body }));
+}
+
+// ---------- 글 상세 ----------
+// ---------- 월간 리포트 페이지: 이번 호 글 + 비교표·숫자·이어 보기·TOP 5 (2026-12-11, 홈에서 옮김) ----------
+function monthly() {
+  const root = '';
+  const cover = pick(issue.cover);
+  const list = [cover, ...posts.filter((p) => p.issue === issue.id && p.slug !== cover.slug)];
+  const body = `<main class="wrap">
+  <section class="page-title">
+    <h1>MONTHLY</h1>
+    <p>${esc(issue.label)} · Vol.${String(issue.vol).padStart(2, '0')}<br>이번 달 글과 자료를 한곳에 모았습니다.</p>
+  </section>
+
+  <section class="section" id="issue-posts">
+    <div class="section-rule">
+      <h2>THIS ISSUE</h2>
+      <p>이번 달 리포트</p>
+    </div>
+    <div class="grid">
+      ${list.map((p) => card(p, root)).join('\n      ')}
+    </div>
+  </section>
+
+  ${homeCompare(root)}
+
   <section class="section" id="numbers">
       <h2 style="margin:0 0 16px"><span class="h-en">NUMBERS OF THE MONTH</span> <span class="h-ko">이달의 숫자</span></h2>
       <div class="numbers numbers--wide">
@@ -951,18 +983,13 @@ function home() {
 
   ${followUp(root)}
 
-  ${dailyHome(root)}
-
   ${newsBrief()}
-
-  ${channels()}
 
   ${subscribe()}
 </main>`;
-  write('index.html', layout({ root, body }));
+  write('monthly.html', layout({ title: '월간 리포트', description: '이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 5를 한곳에 모았습니다.', root, active: 'report', body }));
 }
 
-// ---------- 글 상세 ----------
 function postPage(p) {
   const root = '../';
   const sameIssue = posts.filter((x) => x.issue === p.issue && x.slug !== p.slug);
@@ -1226,12 +1253,13 @@ function sitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: base, lastmod: today },
+    { loc: base + 'monthly', lastmod: today },
     { loc: base + 'archive', lastmod: today },
     { loc: base + 'about', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
     ...days.map((d) => ({ loc: `${base}daily/${d.date}`, lastmod: d.date })),
-    ...['zh', 'en'].flatMap((c) => ['', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`), ...days.map((d) => `daily/${d.date}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
+    ...['zh', 'en'].flatMap((c) => ['', 'monthly', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`), ...days.map((d) => `daily/${d.date}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1252,6 +1280,7 @@ if (NESTED) {
 }
 copyDir(P.imagesDir, path.join(OUT, 'images'));
 home();
+monthly();
 archive();
 dailyPage();
 dailyDayPages();
