@@ -4,7 +4,7 @@
     "以韩国品牌的视角，解读并记录中国消费市场的变化。",
     "Reading and recording China's consumer market through the eyes of Korean brands."
   ],
-  "광군제 성장률 4.8% — 물건보다 서비스·즉시소매·AI가 컸다": [
+  "광군제 성장률 4.8% — 물건보다 서비스·퀵커머스·AI가 컸다": [
     "双11增速4.8%——服务、即时零售和AI比商品增长更快",
     "Singles' Day grew 4.8% — services, instant retail and AI outpaced goods"
   ],
@@ -40,7 +40,7 @@
     "服务消费",
     "Service spending"
   ],
-  "즉시소매": [
+  "퀵커머스": [
     "即时零售",
     "Instant retail"
   ],
@@ -56,11 +56,11 @@
     "阅读报告",
     "Read the report"
   ],
-  "리테일 · 즉시소매": [
+  "리테일 · 퀵커머스": [
     "零售 · 即时零售",
     "Retail · Instant retail"
   ],
-  "30분 안에 도착하는 광군제, 즉시소매가 33% 컸다": [
+  "30분 안에 도착하는 광군제, 퀵커머스가 33% 컸다": [
     "30分钟送达的双11，即时零售增长33%",
     "A 30-minute Singles' Day: instant retail grew 33%"
   ],
@@ -160,7 +160,7 @@
     "凭借Labubu走红的泡泡玛特称三季度营收下降45%~50%。不过中国线下仅下降5%~10%，公司正在改变依赖单一IP的结构。",
     "Pop Mart, the company behind the Labubu craze, said Q3 revenue fell 45–50%. Offline sales in China fell only 5–10%, and it is moving away from reliance on a single IP."
   ],
-  "종합 전자상거래가 3.7% 크는 동안 즉시소매는 33% 늘었다. 소비자는 며칠 뒤 택배보다 '지금 근처 매장'을 고르기 시작했다.": [
+  "종합 전자상거래가 3.7% 크는 동안 퀵커머스는 33% 늘었다. 소비자는 며칠 뒤 택배보다 '지금 근처 매장'을 고르기 시작했다.": [
     "综合电商增长3.7%的同时，即时零售增长了33%。消费者开始选择“附近门店马上送”，而不是几天后的快递。",
     "While general e-commerce grew 3.7%, instant retail grew 33%. Shoppers are starting to choose 'a nearby store, right now' over parcels that arrive days later."
   ],
@@ -252,7 +252,7 @@
     "补贴转向AI和智能家居后，与这些品类搭配使用的产品，营销节奏也要配合政策发布。",
     "As subsidies shift to AI and smart homes, products used alongside them should time their marketing to policy announcements."
   ],
-  "광군제 성장률 역대 두 번째로 낮아 — 토큰 판매·외식 단체구매 등 새 품목이 성장 이끌어": [
+  "광군제 성장률 역대 두 번째로 낮아 — AI 이용권(토큰) 판매·외식 공동구매 등 새 품목이 성장 이끌어": [
     "双11增速降至历史第二低——Token销售、餐饮团购等新品类带动增长",
     "Singles' Day growth second-lowest ever — new categories like tokens and dining group-buys led growth"
   ],
@@ -428,7 +428,7 @@
     "今年双11全网电商销售额增速（17764亿元）。",
     "Growth in total e-commerce sales this Singles' Day (CNY 1.7764 trillion)."
   ],
-  "광군제 즉시소매 판매액 성장률(891억 위안). 종합 전자상거래는 3.7%.": [
+  "광군제 퀵커머스 판매액 성장률(891억 위안). 종합 전자상거래는 3.7%.": [
     "双11即时零售销售额增速（891亿元）。综合电商为3.7%。",
     "Instant-retail sales growth over Singles' Day (CNY 89.1 billion). General e-commerce: 3.7%."
   ],
@@ -556,7 +556,7 @@
     "以品牌营销为基础，探索市场、消费者与品牌交汇之处。",
     "Grounded in brand marketing, I explore where markets, consumers and brands meet."
   ],
-  "중국 소비 트렌드와 디지털 플랫폼, 한국 브랜드의 해외 마케팅에 관심을 두고 리서치와 콘텐츠를 기록합니다.": [
+  "중국 소비 트렌드와 디지털 플랫폼, 한국 브랜드의 해외 마케팅에 관심을 두고 조사한 내용을 글로 기록합니다.": [
     "关注中国消费趋势、数字平台以及韩国品牌的海外营销，记录调研与内容。",
     "I research and write about Chinese consumer trends, digital platforms and Korean brands' overseas marketing."
   ],
@@ -644,7 +644,7 @@
     "NEWSLETTER | 邮件通讯",
     "NEWSLETTER"
   ],
-  "— 매월 초, 새 호의 핵심을 메일로 보내 드립니다.": [
+  "— 매달 초, 새 호의 핵심을 메일로 보내 드립니다.": [
     "— 每月月初，把新一期的要点发送到您的邮箱。",
     "— Early each month, the key points of the new issue by email."
   ],
@@ -1324,7 +1324,7 @@
     "对比报告",
     "Comparison report"
   ],
-  "지난 한 달을 정리한 핵심 뉴스 5": [
+  "지난 한 달을 정리한 핵심 뉴스 다섯 가지": [
     "过去一个月的5条核心新闻",
     "The five key stories of the past month"
   ],
@@ -1720,7 +1720,7 @@
     "把中国和韩国的消费趋势",
     "we send consumer trends from China and Korea"
   ],
-  "메일로 보내 드려요.": [
+  "메일로 보내 드립니다.": [
     "发送到您的邮箱。",
     "to your inbox."
   ],
@@ -1744,7 +1744,7 @@
     "本月报告",
     "This month’s reports"
   ],
-  "이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 5를 한곳에 모았습니다.": [
+  "이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 다섯 가지를 한곳에 모았습니다.": [
     "本月中韩消费趋势报告、对比表、本月数字与五大核心新闻，一页看全。",
     "This month’s China and Korea consumer trend reports, comparison table, key numbers and top 5 news in one place."
   ]

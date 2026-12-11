@@ -430,7 +430,7 @@ function subscribe() {
   <span class="subscribe__char" aria-hidden="true">信号</span>
   <div>
     <p class="eyebrow">NEWSLETTER</p>
-    <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드려요.</h2>
+    <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드립니다.</h2>
     ${site.links && site.links.length ? `<p class="subscribe__links"><span>다른 곳에서도 만나요</span>${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('')}</p>` : ''}
   </div>
   <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
@@ -534,7 +534,7 @@ function newsBrief() {
   return `<section class="section" id="news">
     <div class="section-rule">
       <h2>TOP 5 NEWS</h2>
-      <p>지난 한 달을 정리한 핵심 뉴스 5</p>
+      <p>지난 한 달을 정리한 핵심 뉴스 다섯 가지</p>
     </div>
     <ol class="news news--top">
       ${items.slice(0, 5).map((n, i) => `<li class="news__item">
@@ -987,7 +987,7 @@ function monthly() {
 
   ${subscribe()}
 </main>`;
-  write('monthly.html', layout({ title: '월간 리포트', description: '이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 5를 한곳에 모았습니다.', root, active: 'report', body }));
+  write('monthly.html', layout({ title: '월간 리포트', description: '이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 다섯 가지를 한곳에 모았습니다.', root, active: 'report', body }));
 }
 
 function postPage(p) {
