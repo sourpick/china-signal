@@ -13,10 +13,6 @@
   "newsletterApi": "https://stibee.com/api/v1.0/lists/aBqixQEhX8wR5OXPAcUHGyegdphfNQ==/public/subscribers",
   "links": [
     {
-      "name": "블로그",
-      "url": "https://blog.naver.com/sour-pick"
-    },
-    {
       "name": "유튜브",
       "url": "https://www.youtube.com/@chinasignal_kr"
     },
