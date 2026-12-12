@@ -1808,10 +1808,6 @@
     "解读变化，",
     "we read the changes"
   ],
-  "이 주제를 직접 해 본 기록은 프리미엄콘텐츠에서": [
-    "这个主题的实操记录，见Naver付费专栏（韩文）",
-    "My hands-on notes on this topic are on Naver Premium Contents (Korean)"
-  ],
   "프리미엄콘텐츠": [
     "Naver付费专栏",
     "Premium"
@@ -1819,5 +1815,17 @@
   "다이소 5천 원, 백화점 60만 원. 요즘 화장품이 팔리는 세 곳": [
     "大创5千韩元，百货店60万韩元：如今卖化妆品的三个地方（韩文）",
     "Daiso at 5,000 won, department stores at 600,000 won: the three places cosmetics sell now (Korean)"
+  ],
+  "이 주제를 더 깊게 다룬 글": [
+    "深入讨论这个主题的文章",
+    "A deeper piece on this topic"
+  ],
+  "이 글에서 다루지 못한 판단과 점검 목록은 네이버 프리미엄콘텐츠에서 이어집니다.": [
+    "本文未展开的判断与检查清单，见Naver付费专栏（韩文）。",
+    "The analysis and checklist not covered here continue on Naver Premium Contents (in Korean)."
+  ],
+  "이어서 읽기": [
+    "继续阅读",
+    "Continue reading"
   ]
 }

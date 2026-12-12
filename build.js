@@ -1011,8 +1011,14 @@ function postPage(p) {
   ${p.image && p.imageCredit ? `<p class="photo-credit">${inline(p.imageCredit)}</p>` : ''}
   <div class="post-layout">
     <article class="prose">
-${markdown(p.body)}
-${p.premium ? `<p class="post-premium"><span>프리미엄콘텐츠</span><a href="${esc(p.premium)}" target="_blank" rel="noopener">${esc(p.premiumTitle || '이 주제를 직접 해 본 기록은 프리미엄콘텐츠에서')}</a></p>` : ''}
+${(() => {
+  const html = markdown(p.body);
+  if (!p.premium) return html;
+  // 유료 글 안내 상자: 본문 바로 아래, 참고 자료 위에 둔다
+  const box = `<a class="premium-box" href="${esc(p.premium)}" target="_blank" rel="noopener"><span class="premium-box__label">프리미엄콘텐츠</span><strong>${esc(p.premiumTitle || '이 주제를 더 깊게 다룬 글')}</strong><span class="premium-box__text">이 글에서 다루지 못한 판단과 점검 목록은 네이버 프리미엄콘텐츠에서 이어집니다.</span><span class="premium-box__go">이어서 읽기 <span aria-hidden="true">→</span></span></a>`;
+  const at = html.lastIndexOf('<div class="refs">');
+  return at === -1 ? html + box : html.slice(0, at) + box + html.slice(at);
+})()}
     </article>
     <aside class="post-side">
       ${p.keywords.length ? `<div class="box"><h2>KEYWORDS</h2><div class="keywords">${p.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div></div>` : ''}

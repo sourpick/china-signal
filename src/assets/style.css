@@ -738,8 +738,11 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .feature-case__body { padding: 8px 0; }
 @media (max-width: 640px) { .feature-case__body { padding: 16px 0 0; } }
 .card--row { padding: 0; }
-/* 2026-12-12: 글 끝 ‘실행편’(프리미엄콘텐츠) 링크. 프런트매터 premium 이 있을 때만 보인다 */
-.post-premium { margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--ink, #141414); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 16px; }
-.post-premium span { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent, #C8102E); }
-.post-premium a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.prose .post-premium { margin-top: 44px; }
+/* 2026-12-12: 유료 글 안내 상자(프런트매터 premium 이 있을 때만). 본문 아래, 참고 자료 위 */
+.prose .premium-box { display: block; margin: 40px 0 0; padding: 22px 24px; background: #FFF4E6; border-left: 4px solid var(--accent, #C8102E); color: var(--ink, #141414); text-decoration: none; border-bottom: 0; }
+.premium-box__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent, #C8102E); }
+.prose .premium-box strong { display: block; margin-top: 8px; font-size: 20px; line-height: 1.45; font-weight: 700; color: var(--ink, #141414); }
+.premium-box__text { display: block; margin-top: 8px; font-size: 14px; line-height: 1.7; color: #5E5D59; }
+.premium-box__go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink, #141414); text-decoration: underline; text-underline-offset: 3px; }
+.prose .premium-box:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .prose .premium-box { padding: 18px; } .prose .premium-box strong { font-size: 18px; } }
