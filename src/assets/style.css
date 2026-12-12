@@ -767,3 +767,11 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .card--news .card__body { padding-top: 14px; }
 @media (max-width: 640px) { .card--news .news-cap h3 { font-size: 19px; } }
 .card--news .news-cap h3, .news-cap mark { text-shadow: none; }
+/* 아카이브: 같은 카드를 가로로 긴 사진으로 (2026-12-12) */
+.card--news-wide .card__thumb { aspect-ratio: 4 / 3; }
+.card--news-wide .news-brand { top: 12px; padding: 5px 10px 5px 9px; }
+.card--news-wide .news-brand .symbol { width: 16px; height: 16px; }
+.card--news-wide .news-brand .wordmark { font-size: 12px; }
+.card--news-wide .news-cap { padding: 60px 14px 14px; }
+.card--news-wide .news-tag { font-size: 11px; }
+.card--news-wide .news-cap h3 { font-size: 16px; line-height: 1.5; margin-top: 8px; }

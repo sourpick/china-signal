@@ -391,10 +391,10 @@ function designThumb(p, stat) {
 const cmpBadge = (p) => (/^:::compare/m.test(p.body || '') ? '<span class="pill pill--cmp">비교 리포트</span>' : '');
 
 // 월간 리포트 목록용 카드: 사진 위에 로고 띠 + 분류 딱지 + 제목을 얹는다 (2026-12-12, 사용자 참고 이미지)
-function newsCard(p, root) {
+function newsCard(p, root, wide) {
   if (!p.image) return card(p, root);
   const cmp = /^:::compare/m.test(p.body || '');
-  return `<a class="card card--news" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
+  return `<a class="card card--news${wide ? ' card--news-wide' : ''}" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   <div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}">
     ${tileImg(p, root)}
     <span class="news-brand" aria-hidden="true">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span>
@@ -1088,7 +1088,7 @@ function archive() {
     return `<section class="issue-group" id="issue-${esc(is.id)}" data-issue>
     <h2><span class="h-en">${esc(is.label)}</span><span class="h-ko">Vol.${String(is.vol).padStart(2, '0')} · <span class="han">${esc(is.theme)}</span></span></h2>
     <div class="grid">
-      ${list.map((p) => card(p, root)).join('\n      ')}
+      ${list.map((p) => newsCard(p, root, true)).join('\n      ')}
     </div>
   </section>`;
   }).join('\n  ');
