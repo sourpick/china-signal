@@ -775,3 +775,5 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .thumb-hook span { color: #fff; text-shadow: none; }
 /* 2026-12-12: 본문 문단의 마지막 줄에 한두 단어만 떨어지지 않게 줄을 고르게 나눈다 */
 .prose p, .prose li, .card p, .premium-box__text { text-wrap: pretty; }
+/* 2026-12-12: 카드 제목 글자 줄임 (21px → 18px, 사용자 요청) */
+.card__body h3 { font-size: 18px; line-height: 1.45; }
