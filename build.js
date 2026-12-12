@@ -304,6 +304,8 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="icon" href="${root}favicon.ico" sizes="48x48">
+<link rel="icon" href="${root}assets/icons/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="${root}favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="${root}manifest.webmanifest">
@@ -1215,6 +1217,9 @@ function favicon() {
   // 기본 컬러 심볼을 배경 없이 그대로 쓴다
   const mark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="0" y="0" width="200" height="200"');
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${mark}</svg>\n`);
+  // 검색엔진(다음·네이버 등)은 /favicon.ico 를 찾는다. 미리 만들어 둔 파일을 사이트 맨 위에 복사한다 (2026-12-12)
+  const ico = path.join(SRC, 'assets', 'icons', 'favicon.ico');
+  if (fs.existsSync(ico)) fs.copyFileSync(ico, path.join(OUT, 'favicon.ico'));
   // 휴대폰 홈 화면 아이콘 원본(흰 바탕 + 기본 심볼). PNG는 src/assets/icons/ 에 미리 만들어 둔다
   const appMark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="34" y="34" width="132" height="132"');
   write('app-icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFFFFF"/>${appMark}</svg>\n`);
