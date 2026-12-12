@@ -283,6 +283,8 @@ const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}imag
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
+// 스타일·스크립트가 바뀌면 브라우저가 새 파일을 받도록 내용 기반 버전 값을 붙인다 (2026-12-12)
+const ASSET_V = require('crypto').createHash('md5').update(fs.readFileSync(path.join(SRC, 'assets', 'style.css'))).update(fs.readFileSync(path.join(SRC, 'assets', 'main.js'))).digest('hex').slice(0, 8);
 function layout({ title, description, root, active, body, image, ogType, jsonld, ogCard }) {
   const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국·한국 소비 트렌드 월간 아카이브`;
   return `<!DOCTYPE html>
@@ -316,7 +318,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: ['중시그널', 'China Signal', '차이나 시그널'], url: site.url || undefined, description: site.description, inLanguage: 'ko', author: { '@type': 'Person', name: site.author } })}</script>\n` : ''}<link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
-<link rel="stylesheet" href="${root}assets/style.css">
+<link rel="stylesheet" href="${root}assets/style.css?v=${ASSET_V}">
 </head>
 <body>
 <div class="ticker"><div class="wrap">
@@ -361,7 +363,7 @@ ${body}
 </div></footer>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
 <script src="${root}assets/search-index.js"></script>
-<script src="${root}assets/main.js"></script>
+<script src="${root}assets/main.js?v=${ASSET_V}"></script>
 <script data-goatcounter="https://chinasignal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
