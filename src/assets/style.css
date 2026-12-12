@@ -738,11 +738,16 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .feature-case__body { padding: 8px 0; }
 @media (max-width: 640px) { .feature-case__body { padding: 16px 0 0; } }
 .card--row { padding: 0; }
-/* 2026-12-12: 유료 글 안내 상자(프런트매터 premium 이 있을 때만). 본문 아래, 참고 자료 위 */
-.prose .premium-box { display: block; margin: 40px 0 0; padding: 22px 24px; background: #FFF4E6; border-left: 4px solid var(--accent, #C8102E); color: var(--ink, #141414); text-decoration: none; border-bottom: 0; }
-.premium-box__label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent, #C8102E); }
-.prose .premium-box strong { display: block; margin-top: 8px; font-size: 20px; line-height: 1.45; font-weight: 700; color: var(--ink, #141414); }
-.premium-box__text { display: block; margin-top: 8px; font-size: 14px; line-height: 1.7; color: #5E5D59; }
-.premium-box__go { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--ink, #141414); text-decoration: underline; text-underline-offset: 3px; }
+/* 2026-12-12: 유료 글 안내 상자(프런트매터 premium 이 있을 때만). 본문 아래, 참고 자료 위.
+   색 바탕·왼쪽 색 띠는 쓰지 않는다(AI 티 지적). 검은 실선 테두리 + 네모 버튼 */
+.prose .premium-box { display: grid; grid-template-columns: 1fr auto; gap: 6px 28px; align-items: center; margin: 40px 0 0; padding: 20px 22px; border: 1px solid var(--ink, #141414); background: none; color: var(--ink, #141414); text-decoration: none; }
+.premium-box__label { grid-column: 1; font-size: 12px; font-weight: 700; color: var(--accent, #C8102E); }
+.prose .premium-box strong { grid-column: 1; font-size: 19px; line-height: 1.45; font-weight: 700; color: var(--ink, #141414); }
+.premium-box__text { grid-column: 1; font-size: 14px; line-height: 1.7; color: #5E5D59; }
+.premium-box__go { grid-column: 2; grid-row: 1 / span 3; padding: 11px 18px; background: var(--ink, #141414); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .prose .premium-box:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 640px) { .prose .premium-box { padding: 18px; } .prose .premium-box strong { font-size: 18px; } }
+@media (max-width: 640px) {
+  .prose .premium-box { grid-template-columns: 1fr; padding: 18px; }
+  .prose .premium-box strong { font-size: 17px; }
+  .premium-box__go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+}
