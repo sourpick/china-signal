@@ -279,3 +279,15 @@
     a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
   });
 })();
+
+// 월간 리포트 카드: 제목의 뒷부분(첫 쉼표·쌍점 뒤)을 빨간 바탕으로 강조한다. 언어와 상관없이 동작.
+(function () {
+  var hs = document.querySelectorAll('.news-cap h3');
+  for (var i = 0; i < hs.length; i++) {
+    var t = hs[i].textContent, m = /[,:，：—]\s*/.exec(t);
+    if (!m || m.index < 4 || m.index + m[0].length >= t.length - 2) continue;
+    var head = t.slice(0, m.index + m[0].length), tail = t.slice(m.index + m[0].length);
+    hs[i].textContent = head;
+    var mk = document.createElement('mark'); mk.textContent = tail; hs[i].appendChild(mk);
+  }
+})();

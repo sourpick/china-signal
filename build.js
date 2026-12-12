@@ -390,6 +390,26 @@ function designThumb(p, stat) {
 
 const cmpBadge = (p) => (/^:::compare/m.test(p.body || '') ? '<span class="pill pill--cmp">비교 리포트</span>' : '');
 
+// 월간 리포트 목록용 카드: 사진 위에 로고 띠 + 분류 딱지 + 제목을 얹는다 (2026-12-12, 사용자 참고 이미지)
+function newsCard(p, root) {
+  if (!p.image) return card(p, root);
+  const cmp = /^:::compare/m.test(p.body || '');
+  return `<a class="card card--news" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
+  <div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}">
+    ${tileImg(p, root)}
+    <span class="news-brand" aria-hidden="true">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span>
+    <div class="news-cap">
+      <span class="news-tag"><b>${esc(catLabel(p))}</b>${cmp ? '<i>비교 리포트</i>' : ''}</span>
+      <h3>${esc(p.title)}</h3>
+    </div>
+  </div>
+  <div class="card__body">
+    <p>${esc(p.dek || '')}</p>
+    ${p.source ? `<p class="source">출처: ${esc(p.source)}</p>` : ''}
+  </div>
+</a>`;
+}
+
 function card(p, root) {
   // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
   const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
@@ -988,7 +1008,7 @@ function monthly() {
       <p>이번 달 리포트</p>
     </div>
     <div class="grid">
-      ${list.map((p) => card(p, root)).join('\n      ')}
+      ${list.map((p) => newsCard(p, root)).join('\n      ')}
     </div>
   </section>
 

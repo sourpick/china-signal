@@ -751,3 +751,18 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
   .prose .premium-box strong { font-size: 17px; }
   .premium-box__go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
 }
+/* 2026-12-12: 월간 리포트 목록 카드. 사진 위에 로고 띠 + 분류 딱지 + 제목 (사용자 참고 이미지) */
+.card--news .card__thumb { height: auto; aspect-ratio: 1 / 1; display: block; }
+.card--news .tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.news-brand { position: absolute; left: 0; top: 18px; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 7px 14px 7px 12px; background: var(--accent, #C8102E); color: #fff; font-size: 14px; line-height: 1; }
+.news-brand .symbol { width: 20px; height: 20px; flex: none; }
+.news-brand .wordmark { font-size: 14px; color: #fff; }
+.news-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 90px 18px 18px; background: linear-gradient(to bottom, rgba(12,12,12,0) 0, rgba(12,12,12,.9) 46%, #0c0c0c 100%); color: #fff; }
+.news-tag { display: inline-flex; font-size: 12px; font-weight: 800; line-height: 1; }
+.news-tag b { padding: 5px 8px; background: var(--accent, #C8102E); color: #fff; font-weight: 800; }
+.news-tag i { padding: 5px 8px; background: #fff; color: var(--accent, #C8102E); font-style: normal; }
+.card--news .news-cap h3 { margin: 10px 0 0; color: #fff; font-size: 20px; line-height: 1.5; font-weight: 800; word-break: keep-all; }
+.news-cap mark { background: var(--accent, #C8102E); color: #fff; padding: 1px 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.card--news:hover .news-cap h3 { text-decoration: none; }
+.card--news .card__body { padding-top: 14px; }
+@media (max-width: 640px) { .card--news .news-cap h3 { font-size: 19px; } }
