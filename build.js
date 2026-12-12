@@ -218,6 +218,20 @@ const dayLabel = (date) => {
   return `${m}.${String(d).padStart(2, '0')} (${w})`;
 };
 
+// 날짜별 데일리 페이지의 검색용 제목·설명 (2026-12-12~). 첫 기사 제목을 앞에 둔다.
+const dayMeta = (d, code) => {
+  const pickT = (x) => (code && x[code] && x[code].title) || x.title;
+  const [, m, dd] = d.date.split('-');
+  const n = d.items.length;
+  const first = pickT(d.items[0]);
+  const title = code === 'zh' ? `${first}${n > 1 ? ` 等${n}条` : ''} (${m}.${dd} 每日资讯)`
+    : code === 'en' ? `${first}${n > 1 ? ` +${n - 1} more` : ''} (${m}.${dd} Daily)`
+    : `${first}${n > 1 ? ` 외 ${n - 1}건` : ''} (${m}.${dd} 데일리)`;
+  let desc = d.items.map(pickT).join(' · ');
+  if (desc.length > 155) desc = desc.slice(0, 154) + '…';
+  return { title, desc };
+};
+
 const nextMonth = (id) => {
   let [y, m] = id.split('-').map(Number);
   m += 1; if (m > 12) { m = 1; y += 1; }
@@ -654,7 +668,7 @@ function dailyDayPages() {
     ${newer ? `<a href="${esc(newer.date)}">${esc(newer.date.replace(/-/g, '.'))} →</a>` : '<span></span>'}
   </nav>
 </main>`;
-    write(`daily/${d.date}.html`, layout({ title: `DAILY SIGNAL ${label}`, description: d.items.map((x) => x.title).slice(0, 1).join(''), root, active: 'daily', body }));
+    write(`daily/${d.date}.html`, layout({ title: dayMeta(d).title, description: dayMeta(d).desc, root, active: 'daily', body }));
   });
 }
 
@@ -741,6 +755,10 @@ function i18nDict(lang) {
     if (!t) return;
     ['title', 'summary', 'view'].forEach((k) => { if (n[k] && t[k]) dict.set(n[k], t[k]); });
   }));
+  days.forEach((d) => {
+    const ko = dayMeta(d), tx = dayMeta(d, lang.code);
+    dict.set(ko.title, tx.title); dict.set(`${ko.title} — ${site.name}`, `${tx.title} — ${site.name}`); dict.set(ko.desc, tx.desc);
+  });
   return dict;
 }
 function i18nText(text, dict, lang, miss) {
