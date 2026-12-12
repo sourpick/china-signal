@@ -1820,12 +1820,12 @@
     "深入讨论这个主题的文章",
     "A deeper piece on this topic"
   ],
-  "이 글에서 다루지 못한 판단과 점검 목록은 네이버 프리미엄콘텐츠에서 이어집니다.": [
-    "本文未展开的判断与检查清单，见Naver付费专栏（韩文）。",
-    "The analysis and checklist not covered here continue on Naver Premium Contents (in Korean)."
-  ],
   "이어서 읽기": [
     "继续阅读",
     "Continue reading"
+  ],
+  "더 자세한 분석은 네이버 프리미엄콘텐츠(유료)에서 볼 수 있습니다.": [
+    "更详细的分析见Naver付费专栏（收费，韩文）。",
+    "The full analysis is on Naver Premium Contents (paid, in Korean)."
   ]
 }
