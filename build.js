@@ -836,7 +836,7 @@ function i18nPages() {
       const dir = path.posix.dirname(rel);
       let html = fs.readFileSync(path.join(OUT, rel), 'utf8');
       html = html.replace('<html lang="ko">', `<html lang="${lang.html}">`);
-      html = html.replace(/images\/thumb\/([a-z0-9-]+\.jpg)/g, (m, f) => (fs.existsSync(path.join(P.imagesDir, 'thumb', lang.code, f)) ? `images/thumb/${lang.code}/${f}` : m)); // 언어별 콜라주 썸네일
+      html = html.replace(/images\/(thumb|cover)\/([a-z0-9-]+\.jpg)/g, (m, d, f) => (fs.existsSync(path.join(P.imagesDir, d, lang.code, f)) ? `images/${d}/${lang.code}/${f}` : m)); // 언어별 콜라주 썸네일
       html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, '<!--LANGNAV-->');
       html = html.replace(/window\.SITE_ROOT = "([^"]*)";/, (m0, r) => `window.SITE_ROOT = "../${r}";`);
       // 주소: 번역 페이지로 가는 링크는 같은 언어 안에서, 나머지(이미지·CSS 등)는 한 단계 위 원본으로
@@ -1046,6 +1046,7 @@ function postPage(p) {
     ${p.dek ? `<p class="dek">${esc(p.dek)}</p>` : ''}
     <p class="byline">글 ${esc(site.author)} · ${esc((p.date || p.issue).replace(/-/g, '.'))}${p.read ? ` · ${esc(p.read)}분 읽기` : ''}</p>
   </section>
+  ${fs.existsSync(path.join(P.imagesDir, 'cover', p.slug + '.jpg')) ? `<div class="post-collage" aria-hidden="true"><img class="post-collage__w" src="${root}images/cover/${esc(p.slug)}.jpg" alt="" loading="lazy"><img class="post-collage__s" src="${root}images/thumb/${esc(p.slug)}.jpg" alt="" loading="lazy"></div>` : ''}
   <div class="tile post-cover${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">
     ${tileImg(p, root)}
     ${p.coverStat ? `<span class="tile__char" style="font-family:var(--font-display);letter-spacing:-.04em">${esc(p.coverStat)}</span>` : `<span class="tile__char">${esc(p.cover || '')}</span>`}

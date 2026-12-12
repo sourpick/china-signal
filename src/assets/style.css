@@ -781,3 +781,9 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .card__thumb:has(.thumb-collage) { height: auto; aspect-ratio: 16 / 9; display: block; }
 .thumb-collage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; }
 .card__thumb:has(.thumb-collage) .news-brand, .card__thumb:has(.thumb-collage) .thumb-hook, .card__thumb:has(.thumb-collage) .tile__img { display: none; }
+/* 2026-12-12: 글 상단 대표 그림도 콜라주로(src/images/cover/<slug>.jpg, 좁은 화면은 thumb). 있으면 원래 사진 칸은 숨김 */
+.post-collage { display: block; margin-top: 40px; }
+.post-collage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.post-collage__w { display: none !important; }
+@media (min-width: 700px) { .post-collage img { aspect-ratio: 1400 / 620; } .post-collage__w { display: block !important; } .post-collage__s { display: none !important; } }
+.post-collage + .post-cover { display: none; }
