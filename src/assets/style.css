@@ -738,3 +738,7 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .feature-case__body { padding: 8px 0; }
 @media (max-width: 640px) { .feature-case__body { padding: 16px 0 0; } }
 .card--row { padding: 0; }
+/* 2026-12-12: 글 끝 ‘실행편’(프리미엄콘텐츠) 링크. 프런트매터 premium 이 있을 때만 보인다 */
+.post-premium { margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--ink, #141414); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 16px; }
+.post-premium span { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent, #C8102E); }
+.post-premium a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

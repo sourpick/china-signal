@@ -1012,6 +1012,7 @@ function postPage(p) {
   <div class="post-layout">
     <article class="prose">
 ${markdown(p.body)}
+${p.premium ? `<p class="post-premium"><span>실행편</span><a href="${esc(p.premium)}" target="_blank" rel="noopener">${esc(p.premiumTitle || '이 주제를 직접 해 본 기록은 프리미엄콘텐츠에서')}</a></p>` : ''}
     </article>
     <aside class="post-side">
       ${p.keywords.length ? `<div class="box"><h2>KEYWORDS</h2><div class="keywords">${p.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div></div>` : ''}
