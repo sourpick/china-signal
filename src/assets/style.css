@@ -766,3 +766,4 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .card--news:hover .news-cap h3 { text-decoration: none; }
 .card--news .card__body { padding-top: 14px; }
 @media (max-width: 640px) { .card--news .news-cap h3 { font-size: 19px; } }
+.card--news .news-cap h3, .news-cap mark { text-shadow: none; }
