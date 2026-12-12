@@ -906,7 +906,7 @@ function brandLens(root) {
     </div>
     ${groups.map(([en, ko, list]) => `<h3 class="news__group"><span>${en}</span>${ko}</h3>
     <div class="grid lens__grid">
-      ${list.map((p) => card(p, root, true)).join('\n      ')}
+      ${list.map((p) => card(p, root)).join('\n      ')}
     </div>`).join('\n    ')}
   </section>`;
 }
@@ -1011,7 +1011,7 @@ function monthly() {
       <p>이번 달 리포트</p>
     </div>
     <div class="grid">
-      ${list.map((p) => card(p, root, true)).join('\n      ')}
+      ${list.map((p) => newsCard(p, root)).join('\n      ')}
     </div>
   </section>
 
