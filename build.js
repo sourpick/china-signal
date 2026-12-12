@@ -836,6 +836,7 @@ function i18nPages() {
       const dir = path.posix.dirname(rel);
       let html = fs.readFileSync(path.join(OUT, rel), 'utf8');
       html = html.replace('<html lang="ko">', `<html lang="${lang.html}">`);
+      html = html.replace(/images\/thumb\/([a-z0-9-]+\.jpg)/g, (m, f) => (fs.existsSync(path.join(P.imagesDir, 'thumb', lang.code, f)) ? `images/thumb/${lang.code}/${f}` : m)); // 언어별 콜라주 썸네일
       html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, '<!--LANGNAV-->');
       html = html.replace(/window\.SITE_ROOT = "([^"]*)";/, (m0, r) => `window.SITE_ROOT = "../${r}";`);
       // 주소: 번역 페이지로 가는 링크는 같은 언어 안에서, 나머지(이미지·CSS 등)는 한 단계 위 원본으로

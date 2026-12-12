@@ -780,5 +780,4 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 /* 2026-12-12: 아카이브 카드 콜라주 썸네일(src/images/thumb/<slug>.jpg). 한국어 페이지에서만, 있으면 사진·문구 대신 표시 */
 .card__thumb:has(.thumb-collage) { height: auto; aspect-ratio: 16 / 9; display: block; }
 .thumb-collage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; }
-html:not([lang="ko"]) .thumb-collage { display: none; }
-html[lang="ko"] .card__thumb:has(.thumb-collage) .news-brand, html[lang="ko"] .card__thumb:has(.thumb-collage) .thumb-hook, html[lang="ko"] .card__thumb:has(.thumb-collage) .tile__img { display: none; }
+.card__thumb:has(.thumb-collage) .news-brand, .card__thumb:has(.thumb-collage) .thumb-hook, .card__thumb:has(.thumb-collage) .tile__img { display: none; }
