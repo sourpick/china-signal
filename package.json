@@ -7,7 +7,8 @@
     "build": "node build.js",
     "start": "node build.js && node serve.js",
     "xhs": "git pull -q --rebase origin main && node tools/make-xhs.js",
-    "og": "node tools/make-og.js"
+    "og": "node tools/make-og.js",
+    "rank": "node tools/check-search.js"
   },
   "engines": {
     "node": ">=18"
