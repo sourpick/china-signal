@@ -1,6 +1,7 @@
 ---
 title: 가격 전쟁 속 중국 커피·차, 매장을 늘린 쪽과 값을 지킨 쪽
 slug: cn-tea-coffee-q3
+thumbText: 루이싱은 매장, 차지는 가격
 issue: 2026-12
 type: brand
 category: fnb

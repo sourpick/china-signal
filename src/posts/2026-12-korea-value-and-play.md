@@ -1,6 +1,7 @@
 ---
 title: 지갑 닫은 한국 소비자가 여는 두 곳, ‘가성비’와 ‘놀이’
 slug: korea-value-and-play
+thumbText: 가성비 아니면 놀이
 issue: 2026-12
 type: trend
 category: trend

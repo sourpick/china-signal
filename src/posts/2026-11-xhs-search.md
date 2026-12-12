@@ -1,6 +1,7 @@
 ---
 title: 샤오홍슈는 SNS가 아니라 '구매 전 검색엔진'이다
 slug: xhs-search
+thumbText: 구매의도 검색 연 14억 건
 issue: 2026-11
 type: trend
 category: platform

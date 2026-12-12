@@ -1,6 +1,7 @@
 ---
 title: 궈차오 뷰티의 역전, 수입 브랜드는 42.6%로
 slug: local-beauty
+thumbText: 중국 화장품 57.4%가 로컬 브랜드
 issue: 2026-11
 type: trend
 category: beauty

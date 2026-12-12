@@ -1,6 +1,7 @@
 ---
 title: 발견과 전환의 무게중심, 티몰에서 더우인으로
 slug: douyin-shift
+thumbText: 티몰에서 더우인으로
 issue: 2026-11
 type: trend
 category: platform

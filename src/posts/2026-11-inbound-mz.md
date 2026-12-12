@@ -1,6 +1,7 @@
 ---
 title: 면세점 대신 골목으로 — 방한 중국 MZ의 동선
 slug: inbound-mz
+thumbText: 방한 중국인 80% 이상이 20·30대
 issue: 2026-11
 type: case
 category: inbound

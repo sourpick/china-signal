@@ -1,6 +1,7 @@
 ---
 title: 편의점 CU, 샤오홍슈 공식 계정을 연 이유
 slug: cu-xiaohongshu
+thumbText: CU가 샤오홍슈에 간 이유
 issue: 2026-11
 type: case
 category: retail

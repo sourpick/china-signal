@@ -3,6 +3,7 @@ premium: https://contents.premium.naver.com/chinasignal/chinasignalkr/contents/2
 premiumTitle: 다이소 5천 원, 백화점 60만 원. 요즘 화장품이 팔리는 세 곳
 title: 5천 원 다이소부터 올리브영, 60만 원 백화점까지: 한국 화장품 쇼핑의 세 갈래
 slug: k-beauty-price-tiers
+thumbText: 6개월에 100만 개 팔린 다이소 화장품
 issue: 2026-12
 type: trend
 category: beauty

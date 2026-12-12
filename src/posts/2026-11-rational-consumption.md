@@ -1,6 +1,7 @@
 ---
 title: '이성 소비(理性消费)'는 끝나지 않았다
 slug: rational-consumption
+thumbText: 중국 소매판매 증가율 3.7%
 issue: 2026-11
 type: trend
 category: trend

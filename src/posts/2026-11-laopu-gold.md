@@ -1,6 +1,7 @@
 ---
 title: 할인 없던 라오푸골드가 처음 값을 내렸다
 slug: laopu-gold
+thumbText: 2월 가격 평균 25% 인상
 issue: 2026-11
 type: brand
 category: fashion

@@ -1,6 +1,7 @@
 ---
 title: 서울 매장에서 중국 소비자를 만나는 법: 무신사·젠틀몬스터·롯데
 slug: seoul-store-china
+thumbText: 명동점 매출 55%가 외국인
 issue: 2026-12
 type: case
 category: retail

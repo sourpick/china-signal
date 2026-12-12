@@ -1,6 +1,7 @@
 ---
 title: 중국 F&B는 한국에서 어떻게 자리 잡았나: 하이디라오 1,177억 원, 차백도 47곳
 slug: cn-brands-korea
+thumbText: 하이디라오 한국 매출 1,177억 원
 issue: 2026-12
 type: brand
 category: fnb

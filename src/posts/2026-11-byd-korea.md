@@ -1,6 +1,7 @@
 ---
 title: 수입차 4위까지 오른 BYD, 10월 판매는 한 달 새 39% 줄었다
 slug: byd-korea
+thumbText: BYD 10월 한국 판매 -39%
 issue: 2026-11
 type: brand
 category: retail

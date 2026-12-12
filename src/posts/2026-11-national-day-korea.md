@@ -1,6 +1,7 @@
 ---
 title: 국경절에 중국인이 지갑을 연 곳, 더현대 서울부터 지방 편의점까지
 slug: national-day-korea
+thumbText: 국경절 희망 여행지, 한국 20.1%
 issue: 2026-11
 type: case
 category: inbound

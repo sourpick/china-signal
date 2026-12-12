@@ -1,6 +1,7 @@
 ---
 title: 아이돌 사복에서 시작된 K패션, 왕훙 라이브로 팔린다
 slug: kfashion-wanghong
+thumbText: 라이브 한 번에 2억 원대
 issue: 2026-11
 type: case
 category: fashion

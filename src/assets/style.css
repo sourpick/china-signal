@@ -767,11 +767,9 @@ a.more { font-size: 14px; font-weight: 700; text-decoration: underline; text-und
 .card--news .card__body { padding-top: 14px; }
 @media (max-width: 640px) { .card--news .news-cap h3 { font-size: 19px; } }
 .card--news .news-cap h3, .news-cap mark { text-shadow: none; }
-/* 아카이브: 같은 카드를 가로로 긴 사진으로 (2026-12-12) */
-.card--news-wide .card__thumb { aspect-ratio: 4 / 3; }
-.card--news-wide .news-brand { top: 12px; padding: 5px 10px 5px 9px; }
-.card--news-wide .news-brand .symbol { width: 16px; height: 16px; }
-.card--news-wide .news-brand .wordmark { font-size: 12px; }
-.card--news-wide .news-cap { padding: 60px 14px 14px; }
-.card--news-wide .news-tag { font-size: 11px; }
-.card--news-wide .news-cap h3 { font-size: 16px; line-height: 1.5; margin-top: 8px; }
+/* 아카이브 카드: 사진은 그대로, 로고 띠와 짧은 문구만 얹는다 (2026-12-12). 문구는 프런트매터 thumbText */
+.card > .card__thumb .news-brand { top: 12px; padding: 5px 10px 5px 9px; }
+.card > .card__thumb .news-brand .symbol { width: 16px; height: 16px; }
+.card > .card__thumb .news-brand .wordmark { font-size: 12px; }
+.thumb-hook { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; font-size: 17px; font-weight: 800; line-height: 1.6; word-break: keep-all; text-align: left; }
+.thumb-hook span { background: var(--accent, #C8102E); color: #fff; padding: 2px 7px; -webkit-box-decoration-break: clone; box-decoration-break: clone; text-shadow: none; }

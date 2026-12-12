@@ -1,6 +1,7 @@
 ---
 title: 광군제 성장률 4.8%, 물건 대신 서비스가 팔렸다
 slug: double11-service
+thumbText: 광군제 성장률 4.8%
 issue: 2026-12
 type: report
 category: trend

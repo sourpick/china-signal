@@ -410,11 +410,11 @@ function newsCard(p, root, wide) {
 </a>`;
 }
 
-function card(p, root) {
+function card(p, root, hook) {
   // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
   const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
   const thumb = p.image
-    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}</div>`
+    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}${hook && p.thumbText ? `<span class="news-brand">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span><span class="thumb-hook"><span>${esc(p.thumbText)}</span></span>` : ''}</div>`
     : designThumb(p, stat);
   return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   ${thumb}
@@ -1088,7 +1088,7 @@ function archive() {
     return `<section class="issue-group" id="issue-${esc(is.id)}" data-issue>
     <h2><span class="h-en">${esc(is.label)}</span><span class="h-ko">Vol.${String(is.vol).padStart(2, '0')} · <span class="han">${esc(is.theme)}</span></span></h2>
     <div class="grid">
-      ${list.map((p) => newsCard(p, root, true)).join('\n      ')}
+      ${list.map((p) => card(p, root, true)).join('\n      ')}
     </div>
   </section>`;
   }).join('\n  ');
