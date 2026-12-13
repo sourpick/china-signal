@@ -854,6 +854,7 @@ function i18nPages() {
           .replace(/>([^<]+)</g, (m0, t) => '>' + i18nText(t, dict, lang, miss) + '<')
           .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
+      if (lang.code === 'zh') html = html.replace(/>([^<]*[\u4e00-\u9fff）A-Za-z]), (20\d\d\.\d\d(?:\.\d\d)?) — /g, '>$1，$2 — '); // 중국어 참고 자료: 매체명 뒤 쉼표를 전각으로
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
       // 중국어 홈: 중국 독자가 먼저 볼 KOREA NOW를 커버 바로 아래로 올린다
       if (lang.code === 'zh' && rel === 'index.html') {
