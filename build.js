@@ -351,7 +351,7 @@ ${body}
 <footer class="site-footer"><div class="wrap" id="about">
   <div class="about">
     <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
-    <p>${esc(site.author)} · ${esc(site.role)}. ${esc(site.bio)}</p>
+    <p>발행·편집 ${esc(site.author)}</p>
   </div>
   <nav aria-label="연락처">
     <a href="${root}about">About</a>
