@@ -218,6 +218,20 @@ const dayLabel = (date) => {
   return `${m}.${String(d).padStart(2, '0')} (${w})`;
 };
 
+// 날짜별 데일리 페이지의 검색용 제목·설명 (2026-12-12~). 첫 기사 제목을 앞에 둔다.
+const dayMeta = (d, code) => {
+  const pickT = (x) => (code && x[code] && x[code].title) || x.title;
+  const [, m, dd] = d.date.split('-');
+  const n = d.items.length;
+  const first = pickT(d.items[0]);
+  const title = code === 'zh' ? `${first}${n > 1 ? ` 等${n}条` : ''} (${m}.${dd} 每日资讯)`
+    : code === 'en' ? `${first}${n > 1 ? ` +${n - 1} more` : ''} (${m}.${dd} Daily)`
+    : `${first}${n > 1 ? ` 외 ${n - 1}건` : ''} (${m}.${dd} 데일리)`;
+  let desc = d.items.map(pickT).join(' · ');
+  if (desc.length > 155) desc = desc.slice(0, 154) + '…';
+  return { title, desc };
+};
+
 const nextMonth = (id) => {
   let [y, m] = id.split('-').map(Number);
   m += 1; if (m > 12) { m = 1; y += 1; }
@@ -269,6 +283,8 @@ const tileImg = (p, root) => (p.image ? `<img class="tile__img" src="${root}imag
 const tileClass = (p) => (p.image ? ' tile--has-img' : '');
 const catLabel = (p) => catMap[p.category].name;
 
+// 스타일·스크립트가 바뀌면 브라우저가 새 파일을 받도록 내용 기반 버전 값을 붙인다 (2026-12-12)
+const ASSET_V = require('crypto').createHash('md5').update(fs.readFileSync(path.join(SRC, 'assets', 'style.css'))).update(fs.readFileSync(path.join(SRC, 'assets', 'main.js'))).digest('hex').slice(0, 8);
 function layout({ title, description, root, active, body, image, ogType, jsonld, ogCard }) {
   const pageTitle = title ? `${title} — ${site.name}` : `${site.name}(중시그널) — 중국·한국 소비 트렌드 월간 아카이브`;
   return `<!DOCTYPE html>
@@ -283,13 +299,15 @@ function layout({ title, description, root, active, body, image, ogType, jsonld,
 <meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:site_name" content="中SIGNAL (중시그널)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="${site.url || root}${ogCard ? `assets/og/${esc(ogCard)}` : image ? `images/${esc(image)}` : 'assets/og.png'}">
+<meta property="og:image" content="${site.url || root}${ogCard ? `assets/og/${esc(ogCard)}` : image ? `images/${esc(image)}` : 'assets/og.png?v=20261213'}">
 ${image && !ogCard ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}
 <!--CANONICAL-->
 ${site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">\n` : ''}${site.naverVerification ? `<meta name="naver-site-verification" content="${esc(site.naverVerification)}">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<link rel="icon" href="${root}favicon.ico" sizes="48x48">
+<link rel="icon" href="${root}assets/icons/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="${root}favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="${root}manifest.webmanifest">
@@ -300,7 +318,7 @@ ${site.googleVerification ? `<meta name="google-site-verification" content="${es
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: ['중시그널', 'China Signal', '차이나 시그널'], url: site.url || undefined, description: site.description, inLanguage: 'ko', author: { '@type': 'Person', name: site.author } })}</script>\n` : ''}<link rel="alternate" type="application/rss+xml" title="中SIGNAL" href="${site.url || root}rss.xml">
 <meta name="naver-site-verification" content="7dac50fbd3717e7dd0109318f367707fb22a0ad3">
-<link rel="stylesheet" href="${root}assets/style.css">
+<link rel="stylesheet" href="${root}assets/style.css?v=${ASSET_V}">
 </head>
 <body>
 <div class="ticker"><div class="wrap">
@@ -311,7 +329,7 @@ ${!title ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'h
 <header class="site-header"><div class="wrap">
   <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
   <nav class="nav" id="site-nav" aria-label="주요 메뉴">
-    <a href="${postUrl(pick(issue.cover), root)}" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
+    <a href="${root}monthly" data-new-key="reportSeen" data-new-latest="${issue.id}"${active === 'report' ? ' aria-current="page"' : ''}>월간 리포트<span class="nav-new" hidden>NEW</span></a>
     <a href="${root || './'}#case">K-브랜드 케이스</a>
     ${days.length ? `<a href="${root}daily" data-new-key="dailySeen" data-new-latest="${days[0].date}"${active === 'daily' ? ' aria-current="page"' : ''}>데일리<span class="nav-new" hidden>NEW</span></a>` : ''}
     <a href="${root}archive"${active === 'archive' ? ' aria-current="page"' : ''}>아카이브</a>
@@ -333,7 +351,7 @@ ${body}
 <footer class="site-footer"><div class="wrap" id="about">
   <div class="about">
     <a class="logo" href="${root || './'}" aria-label="中SIGNAL 홈">${LOGO_MARK()}${WORDMARK}</a>
-    <p>${esc(site.author)} · ${esc(site.role)}. ${esc(site.bio)}</p>
+    <p>발행·편집 ${esc(site.author)}</p>
   </div>
   <nav aria-label="연락처">
     <a href="${root}about">About</a>
@@ -343,24 +361,9 @@ ${body}
   </nav>
   <p class="copy">© ${new Date().getFullYear()} 中SIGNAL(중시그널) · ${esc(site.author)}. 각 수치의 출처는 글마다 표기했습니다.</p>
 </div></footer>
-<div class="welcome" id="welcome" hidden>
-  <div class="welcome__box" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <button type="button" class="welcome__close" aria-label="닫기" data-welcome-close>×</button>
-    <p class="eyebrow">WELCOME</p>
-    <h2 id="welcome-title">中SIGNAL에 오신 것을 환영합니다</h2>
-    <p>中SIGNAL은 중국과 한국에 관심 있는 분들이 양국의 경제와 소비 시장을 조금 더 쉽고 흥미롭게 이해할 수 있도록 만든 아카이브입니다.</p>
-    <p>관련 뉴스와 시장의 변화를 꾸준히 기록하고 공유하며, 복잡하게 느껴질 수 있는 두 나라 시장의 흐름을 조금 더 쉽게 전달하고자 합니다.</p>
-    <p>아직 처음 만들어 운영하는 사이트인 만큼 부족하거나 서툰 부분이 있을 수 있습니다. 보내주시는 의견과 피드백은 하나씩 살펴보고, 좋은 방향으로 반영해 나가겠습니다.</p>
-    <p>더 나은 中SIGNAL을 만들어 갈 수 있도록 많은 관심과 피드백 부탁드립니다.</p>
-    <p>방문해 주셔서 감사합니다! :)</p>
-    <p class="welcome__mail"><a data-feedback href="mailto:${esc(site.email)}?subject=${encodeURIComponent('中SIGNAL 의견')}">의견 보내기</a><span>${esc(site.email)}</span></p>
-    <button type="button" class="btn welcome__ok" data-welcome-close>둘러보기</button>
-    <button type="button" class="welcome__today" data-welcome-today>일주일간 보지 않기</button>
-  </div>
-</div>
 <script>window.SITE_ROOT = ${JSON.stringify(root)};</script>
 <script src="${root}assets/search-index.js"></script>
-<script src="${root}assets/main.js"></script>
+<script src="${root}assets/main.js?v=${ASSET_V}"></script>
 <script data-goatcounter="https://chinasignal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
@@ -389,11 +392,31 @@ function designThumb(p, stat) {
 
 const cmpBadge = (p) => (/^:::compare/m.test(p.body || '') ? '<span class="pill pill--cmp">비교 리포트</span>' : '');
 
-function card(p, root) {
+// 월간 리포트 목록용 카드: 사진 위에 로고 띠 + 분류 딱지 + 제목을 얹는다 (2026-12-12, 사용자 참고 이미지)
+function newsCard(p, root, wide) {
+  if (!p.image) return card(p, root);
+  const cmp = /^:::compare/m.test(p.body || '');
+  return `<a class="card card--news${wide ? ' card--news-wide' : ''}" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
+  <div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}">
+    ${tileImg(p, root)}
+    <span class="news-brand" aria-hidden="true">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span>
+    <div class="news-cap">
+      <span class="news-tag"><b>${esc(catLabel(p))}</b>${cmp ? '<i>비교 리포트</i>' : ''}</span>
+      <h3>${esc(p.title)}</h3>
+    </div>
+  </div>
+  <div class="card__body">
+    <p>${esc(p.dek || '')}</p>
+    ${p.source ? `<p class="source">출처: ${esc(p.source)}</p>` : ''}
+  </div>
+</a>`;
+}
+
+function card(p, root, hook) {
   // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
   const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
   const thumb = p.image
-    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}</div>`
+    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}${hook && fs.existsSync(path.join(P.imagesDir, 'thumb', p.slug + '.jpg')) ? `<img class="thumb-collage" src="${root}images/thumb/${esc(p.slug)}.jpg" alt="" loading="lazy" decoding="async">` : ''}${hook && p.thumbText ? `<span class="news-brand">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span><span class="thumb-hook"><span>${esc(p.thumbText)}</span></span>` : ''}</div>`
     : designThumb(p, stat);
   return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   ${thumb}
@@ -445,7 +468,8 @@ function subscribe() {
   <span class="subscribe__char" aria-hidden="true">信号</span>
   <div>
     <p class="eyebrow">NEWSLETTER</p>
-    <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드려요.</h2>
+    <h2>매달 초,<br>중국과 한국의 소비 트렌드를<br>메일로 보내 드립니다.</h2>
+    ${site.links && site.links.length ? `<p class="subscribe__links"><span>다른 곳에서도 만나요</span>${site.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>`).join('')}</p>` : ''}
   </div>
   <form data-subscribe${site.newsletterUrl ? ` data-url="${esc(site.newsletterUrl)}"` : ''}${site.newsletterApi ? ` data-api="${esc(site.newsletterApi)}"` : ''}>
     <label class="sr-only" for="email">이메일 주소</label>
@@ -548,7 +572,7 @@ function newsBrief() {
   return `<section class="section" id="news">
     <div class="section-rule">
       <h2>TOP 5 NEWS</h2>
-      <p>지난 한 달을 정리한 핵심 뉴스 5</p>
+      <p>저번 달 핵심 뉴스 TOP 5</p>
     </div>
     <ol class="news news--top">
       ${items.slice(0, 5).map((n, i) => `<li class="news__item">
@@ -668,7 +692,7 @@ function dailyDayPages() {
     ${newer ? `<a href="${esc(newer.date)}">${esc(newer.date.replace(/-/g, '.'))} →</a>` : '<span></span>'}
   </nav>
 </main>`;
-    write(`daily/${d.date}.html`, layout({ title: `DAILY SIGNAL ${label}`, description: d.items.map((x) => x.title).slice(0, 1).join(''), root, active: 'daily', body }));
+    write(`daily/${d.date}.html`, layout({ title: dayMeta(d).title, description: dayMeta(d).desc, root, active: 'daily', body }));
   });
 }
 
@@ -739,7 +763,7 @@ function buzzGroups(items) {
 // ---------- 다국어 페이지 (zh/, en/): 한국어 페이지를 만든 뒤 번역 사전으로 바꿔 쓴다 ----------
 // 사전: src/i18n/strings.json ("한국어": ["中文", "English"]), 데일리는 각 항목의 zh/en 필드.
 const LANGS = [{ code: 'zh', html: 'zh-CN', idx: 0, label: '中文' }, { code: 'en', html: 'en', idx: 1, label: 'EN' }];
-const I18N_PAGES = { 'index.html': '', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
+const I18N_PAGES = { 'index.html': '', 'monthly.html': 'monthly', 'about.html': 'about', 'daily.html': 'daily', 'archive.html': 'archive' };
 const i18nAllPages = () => ({ ...I18N_PAGES, ...Object.fromEntries(posts.map((p) => [`posts/${p.slug}.html`, `posts/${p.slug}`])), ...Object.fromEntries(days.map((d) => [`daily/${d.date}.html`, `daily/${d.date}`])) });
 const WEEK = { '일': ['周日', 'Sun'], '월': ['周一', 'Mon'], '화': ['周二', 'Tue'], '수': ['周三', 'Wed'], '목': ['周四', 'Thu'], '금': ['周五', 'Fri'], '토': ['周六', 'Sat'] };
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -754,7 +778,12 @@ function i18nDict(lang) {
     const t = n[lang.code];
     if (!t) return;
     ['title', 'summary', 'view'].forEach((k) => { if (n[k] && t[k]) dict.set(n[k], t[k]); });
+    if (n.source && t.source && !dict.has(n.source)) dict.set(n.source, t.source); // 데일리 항목의 언어별 매체 이름
   }));
+  days.forEach((d) => {
+    const ko = dayMeta(d), tx = dayMeta(d, lang.code);
+    dict.set(ko.title, tx.title); dict.set(`${ko.title} — ${site.name}`, `${tx.title} — ${site.name}`); dict.set(ko.desc, tx.desc);
+  });
   return dict;
 }
 function i18nText(text, dict, lang, miss) {
@@ -808,6 +837,7 @@ function i18nPages() {
       const dir = path.posix.dirname(rel);
       let html = fs.readFileSync(path.join(OUT, rel), 'utf8');
       html = html.replace('<html lang="ko">', `<html lang="${lang.html}">`);
+      html = html.replace(/images\/(thumb|cover)\/([a-z0-9-]+\.jpg)/g, (m, d, f) => (fs.existsSync(path.join(P.imagesDir, d, lang.code, f)) ? `images/${d}/${lang.code}/${f}` : m)); // 언어별 콜라주 썸네일
       html = html.replace(/<nav class="lang"[\s\S]*?<\/nav>/, '<!--LANGNAV-->');
       html = html.replace(/window\.SITE_ROOT = "([^"]*)";/, (m0, r) => `window.SITE_ROOT = "../${r}";`);
       // 주소: 번역 페이지로 가는 링크는 같은 언어 안에서, 나머지(이미지·CSS 등)는 한 단계 위 원본으로
@@ -825,6 +855,18 @@ function i18nPages() {
           .replace(/>([^<]+)</g, (m0, t) => '>' + i18nText(t, dict, lang, miss) + '<')
           .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
+      if (lang.code === 'en') { // 영어 페이지: 출처 줄의 중국 매체 이름을 영문으로 (src/i18n/media-en.json)
+        const mf = path.join(SRC, 'i18n', 'media-en.json');
+        const media = fs.existsSync(mf) ? Object.entries(readJSON(mf)).sort((x, y) => y[0].length - x[0].length) : [];
+        html = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/).map((part, i) => (i % 2 ? part : part.replace(/>([^<]*[\u4e00-\u9fff][^<]*)</g, (m0, t) => {
+          if (t.length > 90 || t.includes(' — ')) return m0;
+          let r = t;
+          for (const [zh, en] of media) r = r.split(zh).join(en);
+          if (r === t || /[\u4e00-\u9fff]/.test(r)) return m0;
+          return '>' + r.replace(/([A-Za-z0-9])\(/g, '$1 (').replace(/·/g, ' · ').replace(/ {2,}/g, ' ') + '<';
+        }))).join('');
+      }
+      if (lang.code === 'zh') html = html.replace(/>([^<]*[\u4e00-\u9fff）A-Za-z]), (20\d\d\.\d\d(?:\.\d\d)?) — /g, '>$1，$2 — '); // 중국어 참고 자료: 매체명 뒤 쉼표를 전각으로
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
       // 중국어 홈: 중국 독자가 먼저 볼 KOREA NOW를 커버 바로 아래로 올린다
       if (lang.code === 'zh' && rel === 'index.html') {
@@ -837,7 +879,7 @@ function i18nPages() {
           });
         }
         const m = /\n?\s*<section class="section" id="korea">[\s\S]*?<\/section>/.exec(html);
-        const at = html.search(/<section class="section" id="(compare|trend)">/);
+        const at = html.search(/<section class="section[^"]*" id="(daily|compare|trend)">/);
         if (m && at > -1 && m.index > at) html = html.slice(0, at) + m[0].trim() + '\n\n  ' + html.slice(at, m.index) + html.slice(m.index + m[0].length);
       }
       // 공유용 언어 값, 검색 색인, 구조화 정보도 언어에 맞춘다
@@ -877,7 +919,7 @@ function brandLens(root) {
     </div>
     ${groups.map(([en, ko, list]) => `<h3 class="news__group"><span>${en}</span>${ko}</h3>
     <div class="grid lens__grid">
-      ${list.map((p) => card(p, root)).join('\n      ')}
+      ${list.map((p) => card(p, root, true)).join('\n      ')}
     </div>`).join('\n    ')}
   </section>`;
 }
@@ -919,7 +961,7 @@ function home() {
     </div>
   </section>
 
-  ${homeCompare(root)}
+  ${dailyHome(root)}
 
   <section class="section" id="trend">
     <div class="section-bar">
@@ -942,7 +984,7 @@ function home() {
         <span class="label">CASE 01 · ${esc(catLabel(fc).toUpperCase())}</span>
       </div>
       <div class="feature-case__body">
-        <span class="pills" style="margin:0">${[catLabel(fc), ...fc.tags].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}${cmpBadge(fc)}</span>
+        <span class="pills" style="margin:0">${[...new Set([catLabel(fc), ...fc.tags])].map((t) => `<span class="pill">${esc(t)}</span>`).join('')}${cmpBadge(fc)}</span>
         <h3>${esc(fc.title)}</h3>
         <p>${esc(fc.dek || '')}</p>
         ${fc.stats.length ? `<div class="stat-pair">${fc.stats.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>` : ''}
@@ -957,6 +999,37 @@ function home() {
   ${chinaBuzz()}
   ${koreaNow()}
 
+  <p class="home-more"><a href="monthly">이달의 비교표·숫자·TOP 5 뉴스는 월간 리포트에서 ${ICON_ARROW}</a></p>
+
+  ${subscribe()}
+</main>`;
+  write('index.html', layout({ root, body }));
+}
+
+// ---------- 글 상세 ----------
+// ---------- 월간 리포트 페이지: 이번 호 글 + 비교표·숫자·이어 보기·TOP 5 (2026-12-11, 홈에서 옮김) ----------
+function monthly() {
+  const root = '';
+  const cover = pick(issue.cover);
+  const list = [cover, ...posts.filter((p) => p.issue === issue.id && p.slug !== cover.slug)];
+  const body = `<main class="wrap">
+  <section class="page-title">
+    <h1>MONTHLY</h1>
+    <p>${esc(issue.label)} · Vol.${String(issue.vol).padStart(2, '0')}<br>이번 달 글과 자료를 한곳에 모았습니다.</p>
+  </section>
+
+  <section class="section" id="issue-posts">
+    <div class="section-rule">
+      <h2>THIS ISSUE</h2>
+      <p>이번 달 리포트</p>
+    </div>
+    <div class="grid">
+      ${list.map((p) => card(p, root, true)).join('\n      ')}
+    </div>
+  </section>
+
+  ${homeCompare(root)}
+
   <section class="section" id="numbers">
       <h2 style="margin:0 0 16px"><span class="h-en">NUMBERS OF THE MONTH</span> <span class="h-ko">이달의 숫자</span></h2>
       <div class="numbers numbers--wide">
@@ -966,18 +1039,13 @@ function home() {
 
   ${followUp(root)}
 
-  ${dailyHome(root)}
-
   ${newsBrief()}
-
-  ${channels()}
 
   ${subscribe()}
 </main>`;
-  write('index.html', layout({ root, body }));
+  write('monthly.html', layout({ title: '월간 리포트', description: '이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 다섯 가지를 한곳에 모았습니다.', root, active: 'report', body }));
 }
 
-// ---------- 글 상세 ----------
 function postPage(p) {
   const root = '../';
   const sameIssue = posts.filter((x) => x.issue === p.issue && x.slug !== p.slug);
@@ -991,6 +1059,7 @@ function postPage(p) {
     ${p.dek ? `<p class="dek">${esc(p.dek)}</p>` : ''}
     <p class="byline">글 ${esc(site.author)} · ${esc((p.date || p.issue).replace(/-/g, '.'))}${p.read ? ` · ${esc(p.read)}분 읽기` : ''}</p>
   </section>
+  ${fs.existsSync(path.join(P.imagesDir, 'cover', p.slug + '.jpg')) ? `<div class="post-collage" aria-hidden="true"><img class="post-collage__w" src="${root}images/cover/${esc(p.slug)}.jpg" alt="" loading="lazy"><img class="post-collage__s" src="${root}images/thumb/${esc(p.slug)}.jpg" alt="" loading="lazy"></div>` : ''}
   <div class="tile post-cover${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">
     ${tileImg(p, root)}
     ${p.coverStat ? `<span class="tile__char" style="font-family:var(--font-display);letter-spacing:-.04em">${esc(p.coverStat)}</span>` : `<span class="tile__char">${esc(p.cover || '')}</span>`}
@@ -999,7 +1068,14 @@ function postPage(p) {
   ${p.image && p.imageCredit ? `<p class="photo-credit">${inline(p.imageCredit)}</p>` : ''}
   <div class="post-layout">
     <article class="prose">
-${markdown(p.body)}
+${(() => {
+  const html = markdown(p.body);
+  if (!p.premium) return html;
+  // 유료 글 안내 상자: 본문 바로 아래, 참고 자료 위에 둔다
+  const box = `<a class="premium-box" href="${esc(p.premium)}" target="_blank" rel="noopener"><span class="premium-box__label">프리미엄콘텐츠</span><strong>${esc(p.premiumTitle || '이 주제를 더 깊게 다룬 글')}</strong><span class="premium-box__text">더 자세한 분석은 네이버 프리미엄콘텐츠(유료)에서 볼 수 있습니다.</span><span class="premium-box__go">이어서 읽기 <span aria-hidden="true">→</span></span></a>`;
+  const at = html.lastIndexOf('<div class="refs">');
+  return at === -1 ? html + box : html.slice(0, at) + box + html.slice(at);
+})()}
     </article>
     <aside class="post-side">
       ${p.keywords.length ? `<div class="box"><h2>KEYWORDS</h2><div class="keywords">${p.keywords.map((k) => `<span>${esc(k)}</span>`).join('')}</div></div>` : ''}
@@ -1029,7 +1105,7 @@ function archive() {
     return `<section class="issue-group" id="issue-${esc(is.id)}" data-issue>
     <h2><span class="h-en">${esc(is.label)}</span><span class="h-ko">Vol.${String(is.vol).padStart(2, '0')} · <span class="han">${esc(is.theme)}</span></span></h2>
     <div class="grid">
-      ${list.map((p) => card(p, root)).join('\n      ')}
+      ${list.map((p) => card(p, root, true)).join('\n      ')}
     </div>
   </section>`;
   }).join('\n  ');
@@ -1091,13 +1167,13 @@ ${brandSections()}
 function brandSections() {
   const meanings = [
     ['zhōng', '중국', '우리가 바라보는 시장', '중국 소비자와 플랫폼에서 / 일어나는 변화와 트렌드를 / 매달 기록합니다.'],
-    ['zhōng', '가운데', '우리가 서 있는 자리', '한국 본사와 중국 현지 사이, / 양쪽의 목소리를 듣고 / 서로의 언어로 연결하는 / 역할을 합니다.'],
+    ['zhōng', '가운데', '우리가 서 있는 자리', '한국과 중국 사이, / 양쪽 소비자와 브랜드의 / 이야기를 서로의 언어로 / 전합니다.'],
     ['zhòng', '적중하다', '우리가 일하는 방식', '中에는 ‘맞히다’, ‘적중하다’라는 / 뜻도 있습니다.|시장의 변화를 정확히 포착하고 / 그 안에서 핵심을 짚어낸다는 / 의미를 담았습니다.'],
   ];
   const colors = [
     ['Signal Red', '#C8102E', '중국 시장이 보내는 신호의 색. 주목해야 할 정보와 핵심 메시지를 강조합니다.', '#FFFFFF'],
     ['Ink', '#141414', '기록의 색. 본문과 데이터에 사용해 단단하고 차분한 인상을 전달합니다.', '#FFFFFF'],
-    ['Paper', '#F3F2EF', '아카이브의 바탕이 되는 색. 오래 읽어도 눈이 편안한 종이 같은 배경입니다.', '#141414'],
+    ['Paper', '#FBFAF7', '아카이브의 바탕이 되는 색. 오래 읽어도 눈이 편안한 종이 같은 배경입니다.', '#141414'],
     ['Cream', '#FFF4E6', '빨강 위에 더해지는 색. 심볼과 텍스트에 사용해 선명하면서도 부드러운 대비를 만듭니다.', '#141414'],
   ];
   return `<div id="brand" class="about-brand">
@@ -1160,8 +1236,8 @@ function brandSections() {
 
   <section class="brand-sec brand-mission">
     <div class="brand-sec__head"><span class="num">05</span><h2>왜 만들었나</h2></div>
-    <p>${phr('본사의 메시지가 / 중국 소비자에게 / 제대로 전달되고,|중국 소비자의 목소리가 / 본사에 온전히 / 닿을 수 있도록.')}</p>
-    <p>${phr('그 사이에서 매달 / 중국 시장의 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
+    <p>${phr('중국 시장을 읽으려고 / 시작했고,|지금은 한국의 소비 트렌드도 / 중국 독자에게 전합니다.')}</p>
+    <p>${phr('두 시장 사이에서 매달 / 변화를 읽고,|의미 있는 신호를 / 찾아 기록합니다.')}</p>
     <p>${phr('그것이 中SIGNAL이 / 존재하는 이유입니다.')}</p>
     <a class="btn" href="archive">아카이브 보러 가기</a>
   </section>
@@ -1178,6 +1254,9 @@ function favicon() {
   // 기본 컬러 심볼을 배경 없이 그대로 쓴다
   const mark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="0" y="0" width="200" height="200"');
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${mark}</svg>\n`);
+  // 검색엔진(다음·네이버 등)은 /favicon.ico 를 찾는다. 미리 만들어 둔 파일을 사이트 맨 위에 복사한다 (2026-12-12)
+  const ico = path.join(SRC, 'assets', 'icons', 'favicon.ico');
+  if (fs.existsSync(ico)) fs.copyFileSync(ico, path.join(OUT, 'favicon.ico'));
   // 휴대폰 홈 화면 아이콘 원본(흰 바탕 + 기본 심볼). PNG는 src/assets/icons/ 에 미리 만들어 둔다
   const appMark = symbol().replace(/class="symbol [^"]*" /, '').replace('aria-hidden="true"', 'x="34" y="34" width="132" height="132"');
   write('app-icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#FFFFFF"/>${appMark}</svg>\n`);
@@ -1241,19 +1320,21 @@ function sitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: base, lastmod: today },
+    { loc: base + 'monthly', lastmod: today },
     { loc: base + 'archive', lastmod: today },
     { loc: base + 'about', lastmod: today },
     ...(days.length ? [{ loc: base + 'daily', lastmod: days[0].date }] : []),
     ...posts.map((p) => ({ loc: `${base}posts/${p.slug}`, lastmod: p.date || today })),
     ...days.map((d) => ({ loc: `${base}daily/${d.date}`, lastmod: d.date })),
-    ...['zh', 'en'].flatMap((c) => ['', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`), ...days.map((d) => `daily/${d.date}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
+    ...['zh', 'en'].flatMap((c) => ['', 'monthly', 'about', 'archive', ...(days.length ? ['daily'] : []), ...posts.map((p) => `posts/${p.slug}`), ...days.map((d) => `daily/${d.date}`)].map((pg) => ({ loc: `${base}${c}/${pg}`, lastmod: today }))),
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
+  // 맨 아래 줄은 다음(Daum) 웹마스터 도구 사이트 소유 확인용 PIN (2026-12-11)
+  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n#DaumWebMasterTool:9af98fd88850a09f26777ab467b010baafa25bed7d9f4d450ed0aa2f3c1d1e0a:B5EkreSpcB4xXMZcGTwTDQ==\n`);
 }
 
 // ---------- 실행 ----------
@@ -1267,6 +1348,7 @@ if (NESTED) {
 }
 copyDir(P.imagesDir, path.join(OUT, 'images'));
 home();
+monthly();
 archive();
 dailyPage();
 dailyDayPages();

@@ -1,6 +1,7 @@
 ---
 title: 팝마트 3분기 매출 반토막, IP 소비는 식었을까
 slug: popmart-cooldown
+thumbText: 팝마트 3분기 매출 -45~50%
 issue: 2026-12
 type: trend
 category: trend

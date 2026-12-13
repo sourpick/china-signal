@@ -1,10 +1,10 @@
 {
   "name": "中SIGNAL",
-  "tagline": "CHINA MARKETING MONTHLY",
+  "tagline": "CHINA · KOREA CONSUMER MONTHLY",
   "description": "한국에서 본 중국, 중국에서 본 한국. 두 나라의 소비 트렌드를 매달 기록합니다.",
   "author": "sourpick",
   "role": "브랜드 마케터",
-  "bio": "중국과 한국 시장의 신호를 읽고 기록합니다.",
+  "bio": "중국과 한국의 소비 트렌드를 읽고 기록합니다.",
   "email": "sourpick11@gmail.com",
   "url": "https://chinasignal.kr/",
   "googleVerification": "MAgymZ1iZ_4xg2ieTYHHroKPxcH2zhWD-GDr37mJFmk",
@@ -12,14 +12,6 @@
   "newsletterUrl": "https://page.stibee.com/subscriptions/530204",
   "newsletterApi": "https://stibee.com/api/v1.0/lists/aBqixQEhX8wR5OXPAcUHGyegdphfNQ==/public/subscribers",
   "links": [
-    {
-      "name": "브런치",
-      "url": "https://brunch.co.kr/@dawnlightyoung"
-    },
-    {
-      "name": "블로그",
-      "url": "https://blog.naver.com/sour-pick"
-    },
     {
       "name": "유튜브",
       "url": "https://www.youtube.com/@chinasignal_kr"
@@ -31,6 +23,10 @@
     {
       "name": "샤오홍슈",
       "url": "https://www.rednote.com/user/profile/69dee3e80000000026001549"
+    },
+    {
+      "name": "프리미엄콘텐츠",
+      "url": "https://contents.premium.naver.com/chinasignal/chinasignalkr"
     }
   ],
   "categories": [

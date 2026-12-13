@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "field": "정책",
+      "origin": "cn",
+      "title": "이구환신 보조금 2027년에도 이어지지만 달라진다…이구환신 누적 효과 2조 2천억 위안 넘어",
+      "summary": "11월 말까지 올해 소비재 이구환신(以旧换新, 헌 제품을 새 제품으로 바꾸면 주는 보조금)이 이끈 관련 상품 판매액은 2조 2천억 위안을 넘었고 연인원 2억 8,500만 명이 혜택을 봤다. 올해 지원 재원은 초장기 특별국채 2,500억 위안으로 지난해 3,000억 위안보다 줄었으며, 2027년에는 중앙경제공작회의가 밝힌 대로 ‘최적화’ 방향으로 보조금 품목을 줄이고 1등급 에너지효율 제품에 자금을 모으는 쪽으로 간다는 분석이다.",
+      "source": "21세기경제보도",
+      "url": "http://finance.sina.com.cn/roll/2026-12-12/doc-inkcwvni5667470.shtml",
+      "zh": {
+        "title": "国补2027年仍在，但已不同：以旧换新累计带动销售超2.2万亿元",
+        "summary": "截至11月底，今年消费品以旧换新累计带动相关商品销售超2.2万亿元，惠及超2.85亿人次。今年用于支持的超长期特别国债为2500亿元，低于去年的3000亿元；按中央经济工作会议“优化”的方向，2027年将精简补贴品类，资金向一级能效产品集中。"
+      },
+      "en": {
+        "title": "China’s trade-in subsidy to continue in 2027 but with changes; this year’s program has driven over 2.2 trillion yuan in sales",
+        "summary": "Through the end of November, this year’s consumer goods trade-in program drove more than 2.2 trillion yuan in related sales and benefited over 285 million people. Funding this year is 250 billion yuan in ultra-long special treasury bonds, down from 300 billion yuan last year. Following the Central Economic Work Conference’s call to ‘optimize’ the policy, 2027 is expected to cut eligible categories and concentrate funds on top-efficiency-grade products."
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "추미(追觅, Dreame) 계열사 지분 동결…회사 “정상적 사법 절차, 영업 영향 없다”",
+      "summary": "추미(Dreame) 계열 여러 회사의 지분이 법원 재산보전 조치로 동결됐다. 쑤저우 추미펑싱과 관련된 4개 회사의 동결 금액은 합계 1,300만 위안이다. 회사는 소송 상대방의 요청에 따른 보전 조치일 뿐 자산 처분이 아니며 일상 영업에는 직접 영향이 없다고 밝혔다.",
+      "source": "관찰자망(观察者网)",
+      "url": "http://k.sina.com.cn/article_1887344341_707e96d502001yvu0.html",
+      "zh": {
+        "title": "追觅旗下多家公司股权遭冻结，公司回应：属正常司法程序，不影响日常经营",
+        "summary": "追觅旗下多家公司股权因法院财产保全措施被冻结，其中苏州追觅峰行科技旗下4家公司的冻结金额合计1300万元。公司表示，这是诉讼对方申请的保全措施，不等于资产处置，也不直接影响日常经营。"
+      },
+      "en": {
+        "title": "Dreame says freeze on equity in several affiliates is normal judicial procedure and won’t affect operations",
+        "summary": "Equity in several Dreame-linked companies has been frozen under court property-preservation orders, with four Suzhou-affiliated entities totaling 13 million yuan. The company said the freezes were requested by the opposing party in litigation, do not amount to asset disposal, and do not directly affect daily operations."
+      }
+    },
+    {
+      "field": "경제지표",
+      "origin": "kr",
+      "title": "10월 소매판매 전월 대비 4.2% 감소…6년 3개월 만에 최대 폭, 11월 소비심리도 하락",
+      "summary": "10월 소매판매가 전월 대비 4.2% 줄어 2020년 7월 이후 6년 3개월 만에 가장 크게 감소했다. 11월 소비자심리지수는 103.1로 전월보다 2.3포인트 내렸다.",
+      "source": "뉴시스",
+      "url": "https://news.nate.com/view/20261212n06019",
+      "zh": {
+        "title": "韩国10月零售销售环比下降4.2%，为6年3个月来最大降幅，11月消费者信心也下滑",
+        "summary": "韩国10月零售销售环比下降4.2%，为2020年7月以来6年3个月间最大降幅。11月消费者心理指数为103.1，较上月下降2.3个点。"
+      },
+      "en": {
+        "title": "Korea’s October retail sales fall 4.2% month on month, the biggest drop in 6 years and 3 months; November consumer sentiment also down",
+        "summary": "Retail sales in October fell 4.2% from the previous month, the largest decline since July 2020. The consumer sentiment index for November was 103.1, down 2.3 points from the previous month."
+      }
+    },
+    {
+      "field": "소비",
+      "origin": "kr",
+      "title": "3분기 소매판매 증가율 마이너스 전환…승용차 판매 급감이 주도",
+      "summary": "한국경영자총협회 보고서에 따르면 3분기 소매판매 불변지수 증가율은 -0.6%로 1분기 3.2%, 2분기 2.3%보다 낮아졌다. 승용차 판매(경상지수)는 -9.4%로 15개 품목 중 감소 폭이 가장 컸고, 국내 승용차는 -17.3%, 수입 승용차는 +3.3%였다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/2026121308384281770",
+      "zh": {
+        "title": "韩国第三季度零售销售增速转负，乘用车销量骤降是主因",
+        "summary": "据韩国经营者总协会报告，第三季度零售销售不变价指数增速为-0.6%，低于第一季度的3.2%和第二季度的2.3%。乘用车销售（现价指数）为-9.4%，是15个品类中降幅最大的；国产乘用车为-17.3%，进口乘用车为+3.3%。"
+      },
+      "en": {
+        "title": "Korea’s Q3 retail sales growth turns negative, driven by sharp drop in passenger car sales",
+        "summary": "According to a Korea Employers Federation report, Q3 retail sales growth in constant-price terms was -0.6%, down from 3.2% in Q1 and 2.3% in Q2. Passenger car sales (current-price index) fell 9.4%, the steepest among 15 categories, with domestic cars at -17.3% and imported cars at +3.3%."
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "무신사 뷰티 성수점 한 달 방문객 14만 명·거래액 18억 원…다이소 화장품 매출 35% 증가",
+      "summary": "무신사 뷰티 성수점은 한 달간 누적 방문객 14만 명, 거래액 18억 원을 기록했고 거래액의 70%는 외국인 고객이었다. 다이소의 올해 1~11월 화장품 매출은 전년 같은 기간보다 약 35% 늘었고, 입점 화장품 브랜드는 2022년 말 7개에서 지난달 160여 개로 늘었다.",
+      "source": "세계일보",
+      "url": "https://www.segye.com/newsView/20261211502913",
+      "zh": {
+        "title": "Musinsa Beauty圣水店一个月接待14万人次、交易额18亿韩元，大创化妆品销售增长35%",
+        "summary": "Musinsa Beauty圣水店一个月累计接待14万人次，交易额达18亿韩元，其中70%来自外国顾客。大创今年1至11月化妆品销售额同比增长约35%，入驻化妆品品牌从2022年底的7个增至上月的160多个。"
+      },
+      "en": {
+        "title": "Musinsa Beauty Seongsu draws 140,000 visitors and 1.8 billion won in a month; Daiso cosmetics sales up 35%",
+        "summary": "Musinsa Beauty’s Seongsu store logged 140,000 cumulative visitors and 1.8 billion won in transactions over a month, with 70% coming from foreign customers. Daiso’s cosmetics sales for January to November rose about 35% from a year earlier, and its cosmetics brands grew from 7 at the end of 2022 to over 160 last month."
+      }
+    }
+  ]
+}

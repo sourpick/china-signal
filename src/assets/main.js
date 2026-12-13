@@ -271,32 +271,6 @@
   });
 })();
 
-// 인사 팝업: 방문(탭)마다 한 번. ‘일주일간 보지 않기’를 누르면 7일 동안 안 뜬다. 미리보기는 주소 끝에 ?welcome
-(function () {
-  var w = document.getElementById('welcome');
-  if (!w) return;
-  var force = /[?&]welcome\b/.test(location.search), WEEK = 7 * 24 * 60 * 60 * 1000;
-  var skip = false;
-  try { skip = Date.now() < Number(localStorage.getItem('cs_welcome_until') || 0) || sessionStorage.getItem('cs_welcome') === '1'; } catch (e) {}
-  if (skip && !force) return;
-  function close(forToday) {
-    w.hidden = true;
-    document.removeEventListener('keydown', onKey);
-    try {
-      sessionStorage.setItem('cs_welcome', '1');
-      if (forToday) localStorage.setItem('cs_welcome_until', String(Date.now() + WEEK));
-    } catch (e) {}
-  }
-  function onKey(e) { if (e.key === 'Escape') close(false); }
-  w.hidden = false;
-  w.addEventListener('click', function (e) {
-    if (e.target.closest('[data-welcome-today]')) close(true);
-    else if (e.target === w || e.target.closest('[data-welcome-close]')) close(false);
-  });
-  document.addEventListener('keydown', onKey);
-  var ok = w.querySelector('.welcome__ok'); if (ok) ok.focus();
-})();
-
 // 의견 메일(팝업·푸터) 제목을 페이지 언어에 맞춘다
 (function () {
   var lang = (document.documentElement.lang || 'ko').toLowerCase();
@@ -304,4 +278,16 @@
   document.querySelectorAll('a[data-feedback]').forEach(function (a) {
     a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(subj);
   });
+})();
+
+// 월간 리포트 카드: 제목의 뒷부분(첫 쉼표·쌍점 뒤)을 빨간 바탕으로 강조한다. 언어와 상관없이 동작.
+(function () {
+  var hs = document.querySelectorAll('.news-cap h3');
+  for (var i = 0; i < hs.length; i++) {
+    var t = hs[i].textContent, m = /[,:，：—]\s*/.exec(t);
+    if (!m || m.index < 4 || m.index + m[0].length >= t.length - 2) continue;
+    var head = t.slice(0, m.index + m[0].length), tail = t.slice(m.index + m[0].length);
+    hs[i].textContent = head;
+    var mk = document.createElement('mark'); mk.textContent = tail; hs[i].appendChild(mk);
+  }
 })();

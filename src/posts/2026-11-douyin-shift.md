@@ -1,13 +1,14 @@
 ---
 title: 발견과 전환의 무게중심, 티몰에서 더우인으로
 slug: douyin-shift
+thumbText: 티몰에서 더우인으로
 issue: 2026-11
 type: trend
 category: platform
 date: 2026-11-03
 read: 3
 tags: 더우인
-dek: 여러 업종에서 더우인이 티몰을 제치고 '처음 알게 되고, 바로 사는' 곳이 됐다. 채널 예산 배분을 다시 볼 때다.
+dek: 여러 업종에서 더우인이 티몰을 제치고 ‘처음 알게 되고, 바로 사는’ 곳이 됐다. 채널 예산 배분을 다시 볼 때다.
 cover: 抖
 coverBg: #E8B13A
 coverFg: #141414

@@ -1,13 +1,14 @@
 ---
 title: '이성 소비(理性消费)'는 끝나지 않았다
 slug: rational-consumption
+thumbText: 중국 소매판매 증가율 3.7%
 issue: 2026-11
 type: trend
 category: trend
 date: 2026-11-04
 read: 4
 tags: 소비 심리
-dek: 원산지·브랜드보다 성분, 효능, 안전성, 후기, 가격을 비교한 뒤 산다. '한국산'만으로는 선택 이유가 되지 않는다.
+dek: 원산지·브랜드보다 성분, 효능, 안전성, 후기, 가격을 비교한 뒤 산다. ‘한국산’만으로는 선택 이유가 되지 않는다.
 cover: 理
 coverBg: #DCE3F2
 coverFg: #1F3A6B

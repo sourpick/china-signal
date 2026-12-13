@@ -1,6 +1,7 @@
 ---
 title: 중국에서 성장이 느려진 K브랜드, 다음 성장은 어디서 오나
 slug: kbrand-china-slowdown
+thumbText: 삼양·아모레, 중국 다음은
 issue: 2026-12
 type: case
 category: fnb

@@ -4,7 +4,7 @@
     "以韩国品牌的视角，解读并记录中国消费市场的变化。",
     "Reading and recording China's consumer market through the eyes of Korean brands."
   ],
-  "광군제 성장률 4.8% — 물건보다 서비스·즉시소매·AI가 컸다": [
+  "광군제 성장률 4.8% — 물건보다 서비스·퀵커머스·AI가 컸다": [
     "双11增速4.8%——服务、即时零售和AI比商品增长更快",
     "Singles' Day grew 4.8% — services, instant retail and AI outpaced goods"
   ],
@@ -40,7 +40,7 @@
     "服务消费",
     "Service spending"
   ],
-  "즉시소매": [
+  "퀵커머스": [
     "即时零售",
     "Instant retail"
   ],
@@ -56,11 +56,11 @@
     "阅读报告",
     "Read the report"
   ],
-  "리테일 · 즉시소매": [
+  "리테일 · 퀵커머스": [
     "零售 · 即时零售",
     "Retail · Instant retail"
   ],
-  "30분 안에 도착하는 광군제, 즉시소매가 33% 컸다": [
+  "30분 안에 도착하는 광군제, 퀵커머스가 33% 컸다": [
     "30分钟送达的双11，即时零售增长33%",
     "A 30-minute Singles' Day: instant retail grew 33%"
   ],
@@ -160,7 +160,7 @@
     "凭借Labubu走红的泡泡玛特称三季度营收下降45%~50%。不过中国线下仅下降5%~10%，公司正在改变依赖单一IP的结构。",
     "Pop Mart, the company behind the Labubu craze, said Q3 revenue fell 45–50%. Offline sales in China fell only 5–10%, and it is moving away from reliance on a single IP."
   ],
-  "종합 전자상거래가 3.7% 크는 동안 즉시소매는 33% 늘었다. 소비자는 며칠 뒤 택배보다 '지금 근처 매장'을 고르기 시작했다.": [
+  "종합 전자상거래가 3.7% 크는 동안 퀵커머스는 33% 늘었다. 소비자는 며칠 뒤 택배보다 '지금 근처 매장'을 고르기 시작했다.": [
     "综合电商增长3.7%的同时，即时零售增长了33%。消费者开始选择“附近门店马上送”，而不是几天后的快递。",
     "While general e-commerce grew 3.7%, instant retail grew 33%. Shoppers are starting to choose 'a nearby store, right now' over parcels that arrive days later."
   ],
@@ -252,7 +252,7 @@
     "补贴转向AI和智能家居后，与这些品类搭配使用的产品，营销节奏也要配合政策发布。",
     "As subsidies shift to AI and smart homes, products used alongside them should time their marketing to policy announcements."
   ],
-  "광군제 성장률 역대 두 번째로 낮아 — 토큰 판매·외식 단체구매 등 새 품목이 성장 이끌어": [
+  "광군제 성장률 역대 두 번째로 낮아 — AI 이용권(토큰) 판매·외식 공동구매 등 새 품목이 성장 이끌어": [
     "双11增速降至历史第二低——Token销售、餐饮团购等新品类带动增长",
     "Singles' Day growth second-lowest ever — new categories like tokens and dining group-buys led growth"
   ],
@@ -428,7 +428,7 @@
     "今年双11全网电商销售额增速（17764亿元）。",
     "Growth in total e-commerce sales this Singles' Day (CNY 1.7764 trillion)."
   ],
-  "광군제 즉시소매 판매액 성장률(891억 위안). 종합 전자상거래는 3.7%.": [
+  "광군제 퀵커머스 판매액 성장률(891억 위안). 종합 전자상거래는 3.7%.": [
     "双11即时零售销售额增速（891亿元）。综合电商为3.7%。",
     "Instant-retail sales growth over Singles' Day (CNY 89.1 billion). General e-commerce: 3.7%."
   ],
@@ -556,7 +556,7 @@
     "以品牌营销为基础，探索市场、消费者与品牌交汇之处。",
     "Grounded in brand marketing, I explore where markets, consumers and brands meet."
   ],
-  "중국 소비 트렌드와 디지털 플랫폼, 한국 브랜드의 해외 마케팅에 관심을 두고 리서치와 콘텐츠를 기록합니다.": [
+  "중국 소비 트렌드와 디지털 플랫폼, 한국 브랜드의 해외 마케팅에 관심을 두고 조사한 내용을 글로 기록합니다.": [
     "关注中国消费趋势、数字平台以及韩国品牌的海外营销，记录调研与内容。",
     "I research and write about Chinese consumer trends, digital platforms and Korean brands' overseas marketing."
   ],
@@ -644,7 +644,7 @@
     "NEWSLETTER | 邮件通讯",
     "NEWSLETTER"
   ],
-  "— 매월 초, 새 호의 핵심을 메일로 보내 드립니다.": [
+  "— 매달 초, 새 호의 핵심을 메일로 보내 드립니다.": [
     "— 每月月初，把新一期的要点发送到您的邮箱。",
     "— Early each month, the key points of the new issue by email."
   ],
@@ -984,9 +984,9 @@
     "关于 — 中SIGNAL",
     "About — 中SIGNAL"
   ],
-  "中SIGNAL — CHINA MARKETING MONTHLY": [
-    "中SIGNAL — CHINA MARKETING MONTHLY",
-    "中SIGNAL — CHINA MARKETING MONTHLY"
+  "中SIGNAL — CHINA · KOREA CONSUMER MONTHLY": [
+    "中SIGNAL — CHINA · KOREA CONSUMER MONTHLY",
+    "中SIGNAL — CHINA · KOREA CONSUMER MONTHLY"
   ],
   "中SIGNAL 심볼, 신호를 보내는 말풍선 中": [
     "中SIGNAL标志：发出信号的对话气泡“中”",
@@ -1306,7 +1306,7 @@
   ],
   "아시아경제 2026.12.03": [
     "亚洲经济 2026.12.03",
-    "Asia Economy, Dec 3, 2026"
+    "Asia Economy 2026.12.03"
   ],
   "머니투데이·한국경제 2026.12": [
     "今日财经（Money Today）·韩国经济新闻 2026.12",
@@ -1314,17 +1314,17 @@
   ],
   "화해(아시아경제 2026.12.03)": [
     "Hwahae（亚洲经济 2026.12.03）",
-    "Hwahae (Asia Economy, Dec 3, 2026)"
+    "Hwahae (Asia Economy, 2026.12.03)"
   ],
   "머니투데이 2026.12.02~04, 한국경제 2026.12.02": [
     "今日财经（Money Today）2026.12.02~04，韩国经济新闻 2026.12.02",
-    "Money Today, Dec 2–4, 2026; Korea Economic Daily, Dec 2, 2026"
+    "Money Today, Dec 2–4, 2026; Korea Economic Daily 2026.12.02"
   ],
   "비교 리포트": [
     "对比报告",
     "Comparison report"
   ],
-  "지난 한 달을 정리한 핵심 뉴스 5": [
+  "저번 달 핵심 뉴스 TOP 5": [
     "过去一个月的5条核心新闻",
     "The five key stories of the past month"
   ],
@@ -1402,7 +1402,7 @@
   ],
   "국가데이터처(뉴스1 2026.12.02)": [
     "韩国国家数据处（News1 2026.12.02）",
-    "Statistics Korea (News1, Dec 2, 2026)"
+    "Statistics Korea (News1, 2026.12.02)"
   ],
   "방한 외국인 관광객": [
     "访韩外国游客",
@@ -1418,7 +1418,7 @@
   ],
   "한국관광공사(연합뉴스 2026.11.26)": [
     "韩国观光公社（韩联社 2026.11.26）",
-    "Korea Tourism Organization (Yonhap, Nov 26, 2026)"
+    "Korea Tourism Organization (Yonhap, 2026.11.26)"
   ],
   "일주일간 보지 않기": [
     "一周内不再显示",
@@ -1720,8 +1720,160 @@
     "把中国和韩国的消费趋势",
     "we send consumer trends from China and Korea"
   ],
-  "메일로 보내 드려요.": [
+  "메일로 보내 드립니다.": [
     "发送到您的邮箱。",
     "to your inbox."
+  ],
+  "인사와 의견": [
+    "寄语与意见",
+    "A note and feedback"
+  ],
+  "이달의 비교표·숫자·TOP 5 뉴스는 월간 리포트에서": [
+    "本月对比表、数字与五大新闻，请看月度报告",
+    "See this month’s comparison table, numbers and top 5 news in the Monthly Report"
+  ],
+  "월간 리포트 — 中SIGNAL": [
+    "月度报告 — 中SIGNAL",
+    "Monthly Report — 中SIGNAL"
+  ],
+  "이번 달 글과 자료를 한곳에 모았습니다.": [
+    "本月的文章与数据都汇总在这里。",
+    "This month’s articles and data in one place."
+  ],
+  "이번 달 리포트": [
+    "本月报告",
+    "This month’s reports"
+  ],
+  "이번 달 중국·한국 소비 트렌드 리포트와 비교표, 이달의 숫자, 핵심 뉴스 다섯 가지를 한곳에 모았습니다.": [
+    "本月中韩消费趋势报告、对比表、本月数字与五大核心新闻，一页看全。",
+    "This month’s China and Korea consumer trend reports, comparison table, key numbers and top 5 news in one place."
+  ],
+  "CASE 01 · 리테일": [
+    "CASE 01 · 零售",
+    "CASE 01 · Retail"
+  ],
+  "인바운드 · CASE 03": [
+    "入境游 · CASE 03",
+    "Inbound travel · CASE 03"
+  ],
+  "무신사 스탠다드 명동점 매출 중 외국인 비중": [
+    "MUSINSA Standard明洞店销售额中外国顾客占比",
+    "Share of foreign shoppers in sales at Musinsa Standard Myeongdong"
+  ],
+  "롯데 명동 본점 외국인 매출 (1~10월, 전년 대비)": [
+    "乐天明洞总店外国顾客销售额（1~10月，同比）",
+    "Foreign shopper sales at Lotte’s Myeongdong flagship (Jan–Oct, year on year)"
+  ],
+  "자료를 수집하고 분석하는 일부터 글을 쓰고 시각적으로 전달하는 일까지, 브랜드 마케터의 관점으로 중국과 한국 시장을 바라봅니다.": [
+    "从收集、分析资料到写作与视觉呈现，以品牌营销人的视角观察中国与韩国市场。",
+    "From gathering and analysing data to writing and visual storytelling, I look at the China and Korea markets as a brand marketer."
+  ],
+  "한국과 중국 사이,": [
+    "在韩国与中国之间，",
+    "Between Korea and China,"
+  ],
+  "양쪽 소비자와 브랜드의": [
+    "把两边消费者与品牌的",
+    "we carry the stories of consumers and brands"
+  ],
+  "이야기를 서로의 언어로": [
+    "故事，用彼此的语言",
+    "on both sides, in each other’s language,"
+  ],
+  "전합니다.": [
+    "传达出去。",
+    "to the other."
+  ],
+  "중국 시장을 읽으려고": [
+    "最初是为了读懂",
+    "It began as a way"
+  ],
+  "시작했고,": [
+    "中国市场，",
+    "to read the China market,"
+  ],
+  "지금은 한국의 소비 트렌드도": [
+    "如今也把韩国的消费趋势",
+    "and now it also brings Korea’s consumer trends"
+  ],
+  "중국 독자에게 전합니다.": [
+    "介绍给中国读者。",
+    "to readers in China."
+  ],
+  "두 시장 사이에서 매달": [
+    "每个月，在两个市场之间",
+    "Each month, between the two markets,"
+  ],
+  "변화를 읽고,": [
+    "解读变化，",
+    "we read the changes"
+  ],
+  "프리미엄콘텐츠": [
+    "Naver付费专栏",
+    "Premium"
+  ],
+  "다이소 5천 원, 백화점 60만 원. 요즘 화장품이 팔리는 세 곳": [
+    "大创5千韩元，百货店60万韩元：如今卖化妆品的三个地方（韩文）",
+    "Daiso at 5,000 won, department stores at 600,000 won: the three places cosmetics sell now (Korean)"
+  ],
+  "이 주제를 더 깊게 다룬 글": [
+    "深入讨论这个主题的文章",
+    "A deeper piece on this topic"
+  ],
+  "이어서 읽기": [
+    "继续阅读",
+    "Continue reading"
+  ],
+  "더 자세한 분석은 네이버 프리미엄콘텐츠(유료)에서 볼 수 있습니다.": [
+    "更详细的分析见Naver付费专栏（收费，韩文）。",
+    "The full analysis is on Naver Premium Contents (paid, in Korean)."
+  ],
+  "— 글마다 질문 하나를 정해 여러 브랜드와 지표를 비교표로 분석합니다.": [
+    "— 每篇文章设定一个问题，用对比表分析多个品牌和指标。",
+    "— Each article takes one question and compares several brands and indicators in tables."
+  ],
+  "— 중국과 한국 소비 시장에 새로 나타난 흐름을 소개합니다.": [
+    "— 介绍中国和韩国消费市场上新出现的动向。",
+    "— New shifts emerging in the Chinese and Korean consumer markets."
+  ],
+  "BRAND LENS | 네 가지 시선": [
+    "BRAND LENS | 四种视角",
+    "BRAND LENS | Four views"
+  ],
+  "— 한국과 중국, 어디서 본 어느 나라 브랜드인지에 따라 글을 나눠 보여 줍니다.": [
+    "— 按“在哪国看、看哪国品牌”把文章分成四类。",
+    "— Articles grouped by where we look from and whose brand it is, Korea or China."
+  ],
+  "TOP 5 NEWS | 저번 달 핵심 뉴스": [
+    "TOP 5 NEWS | 上月要闻",
+    "TOP 5 NEWS | Last month’s key news"
+  ],
+  "— 중국 독자가 궁금해할, 한국에서 지금 팔리는 제품과 브랜드를 전합니다.": [
+    "— 介绍中国读者可能感兴趣的、韩国当下热卖的产品和品牌。",
+    "— Products and brands selling in Korea right now that readers in China may be curious about."
+  ],
+  "PREMIUM | 프리미엄콘텐츠": [
+    "PREMIUM | Naver付费专栏",
+    "PREMIUM | Premium"
+  ],
+  "— 사이트 글보다 더 자세한 분석을 네이버 프리미엄콘텐츠(유료)에 올립니다.": [
+    "— 比网站文章更深入的分析发布在Naver付费专栏。",
+    "— Deeper analysis than the site articles, published on Naver Premium Contents (paid)."
+  ],
+  "발행·편집 sourpick": [
+    "出品·编辑 sourpick",
+    "Published and edited by sourpick"
+  ],
+  "sourpick | 발행인 · 에디터": [
+    "sourpick | 创办人 · 主编",
+    "sourpick | Founder & Editor"
+  ],
+  "21세기경제보도": [
+    "21世纪经济报道",
+    "21st Century Business Herald"
+  ],
+  "관찰자망(观察者网)": [
+    "观察者网",
+    "Guancha"
   ]
 }
