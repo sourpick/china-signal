@@ -299,7 +299,7 @@ function layout({ title, description, root, active, body, image, ogType, jsonld,
 <meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:site_name" content="中SIGNAL (중시그널)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="${site.url || root}${ogCard ? `assets/og/${esc(ogCard)}` : image ? `images/${esc(image)}` : 'assets/og.png'}">
+<meta property="og:image" content="${site.url || root}${ogCard ? `assets/og/${esc(ogCard)}` : image ? `images/${esc(image)}` : 'assets/og.png?v=20261213'}">
 ${image && !ogCard ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'}<meta name="twitter:card" content="summary_large_image">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}
 <!--CANONICAL-->
