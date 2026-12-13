@@ -778,6 +778,7 @@ function i18nDict(lang) {
     const t = n[lang.code];
     if (!t) return;
     ['title', 'summary', 'view'].forEach((k) => { if (n[k] && t[k]) dict.set(n[k], t[k]); });
+    if (n.source && t.source && !dict.has(n.source)) dict.set(n.source, t.source); // 데일리 항목의 언어별 매체 이름
   }));
   days.forEach((d) => {
     const ko = dayMeta(d), tx = dayMeta(d, lang.code);
@@ -854,6 +855,17 @@ function i18nPages() {
           .replace(/>([^<]+)</g, (m0, t) => '>' + i18nText(t, dict, lang, miss) + '<')
           .replace(/\b(placeholder|aria-label|content|alt|title)="([^"]*[가-힣][^"]*)"/g, (m0, a, t) => `${a}="${i18nText(t, dict, lang, miss)}"`);
       }).join('');
+      if (lang.code === 'en') { // 영어 페이지: 출처 줄의 중국 매체 이름을 영문으로 (src/i18n/media-en.json)
+        const mf = path.join(SRC, 'i18n', 'media-en.json');
+        const media = fs.existsSync(mf) ? Object.entries(readJSON(mf)).sort((x, y) => y[0].length - x[0].length) : [];
+        html = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/).map((part, i) => (i % 2 ? part : part.replace(/>([^<]*[\u4e00-\u9fff][^<]*)</g, (m0, t) => {
+          if (t.length > 90 || t.includes(' — ')) return m0;
+          let r = t;
+          for (const [zh, en] of media) r = r.split(zh).join(en);
+          if (r === t || /[\u4e00-\u9fff]/.test(r)) return m0;
+          return '>' + r.replace(/([A-Za-z0-9])\(/g, '$1 (').replace(/·/g, ' · ').replace(/ {2,}/g, ' ') + '<';
+        }))).join('');
+      }
       if (lang.code === 'zh') html = html.replace(/>([^<]*[\u4e00-\u9fff）A-Za-z]), (20\d\d\.\d\d(?:\.\d\d)?) — /g, '>$1，$2 — '); // 중국어 참고 자료: 매체명 뒤 쉼표를 전각으로
       html = html.replace('<!--LANGNAV-->', switcher(lang.code, page, depth));
       // 중국어 홈: 중국 독자가 먼저 볼 KOREA NOW를 커버 바로 아래로 올린다
