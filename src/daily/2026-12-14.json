@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "field": "경제지표",
+      "origin": "cn",
+      "title": "중국 11월 경제지표 15일 발표…소매판매 증가율 전망 평균 1.0%, 10월(0.4%)보다 높아",
+      "summary": "제일재경 조사에서 11월 소매판매(사회소비품소매총액) 증가율은 전년 대비 1.0%로 예상됐습니다. 10월 실제치는 0.4%이며, 산업생산은 5.0% 증가가 전망됩니다.",
+      "source": "제일재경",
+      "url": "https://finance.eastmoney.com/a/202612133954360383.html",
+      "zh": { "title": "中国11月经济数据15日公布：社会消费品零售总额增速预测均值1.0%，高于10月的0.4%", "summary": "第一财经首席调研显示，11月社会消费品零售总额同比增速预测均值为1.0%，10月实际为0.4%；规模以上工业增加值预计增长5.0%。", "source": "第一财经" },
+      "en": { "title": "China's November data due Dec 15: retail sales growth forecast at 1.0% on average, up from 0.4% in October", "summary": "A Yicai survey puts November retail sales growth at 1.0% year on year on average, versus 0.4% in October. Industrial output is forecast to grow 5.0%.", "source": "Yicai" }
+    },
+    {
+      "field": "소비",
+      "origin": "cn",
+      "title": "중국 현·읍 소비가 새 성장 축…1~3분기 소매판매의 39.1%, 농촌 소매판매는 도시보다 빨리 증가",
+      "summary": "신화사는 올해 1~3분기 현·향(지방 중소도시와 농촌) 소매판매가 전체의 39.1%로 전년보다 0.3%포인트 올랐다고 전했습니다. 1~10월 농촌 소매판매는 전년 대비 2.2% 늘어 도시보다 1.3%포인트 빨랐고, 2030년까지 개인소비 증가분의 60% 이상이 3선 이하 도시·현·향에서 나올 것으로 전망됩니다.",
+      "source": "신화사(광명망 전재)",
+      "url": "https://politics.gmw.cn/2026-12/14/content_39152327.htm",
+      "zh": { "title": "县域消费成新增长点：前三季度占社零39.1%，乡村消费增速快于城镇", "summary": "新华社报道，今年前三季度县乡消费品零售额占社会消费品零售总额的39.1%，同比提高0.3个百分点；1—10月乡村消费品零售额同比增长2.2%，比城镇快1.3个百分点；预计到2030年个人消费增量的60%以上将来自三线及以下城市和县乡。", "source": "新华社（光明网转载）" },
+      "en": { "title": "County-level consumption becomes a new growth driver: 39.1% of retail sales in Q1–Q3, rural growth outpaces urban", "summary": "Xinhua reports that county and township sales made up 39.1% of total retail sales in the first three quarters, up 0.3 percentage points year on year. Rural retail sales grew 2.2% in January–October, 1.3 points faster than urban areas, and over 60% of the increase in personal consumption by 2030 is expected to come from third-tier and smaller cities, counties and townships.", "source": "Xinhua (via Guangming Online)" }
+    },
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "미쉐빙청 ‘모든 관광지에 입점’ 선언…관광지 점포는 시내보다 1위안만 비싸게 판매",
+      "summary": "미쉐빙청은 가맹점 모집 글에서 중국 A급 이상 관광지 1만 6,994곳 가운데 3A급 이상 1,360곳에 매장이 있고, 5A급 358곳 중 249곳은 아직 매장이 없다고 밝혔습니다. 6월 30일 기준 전 세계 매장은 6만 3,987개, 매출은 152.16억 위안입니다.",
+      "source": "지몐신문",
+      "url": "https://www.jiemian.com/article/15435960.html",
+      "zh": { "title": "蜜雪冰城喊出“开遍所有景区”，景区门店仅比市区贵1元", "summary": "蜜雪冰城在招商文章中称，全国A级及以上景区有16,994个，其中3A级及以上景区已有1,360家门店，358个5A景区中仍有249个没有门店。截至6月30日，集团全球门店63,987家，营收152.16亿元。", "source": "界面新闻" },
+      "en": { "title": "Mixue Ice Cream & Tea aims to open in ‘every scenic area’, pricing scenic-area stores just 1 yuan above city stores", "summary": "In a franchise recruitment post, Mixue said China has 16,994 A-rated or higher scenic areas, with stores in 1,360 of those rated 3A or above, while 249 of 358 5A areas have none. As of June 30 the group had 63,987 stores worldwide and revenue of 15.216 billion yuan.", "source": "Jiemian News" }
+    },
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "일본 메이지, 징둥 공식몰 15일 폐쇄…중국 유제품 사업 3.2억 위안에 매각",
+      "summary": "메이지의 징둥 직영 플래그십 스토어가 12월 15일 문을 닫습니다. 메이지홀딩스는 7월 마시는 우유·요거트 사업을 아오야그룹에 기본가 3.2억 위안(상한 3.5억 위안)에 넘기기로 했고, 대상 사업의 2025년 매출은 4.22억 위안, 영업손실은 1.55억 위안입니다.",
+      "source": "지몐신문",
+      "url": "https://www.jiemian.com/article/15436411.html",
+      "zh": { "title": "明治京东店12月15日关闭，3.2亿元出售在华乳品业务即将交割", "summary": "明治京东自营旗舰店将于12月15日关闭。明治控股7月宣布，将在华饮用奶、酸奶等乳品业务以基准价3.2亿元（调整后上限3.5亿元）转让给澳亚集团；标的业务2025年净销售额4.22亿元，营业亏损1.55亿元。", "source": "界面新闻" },
+      "en": { "title": "Meiji to close its JD.com store on Dec 15 as sale of China dairy business for 320 million yuan nears completion", "summary": "Meiji's JD.com self-operated flagship store will close on December 15. In July, Meiji Holdings agreed to sell its China drinking milk and yogurt business to Aoya Group for a base price of 320 million yuan (cap 350 million yuan); the business had 2025 net sales of 422 million yuan and an operating loss of 155 million yuan.", "source": "Jiemian News" }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "브랜드스탁 ‘대한민국 100대 브랜드’ 삼성 갤럭시 16년 연속 1위…다이소·유니클로 처음 100위권 진입",
+      "summary": "브랜드스탁의 2026년 100대 브랜드 평가에서 삼성 갤럭시가 950.7점으로 1위를 지켰고, 다이소는 65위, 유니클로는 81위로 처음 순위에 들었습니다. 편의점은 GS25가 54위에서 45위, CU가 67위에서 56위, 세븐일레븐이 71위에서 63위로 모두 올랐습니다.",
+      "source": "한국경제",
+      "url": "https://www.hankyung.com/article/2026121367321",
+      "zh": { "title": "Brandstock“韩国百大品牌”：三星Galaxy连续16年居首，大创、优衣库首次进入百强", "summary": "在Brandstock 2026年百大品牌评选中，三星Galaxy以950.7分保持第一，大创排第65位、优衣库排第81位，均为首次上榜。便利店方面，GS25从第54位升至第45位，CU从第67位升至第56位，7-Eleven从第71位升至第63位。", "source": "韩国经济" },
+      "en": { "title": "Brandstock’s Korea Top 100 Brands: Samsung Galaxy No. 1 for 16th straight year, Daiso and Uniqlo enter the list for the first time", "summary": "In Brandstock’s 2026 ranking, Samsung Galaxy kept first place with 950.7 points, while Daiso (65th) and Uniqlo (81st) made the list for the first time. Among convenience stores, GS25 rose from 54th to 45th, CU from 67th to 56th and 7-Eleven from 71st to 63rd.", "source": "Korea Economic Daily" }
+    }
+  ]
+}
