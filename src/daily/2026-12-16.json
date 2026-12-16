@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-16",
+  "items": [
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "팀홀튼 중국, 전략 검토 착수…투자 유치·지분 매각 가능성 열어둬",
+      "summary": "팀홀튼 중국(Tims天好中国)이 12월 14일 투자 유치, 자본 재편, 사업 전체 또는 일부 매각 등을 포함한 전략 검토에 들어갔다고 밝혔습니다. 2026년 9월 말 기준 매장은 1,006개이고, 3분기 매출은 직전 분기 대비 7.4% 늘었으며 회원은 3,820만 명입니다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15452353.html",
+      "zh": {
+        "title": "Tims天好中国启动战略评估，不排除引入投资或出售股权",
+        "summary": "Tims天好中国于12月14日宣布启动战略评估，可能包括引入投资、资本重组、出售全部或部分业务。截至2026年9月底，门店共1,006家；第三季度收入环比增长7.4%，注册会员达3,820万。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "Tims China launches strategic review, leaving room for new investment or a stake sale",
+        "summary": "Tims China said on December 14 that it has begun a strategic review that may include bringing in investment, restructuring its capital, or selling all or part of the business. It had 1,006 stores at the end of September 2026, third-quarter revenue rose 7.4% from the previous quarter, and it has 38.2 million members.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "장량 마라탕, 배우 장량을 ‘인터넷 파트너’로 위촉…최근 1년 폐점 1천 곳 넘어",
+      "summary": "장량 마라탕(张亮麻辣烫)이 12월 15일 배우·모델 장량을 ‘인터넷 파트너’로 위촉하고 브랜드 영상과 방문 이벤트를 열었습니다. 12월 10일 기준 전국 영업 매장은 5,242개로, 최근 1년간 1,171개가 문을 닫았습니다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15448902.html",
+      "zh": {
+        "title": "张亮麻辣烫官宣模特张亮为“互联网合伙人”，近一年关店上千家",
+        "summary": "张亮麻辣烫于12月15日官宣演员、模特张亮为“互联网合伙人”，并发布品牌片和到店活动。截至12月10日，全国在营门店5,242家，近一年关店1,171家。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "Zhang Liang Malatang names actor Zhang Liang its ‘internet partner’ as over 1,000 stores closed in a year",
+        "summary": "Zhang Liang Malatang announced on December 15 that actor and model Zhang Liang is its ‘internet partner’, alongside a brand film and an in-store campaign. As of December 10 it had 5,242 stores in operation nationwide, after closing 1,171 in the past year.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "산업",
+      "origin": "kr",
+      "title": "대신증권 ‘내년 유통업 실적, 업태별로 갈린다’…소매판매 증가율 3분기 2.6%로 둔화",
+      "summary": "대신증권은 12월 16일 보고서에서 올해 소매판매 증가율이 1분기 5.1%, 2분기 5.9%에서 3분기 2.6%로 낮아졌고, 같은 기간 평균 물가 상승률은 2.9%였다고 짚었습니다. 백화점은 기존점 성장 둔화와 환율 부담, 편의점은 외국인 소비 증가 등으로 상대적으로 안정적일 것으로 내다봤습니다.",
+      "source": "핀포인트뉴스",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514696",
+      "zh": {
+        "title": "大信证券：明年零售业业绩将因业态而分化，第三季度零售额增速放缓至2.6%",
+        "summary": "大信证券在12月16日的报告中指出，今年零售额增速从第一季度的5.1%、第二季度的5.9%降至第三季度的2.6%，同期平均物价涨幅为2.9%。报告预计百货店面临同店增速放缓和汇率压力，便利店则因外国游客消费增加等因素相对稳定。",
+        "source": "PinpointNews"
+      },
+      "en": {
+        "title": "Daishin Securities: retailers’ 2027 earnings to diverge by format as Q3 retail sales growth slows to 2.6%",
+        "summary": "In a December 16 report, Daishin Securities noted that retail sales growth fell from 5.1% in Q1 and 5.9% in Q2 to 2.6% in Q3, while average inflation over the period was 2.9%. It expects department stores to face slower same-store growth and currency pressure, while convenience stores look relatively stable thanks to factors such as higher foreign-visitor spending.",
+        "source": "Pinpoint News"
+      }
+    }
+  ]
+}
