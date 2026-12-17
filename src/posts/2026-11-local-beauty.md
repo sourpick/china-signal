@@ -34,15 +34,6 @@ source: KOTRA(이코노미스트 2026.10 인용)
 
 China Daily는 Z세대가 이끄는 궈차오(国潮) 소비가 '유행 따라 사기'에서 '문화적 정체성 표현'으로 옮겨가고 있다고 전한다. 로컬 브랜드를 고르는 이유가 가격만이 아니라는 뜻이다.
 
-## 03 마케터가 볼 것
-
-- '수입 브랜드라서 좋다'는 프리미엄은 줄었다. 기술, 디자인, 브랜드 경험으로 다른 선택 이유를 만들어야 한다.
-- 로컬 브랜드와 정면 가격 경쟁보다, 특정 피부 고민이나 사용 장면을 좁게 잡아 1등을 노린다.
-
-:::note
-※ 03은 필자의 해석입니다.
-:::
-
 :::refs
 - [이코노미스트, 2026.10 — 효능·가격·경험 다 따진다…中 소비자 지갑 여는 조건](https://economist.co.kr/article/view/ecn202610080010)
 - [China Daily, 2026.04 — Gen Z-fueled guochao trend drives shift to meet market needs](https://www.chinadaily.com.cn/a/202604/16/WS69e04df8a310d6866eb43ca5.html)
