@@ -1,4 +1,6 @@
 ---
+premium: https://contents.premium.naver.com/chinasignal/chinasignalkr/contents/261215212610977dt
+premiumTitle: CU 샤오홍슈 공식 계정, 왜 BGF리테일이 아니라 유통사가 운영할까
 title: 편의점 CU, 샤오홍슈 공식 계정을 연 이유
 slug: cu-xiaohongshu
 thumbText: CU가 샤오홍슈에 간 이유
