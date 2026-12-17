@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-17",
+  "items": [
+    {
+      "field": "정책",
+      "origin": "cn",
+      "title": "중국, 내년 1월부터 승용차·오토바이·보석류 소비세 징수를 소매 단계로 이동",
+      "summary": "중국 재정부 등은 승용차·오토바이·요트·귀금속 보석류의 소비세를 생산·수입 단계에서 소매 단계로 옮긴다고 12월 14일 밝혔습니다. 귀금속 보석류 세율은 10%에서 5%로 낮아지고, 시행일은 2027년 1월 1일입니다.",
+      "source": "지몐신문",
+      "url": "https://m.jiemian.com/article/15445256.html",
+      "zh": {
+        "title": "中国明年1月起将小汽车、摩托车、珠宝等消费税征收环节后移至零售环节",
+        "summary": "中国财政部等部门于12月14日宣布，小汽车、摩托车、游艇、贵重首饰及珠宝玉石的消费税将由生产（进口）环节调整至零售环节征收。其他贵重首饰和珠宝玉石税率由10%降至5%，自2027年1月1日起实施。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "China to move consumption tax on cars, motorcycles and jewelry to the retail stage from January",
+        "summary": "China's Ministry of Finance and other agencies announced on Dec. 14 that consumption tax on passenger cars, motorcycles, yachts and precious jewelry will shift from the production or import stage to the retail stage. The rate on other precious jewelry and gemstones falls from 10% to 5%, effective Jan. 1, 2027.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "산업",
+      "origin": "cn",
+      "title": "12월 1~13일 중국 승용차 소매판매 59.8만 대, 전년 대비 14% 감소",
+      "summary": "중국승용차협회 집계로 12월 1~13일 승용차 소매판매는 59.8만 대로 전년 동기 대비 14% 줄었고, 전월 같은 기간보다는 15% 늘었습니다. 올해 누적 소매판매는 1729.8만 대로 전년 대비 22% 감소했습니다.",
+      "source": "신랑재경",
+      "url": "http://finance.sina.com.cn/stock/zqgd/2026-12-16/doc-inkeirqk6946719.shtml",
+      "zh": {
+        "title": "12月1—13日全国乘用车零售59.8万辆，同比下降14%",
+        "summary": "据乘联会数据，12月1—13日乘用车零售59.8万辆，同比下降14%，较上月同期增长15%。今年累计零售1729.8万辆，同比下降22%。",
+        "source": "新浪财经"
+      },
+      "en": {
+        "title": "China passenger car retail sales hit 598,000 units in Dec. 1–13, down 14% year on year",
+        "summary": "According to the China Passenger Car Association, retail sales of passenger cars from Dec. 1 to 13 were 598,000 units, down 14% from a year earlier and up 15% from the same period last month. Year-to-date retail sales were 17.298 million units, down 22% year on year.",
+        "source": "Sina Finance"
+      }
+    },
+    {
+      "field": "경제지표",
+      "origin": "kr",
+      "title": "한국 정부 ‘수출·투자는 견조, 소비는 주춤’…11월 수출 1216억 달러, 물가 2.7% 상승",
+      "summary": "기획재정부 12월 경제동향은 수출과 투자는 좋지만 소비는 다시 주춤하다고 진단했습니다. 11월 수출은 1216억 4000만 달러로 전년 동월 대비 100.2% 늘었고, 소비자물가는 2.7% 올랐습니다. 10월 소매판매는 전월 대비 4.2% 줄었습니다.",
+      "source": "파이낸셜뉴스",
+      "url": "https://www.fnnews.com/news/202612170932264456",
+      "zh": {
+        "title": "韩国政府：出口和投资稳健，消费再度放缓——11月出口1216亿美元，物价上涨2.7%",
+        "summary": "韩国企划财政部12月经济动向评估称，出口和投资表现良好，但消费再度放缓。11月出口为1216.4亿美元，同比增长100.2%，消费者物价上涨2.7%。10月零售销售环比下降4.2%。",
+        "source": "金融新闻"
+      },
+      "en": {
+        "title": "Korean government: exports and investment solid, consumption slows again — November exports $121.64 billion, prices up 2.7%",
+        "summary": "South Korea's Ministry of Economy and Finance said in its December assessment that exports and investment are strong while consumption has slowed again. November exports reached $121.64 billion, up 100.2% year on year, and consumer prices rose 2.7%. October retail sales fell 4.2% from the previous month.",
+        "source": "Financial News"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "올리브영 3분기 매출 1조7290억 원, 성장 둔화…IPO 앞둔 무신사와 뷰티 경쟁 격화",
+      "summary": "올리브영의 올해 3분기 매출은 1조7290억 원으로 11% 늘었지만 작년 같은 기간 증가율(26.2%)보다 둔화했습니다. 외국인 매출은 약 4450억 원으로 44% 늘고 내국인 매출은 약 2% 줄었다는 추산이 나왔습니다. 무신사는 올리브영 이용자를 겨냥한 행사를 진행 중이며, 공정거래위원회는 15일과 16일 양사를 면담했습니다.",
+      "source": "아시아타임즈",
+      "url": "https://www.asiatime.co.kr/article/20261216500318",
+      "zh": {
+        "title": "Olive Young第三季度销售额1.729万亿韩元，增速放缓——与筹备上市的MUSINSA美妆竞争加剧",
+        "summary": "Olive Young今年第三季度销售额为1.729万亿韩元，增长11%，但低于去年同期26.2%的增速。据估算，外国人销售额约4450亿韩元，增长44%，韩国本国顾客销售额下降约2%。MUSINSA正面向Olive Young用户开展活动，韩国公平交易委员会于15日和16日分别与两家公司面谈。",
+        "source": "亚洲时报"
+      },
+      "en": {
+        "title": "Olive Young Q3 sales hit 1.729 trillion won as growth slows; beauty rivalry with IPO-bound Musinsa intensifies",
+        "summary": "Olive Young's third-quarter sales were 1.729 trillion won, up 11% but slower than the 26.2% growth a year earlier. Foreign-customer sales are estimated at about 445 billion won, up 44%, while domestic-customer sales fell about 2%. Musinsa is running a promotion aimed at Olive Young users, and the Fair Trade Commission met the two companies on the 15th and 16th.",
+        "source": "Asia Business Daily"
+      }
+    }
+  ]
+}
