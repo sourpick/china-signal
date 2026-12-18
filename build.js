@@ -290,6 +290,8 @@ function layout({ title, description, root, active, body, image, ogType, jsonld,
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PG62M8NF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pageTitle)}</title>
