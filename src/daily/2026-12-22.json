@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "items": [
+    {
+      "field": "경제지표",
+      "origin": "cn",
+      "title": "중국 12월 대출우대금리(LPR) 동결, 19개월 연속 변화 없어",
+      "summary": "중국 인민은행이 12월 21일 공시한 1년 만기 LPR은 3.0%, 5년 이상은 3.5%로 모두 전월과 같았습니다. 2025년 6월 이후 19개월째 동결이며, 일부 전문가는 2027년 중 소폭 인하 가능성을 전망했습니다.",
+      "source": "신랑재경",
+      "url": "https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-21/doc-inkewkkt7648269.shtml",
+      "zh": {
+        "title": "中国12月LPR报价持平，已连续19个月不变",
+        "summary": "中国人民银行12月21日公布，1年期LPR为3.0%，5年期以上LPR为3.5%，均与上月持平。自2025年6月以来已连续19个月保持不变，部分专家预计2027年可能小幅下调。",
+        "source": "新浪财经"
+      },
+      "en": {
+        "title": "China's December LPR unchanged for the 19th straight month",
+        "summary": "The People's Bank of China announced on December 21 that the one-year LPR stayed at 3.0% and the five-year-plus LPR at 3.5%, both unchanged from the previous month. The rates have been on hold since June 2025, and some analysts expect a small cut in 2027.",
+        "source": "Sina Finance"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "올리브영·무신사 앱 중복 이용자 361만 명, 올리브영 앱 이용자 3년 새 2배",
+      "summary": "와이즈앱·리테일 조사에서 지난달 올리브영과 무신사 앱을 모두 쓴 이용자는 361만 명이었습니다. 올리브영 앱 월간 이용자는 2023년 11월 541만 명에서 1,098만 명으로 늘었고, 무신사는 855만 명이었습니다.",
+      "source": "헤럴드경제",
+      "url": "https://biz.heraldcorp.com/article/10976951",
+      "zh": {
+        "title": "Olive Young与Musinsa应用重叠用户达361万，Olive Young应用用户三年翻番",
+        "summary": "据Wiseapp·Retail调查，上月同时使用Olive Young和Musinsa应用的用户为361万人。Olive Young应用月活跃用户从2023年11月的541万增至1098万，Musinsa为855万。",
+        "source": "先驱经济"
+      },
+      "en": {
+        "title": "3.61 million users overlap between Olive Young and Musinsa apps; Olive Young's app users double in three years",
+        "summary": "A WiseApp·Retail survey found 3.61 million users used both the Olive Young and Musinsa apps last month. Olive Young's monthly app users rose from 5.41 million in November 2023 to 10.98 million, while Musinsa had 8.55 million.",
+        "source": "Herald Business"
+      }
+    }
+  ]
+}
