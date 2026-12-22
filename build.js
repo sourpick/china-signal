@@ -418,7 +418,7 @@ function card(p, root, hook) {
   // 썸네일 우선순위: 사진 → 숫자(coverStat 또는 본문 stats 자동) → 한자
   const stat = p.coverStat ? { value: p.coverStat, label: p.coverStatCap || '' } : p.autoStat;
   const thumb = p.image
-    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}${hook && fs.existsSync(path.join(P.imagesDir, 'thumb', p.slug + '.jpg')) ? `<img class="thumb-collage" src="${root}images/thumb/${esc(p.slug)}.jpg" alt="" loading="lazy" decoding="async">` : ''}${hook && p.thumbText ? `<span class="news-brand">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span><span class="thumb-hook"><span>${esc(p.thumbText)}</span></span>` : ''}</div>`
+    ? `<div class="tile card__thumb${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">${tileImg(p, root)}${hook && fs.existsSync(path.join(P.imagesDir, 'thumb', p.slug + '.jpg')) ? `<img class="thumb-collage" src="${root}images/thumb/${esc(p.slug)}.jpg?v=20261222" alt="" loading="lazy" decoding="async">` : ''}${hook && p.thumbText ? `<span class="news-brand">${symbol({ color: '#FFFFFF' })}${WORDMARK}</span><span class="thumb-hook"><span>${esc(p.thumbText)}</span></span>` : ''}</div>`
     : designThumb(p, stat);
   return `<a class="card" href="${postUrl(p, root)}" data-cat="${esc(p.category)}" data-type="${esc(p.type)}">
   ${thumb}
@@ -1061,7 +1061,7 @@ function postPage(p) {
     ${p.dek ? `<p class="dek">${esc(p.dek)}</p>` : ''}
     <p class="byline">글 ${esc(site.author)} · ${esc((p.date || p.issue).replace(/-/g, '.'))}${p.read ? ` · ${esc(p.read)}분 읽기` : ''}</p>
   </section>
-  ${fs.existsSync(path.join(P.imagesDir, 'cover', p.slug + '.jpg')) ? `<div class="post-collage" aria-hidden="true"><img class="post-collage__w" src="${root}images/cover/${esc(p.slug)}.jpg" alt="" loading="lazy"><img class="post-collage__s" src="${root}images/thumb/${esc(p.slug)}.jpg" alt="" loading="lazy"></div>` : ''}
+  ${fs.existsSync(path.join(P.imagesDir, 'cover', p.slug + '.jpg')) ? `<div class="post-collage" aria-hidden="true"><img class="post-collage__w" src="${root}images/cover/${esc(p.slug)}.jpg?v=20261222" alt="" loading="lazy"><img class="post-collage__s" src="${root}images/thumb/${esc(p.slug)}.jpg?v=20261222" alt="" loading="lazy"></div>` : ''}
   <div class="tile post-cover${tileClass(p)}" style="${tileStyle(p)}" aria-hidden="true">
     ${tileImg(p, root)}
     ${p.coverStat ? `<span class="tile__char" style="font-family:var(--font-display);letter-spacing:-.04em">${esc(p.coverStat)}</span>` : `<span class="tile__char">${esc(p.cover || '')}</span>`}
