@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "징둥, 자금난 겪는 중국 가전 브랜드 드리미(追觅)에 자금 투입 결정",
+      "summary": "징둥이 12월 22일 로봇청소기 업체 드리미(Dreame) 지원을 위해 자금을 투입하기로 했습니다. 금액과 조건은 공개되지 않았고, 징둥은 드리미의 해외 매출 비중이 80%에 가까운 점을 이유로 들었습니다.",
+      "source": "21세기경제보도",
+      "url": "https://m.21jingji.com/article/20261222/herald/4fddac8baec1cf5df814a820caecbbe9.html",
+      "zh": {
+        "title": "京东决定向资金承压的中国家电品牌追觅注资",
+        "summary": "京东12月22日决定向扫地机器人企业追觅注资，帮助其缓解资金压力、维持经营。投资金额和条件未披露，京东称追觅海外营收占比接近八成。",
+        "source": "21世纪经济报道"
+      },
+      "en": {
+        "title": "JD.com to inject capital into cash-strapped Chinese appliance brand Dreame",
+        "summary": "On December 22, JD.com decided to invest in robot vacuum maker Dreame to ease its funding pressure and keep operations running. The amount and terms were not disclosed; JD cited Dreame's overseas revenue share of nearly 80%.",
+        "source": "21st Century Business Herald"
+      }
+    },
+    {
+      "field": "정책",
+      "origin": "cn",
+      "title": "중국 국가발전개혁위원회, 서비스업 데이터 활용 확대 통지…서비스 소비 키운다",
+      "summary": "중국 국가발전개혁위원회와 국가데이터국이 데이터를 활용해 서비스업 규모와 품질을 높이는 통지를 냈습니다. 스마트 노인돌봄, 가사서비스 신용정보 플랫폼, 문화관광 브랜드 등이 포함되며, 지난 2년간 서비스 소매판매가 상품 소매판매보다 빨리 늘었다고 기사는 전했습니다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15478822.html",
+      "zh": {
+        "title": "发改委与国家数据局发文：以数据赋能服务业扩能提质",
+        "summary": "国家发改委和国家数据局发布通知，推动数据赋能服务业扩能提质，涉及智慧养老、家政信用信息平台、文旅品牌等。报道称，近两年服务零售额增速快于商品零售额。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "NDRC and data agency issue notice on using data to expand services",
+        "summary": "The National Development and Reform Commission and the National Data Administration issued a notice on using data to expand and upgrade the services sector, covering smart elderly care, a household-services credit platform and cultural tourism brands. The report says services retail sales have grown faster than goods retail sales over the past two years.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "올리브영, ‘해리포터’ 협업 K뷰티 상품 약 230종 선보여",
+      "summary": "CJ올리브영이 워너브러더스와 손잡고 12월 31일부터 한 달간 50여 개 브랜드의 협업 상품 약 230종을 판매합니다. 전국 13개 매장에서 운영하고 글로벌몰을 통해 일본·중화권·동남아 등으로도 출시하며, 중소 브랜드의 라이선스 비용은 전액 지원합니다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122309243448931",
+      "zh": {
+        "title": "Olive Young推出约230款《哈利·波特》联名韩国美妆产品",
+        "summary": "CJ Olive Young携手华纳兄弟，自12月31日起一个月内销售50多个品牌的约230款联名产品。活动在全国13家门店开展，并通过全球官网在日本、中华圈、东南亚等地上线，中小品牌的IP授权费用由其全额承担。",
+        "source": "亚洲经济"
+      },
+      "en": {
+        "title": "Olive Young launches about 230 Harry Potter K-beauty collaboration products",
+        "summary": "CJ Olive Young is teaming up with Warner Bros. to sell about 230 collaboration products from more than 50 brands for a month from December 31. The campaign runs in 13 stores nationwide and launches via its global mall in Japan, Greater China and Southeast Asia, with licensing fees for small brands fully covered.",
+        "source": "Asia Economy"
+      }
+    },
+    {
+      "field": "산업",
+      "origin": "kr",
+      "title": "삼성패션연구소 ‘내년 국내 패션 시장 2%대 완만한 성장’ 전망",
+      "summary": "삼성패션연구소는 2027년 패션 키워드로 ‘STRIDE’를 제시하고, 국내 패션 시장이 2%대의 완만한 성장에 그칠 것으로 내다봤습니다. 대중적 히트 상품보다 브랜드 정체성을 담은 대표 상품과 충성 고객 확보가 중요해질 것이라고 했습니다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122309211726223",
+      "zh": {
+        "title": "三星时尚研究所预测明年韩国时尚市场温和增长2%左右",
+        "summary": "三星时尚研究所提出2027年时尚关键词“STRIDE”，预计韩国时尚市场仅温和增长2%左右。相比大众爆款，体现品牌特色的代表性产品和忠诚客群将更为重要。",
+        "source": "亚洲经济"
+      },
+      "en": {
+        "title": "Samsung Fashion Institute forecasts modest 2% growth for Korea's fashion market next year",
+        "summary": "Samsung Fashion Institute named 'STRIDE' as its 2027 fashion keyword and expects Korea's fashion market to grow only about 2%. It said signature products reflecting brand identity and loyal customers will matter more than mass-market hits.",
+        "source": "Asia Economy"
+      }
+    }
+  ]
+}
