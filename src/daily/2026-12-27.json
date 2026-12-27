@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-27",
+  "items": [
+    {
+      "field": "경제지표",
+      "origin": "cn",
+      "title": "중국 1~11월 규모 이상 공업기업 이익 전년 대비 14.8% 증가…증가 폭은 1~10월보다 1.2%포인트 둔화",
+      "summary": "중국 국가통계국이 1~11월 규모 이상 공업기업 이익이 전년 동기 대비 14.8% 늘었다고 발표했습니다. 1~10월보다 증가 폭이 1.2%포인트 줄었고, 11월 한 달은 4.9% 증가했습니다. 전자 업종 이익이 두 배로 늘어 전체 증가율을 10.0%포인트 끌어올렸습니다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15492126.html",
+      "zh": {
+        "title": "前11个月规模以上工业企业利润同比增长14.8%，增速较前10个月回落1.2个百分点",
+        "summary": "国家统计局公布，1—11月全国规模以上工业企业利润同比增长14.8%，增速比1—10月回落1.2个百分点，其中11月当月增长4.9%。电子行业利润翻番，拉动整体利润增速10.0个百分点。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "China's industrial profits up 14.8% year on year in January–November, 1.2 points slower than in the first 10 months",
+        "summary": "China's National Bureau of Statistics said profits of industrial enterprises above designated size rose 14.8% year on year in January–November, 1.2 percentage points slower than in January–October. November alone rose 4.9%. Electronics profits doubled, adding 10.0 percentage points to overall growth.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "플랫폼",
+      "origin": "cn",
+      "title": "더우인, ‘동질화 AI 드라마 치리 공고’ 발표…심한 동질화 계정은 월 업로드 수 제한",
+      "summary": "더우인 그룹이 비슷한 내용이 반복되는 AI 숏드라마를 관리하는 공고를 냈습니다. 동질화가 심한 계정은 월 업로드 수가 제한되며, 한도는 ‘전월 공개 편수에서 심한 동질화 편수를 뺀 값’으로 계산합니다. 계정을 바꾸거나 새로 만들어 피하는 행위도 금지하고, 관련 계정까지 식별 대상에 넣습니다.",
+      "source": "제일재경",
+      "url": "https://www.yicai.com/news/103508027.html",
+      "zh": {
+        "title": "抖音集团发布《同质化AI剧治理公告》，严重同质化账号将被限制每月上传数量",
+        "summary": "抖音集团发布同质化AI剧治理公告，对严重同质化内容集中的账号限制当月AI短剧上传数量，额度为上月上架剧数减去其中严重同质化剧数。同时禁止通过更换主体、新开或借用账号等方式规避，关联主体的关联账号也纳入识别范围。",
+        "source": "第一财经"
+      },
+      "en": {
+        "title": "Douyin issues notice on homogeneous AI dramas, capping monthly uploads for heavily repetitive accounts",
+        "summary": "Douyin Group announced a governance notice on homogeneous AI short dramas. Accounts with heavily repetitive content will have their monthly AI drama uploads capped, with the quota set as last month's published dramas minus the heavily homogeneous ones. Evading the cap by switching entities or opening or borrowing accounts is banned, and related accounts are covered.",
+        "source": "Yicai"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "맥도날드 차이나 지분 매각설 부인…신천캐피털 52%·맥도날드 본사 48% 구조 유지",
+      "summary": "중신자본이 맥도날드 차이나 일부 지분을 팔 것이라는 12월 18일 시장 소문에 대해 ‘사실이 아니다’라는 답변이 나왔습니다. 현재 지분은 중신자본 계열 신천캐피털 52%, 맥도날드 본사 48%입니다. 2026년 9월 말 중국 본토 매장은 8395곳으로 1년간 893곳 순증했고, 내년 1000곳 이상 신규 출점 계획은 그대로입니다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15488536.html",
+      "zh": {
+        "title": "麦当劳中国股权出售传闻被辟谣，信宸资本仍持有52%股份",
+        "summary": "针对12月18日市场上中信资本拟出售麦当劳中国部分股权的传闻，经求证回应称“传闻不属实”。目前信宸资本持股52%，麦当劳全球持股48%。截至2026年9月底，中国内地门店8395家，过去12个月净增893家，明年计划新开超1000家的目标不变。",
+        "source": "界面新闻"
+      },
+      "en": {
+        "title": "McDonald's China stake-sale rumor denied; Primavera-led group keeps 52%, McDonald's global 48%",
+        "summary": "A December 18 market rumor said CITIC Capital planned to sell part of its McDonald's China stake; a response to inquiries called it untrue. The current split is 52% for the Primavera-led group and 48% for McDonald's global. Mainland stores stood at 8,395 at end-September 2026, a net gain of 893 in 12 months, and the plan to open over 1,000 more next year is unchanged.",
+        "source": "Jiemian News"
+      }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "이삭토스트, 아르바이트생 영상 화제로 매장당 주간 매출 71.5% 증가",
+      "summary": "한국신용데이터의 카드 매출 분석 결과, 이삭토스트 매장당 주간 매출(12월 14~20일)이 10월 마지막 주보다 71.5% 늘었습니다(배달 제외 63.0%). 같은 기간 다른 샌드위치·토스트 전문점 매출은 1.3% 줄었습니다. 아르바이트생이 올린 토스트 제작 영상이 누적 조회수 4400만 회를 넘긴 것이 계기였고, 식빵 공급사 롯데웰푸드의 12월 공급량도 20%대 늘었습니다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122709200116626",
+      "zh": {
+        "title": "Isaac Toast因兼职员工视频走红，单店周销售额增长71.5%",
+        "summary": "据韩国信用数据的刷卡销售分析，Isaac Toast单店周销售额（12月14日至20日）较10月最后一周增长71.5%（不含外卖为63.0%），同期其他三明治、吐司专卖店销售额下降1.3%。起因是一名兼职员工发布的制作吐司视频累计播放量超过4400万次，吐司面包供应商乐天Wellfood本月供应量也增长了20%多。",
+        "source": "亚洲经济"
+      },
+      "en": {
+        "title": "Isaac Toast weekly sales per store up 71.5% after part-timer's video goes viral",
+        "summary": "Card-sales analysis by Korea Credit Data shows Isaac Toast's weekly sales per store (December 14–20) rose 71.5% from the last week of October (63.0% excluding delivery), while other sandwich and toast shops fell 1.3%. The trigger was a part-timer's toast-making video that passed 44 million cumulative views, and bread supplier Lotte Wellfood's December supply also rose by more than 20%.",
+        "source": "Asia Economy"
+      }
+    }
+  ]
+}
