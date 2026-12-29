@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "월마트 차이나, 내년 신규·리뉴얼 매장 100곳 넘게 연다…3분기 중국 매출 28.5% 증가",
+      "summary": "월마트는 올해 120곳 넘는 매장 리뉴얼·신규 개점을 마쳤고, 내년에는 새 포맷 대형점 수십 곳과 커뮤니티 매장 100곳 가까이를 낸다. 2027회계연도 3분기 중국 순매출은 79억 달러로 전년 대비 28.5% 늘었고, 온라인 매출 비중은 53%였다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15493779.html",
+      "zh": { "title": "沃尔玛中国明年新开及改造门店超百家，三季度中国净销售额增长28.5%", "summary": "沃尔玛今年已完成120多家门店改造与新开，明年计划开设数十家新业态大店和近百家社区店。2027财年第三季度中国净销售额为79亿美元，同比增长28.5%，电商占比53%。", "source": "界面新闻" },
+      "en": { "title": "Walmart China to open or revamp 100+ stores next year; Q3 China net sales up 28.5%", "summary": "Walmart has finished more than 120 store upgrades and openings this year, and next year plans dozens of new-format stores and nearly 100 community stores. China net sales in fiscal Q3 2027 were $7.9 billion, up 28.5% year on year, with e-commerce at 53% of sales.", "source": "Jiemian News" }
+    },
+    {
+      "field": "소비",
+      "origin": "cn",
+      "title": "샘스클럽·판둥라이, 식용유·간장 등 생필품까지 자체 브랜드 품질 경쟁",
+      "summary": "중국 중산층 대상 마트들이 식품업체와 손잡고 식용유·간장·조미료까지 레시피를 맞춤 개발하고 있다. 지난해 중국 슈퍼마켓 자체 브랜드 매출은 3,800억 위안을 넘어 전년 대비 17% 늘었고, 소매 매출의 9.2%를 차지했다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15497080.html",
+      "zh": { "title": "山姆、胖东来在柴米油盐上也卷起自有品牌品质竞争", "summary": "面向中产的商超正与食品企业合作，把食用油、酱油、调味品也做成定制配方。去年中国超市自有品牌销售额超3800亿元，同比增长17%，占超市零售额的9.2%。", "source": "界面新闻" },
+      "en": { "title": "Sam's Club and Pang Donglai extend private-label quality race to cooking oil and soy sauce", "summary": "Mid-market supermarkets in China are co-developing custom recipes for cooking oil, soy sauce and seasonings with food makers. Supermarket private-label sales topped 380 billion yuan last year, up 17% year on year, or 9.2% of supermarket retail.", "source": "Jiemian News" }
+    },
+    {
+      "field": "정책",
+      "origin": "cn",
+      "title": "중국 재정부장, ‘제로베이스 예산’ 개혁 강조…내년 재정 관리 핵심 과제 제시",
+      "summary": "란포안 재정부장은 모든 수입을 정부 예산으로 통합 관리하고, 지출을 ‘기존 금액+증액’ 방식이 아닌 영(0)에서 다시 따지는 예산 편성을 추진하겠다고 밝혔다. 재정 수입 증가세가 부담인 가운데 경직성 지출이 이어진다는 배경이 함께 소개됐다.",
+      "source": "지몐",
+      "url": "https://www.jiemian.com/article/15498787.html",
+      "zh": { "title": "财政部部长蓝佛安：大力加强财政科学管理，深化零基预算改革", "summary": "蓝佛安表示，将把各类收入统一纳入政府预算管理，并推进预算编制不再按“基数加增长”，而是从零开始审核支出。报道提到，财政收入增长承压而刚性支出依然存在。", "source": "界面新闻" },
+      "en": { "title": "China's finance minister stresses zero-based budgeting as a key task for next year", "summary": "Finance Minister Lan Fo'an said all revenue will be brought under unified government budget management and that budgets will be built by reviewing spending from zero rather than on a ‘base plus growth’ basis. The report notes fiscal revenue growth is under pressure while rigid spending persists.", "source": "Jiemian News" }
+    },
+    {
+      "field": "한중",
+      "origin": "kr",
+      "title": "농심, 상하이 힐튼호텔에서 ‘신라면’ 체험 공간 운영…내년 말까지 1년",
+      "summary": "농심이 상하이 구베이 힐튼호텔과 손잡고 조식 라면 코너와 야외 ‘신라면 분식’ 공간을 연다. 운영 기간은 2027년 말까지 약 1년이며, 농심은 생활 공간과 연계한 체험 마케팅을 다른 곳으로 넓힐 계획이다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122909102798971",
+      "zh": { "title": "农心在上海古北希尔顿酒店运营“辛拉面”体验空间，为期约一年", "summary": "农心与上海古北希尔顿酒店合作，开设早餐拉面角和户外“辛拉面小吃”空间，运营至2027年底，约一年。农心计划把与生活空间结合的体验式营销扩大到其他地点。", "source": "亚洲经济" },
+      "en": { "title": "Nongshim runs Shin Ramyun experience space at Shanghai Hilton for about a year", "summary": "Nongshim is partnering with the Hilton in Shanghai's Gubei district on a breakfast ramen corner and an outdoor ‘Shin Ramyun Bunsik’ space. It runs to the end of 2027, and Nongshim plans to extend lifestyle-linked experience marketing to other venues.", "source": "Asia Economy" }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "CU 자체 라면 ‘치트키’ 누적 100만 개 판매…신제품 2종 추가",
+      "summary": "CU의 자체 라면 브랜드 ‘치트키’가 12월에 누적 100만 개 판매를 넘었다. 처음 나온 2종은 3주 만에 20만 개를 넘겼고, 12월 23일 튀김우동(2,200원)에 이어 내년 1월 6일 멸치칼국수(2,100원)를 내놓는다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122909182545887",
+      "zh": { "title": "CU自有品牌拉面“Cheat Key”累计销量突破100万个，新增两款新品", "summary": "CU自有拉面品牌“Cheat Key”12月累计销量突破100万个。最先推出的两款产品三周内销量超过20万个，12月23日推出炸物乌冬面（2200韩元），明年1月6日将推出鳀鱼刀削面（2100韩元）。", "source": "亚洲经济" },
+      "en": { "title": "CU's private-label ramen ‘Cheat Key’ passes 1 million units sold; two new items added", "summary": "CU's own ramen brand ‘Cheat Key’ topped 1 million cumulative units in December. The first two products passed 200,000 units in three weeks, and the brand launched a tempura udon (2,200 won) on Dec. 23 and will add an anchovy kalguksu (2,100 won) on Jan. 6.", "source": "Asia Economy" }
+    },
+    {
+      "field": "소비",
+      "origin": "kr",
+      "title": "한파에 신세계 백화점 프리미엄 아우터 매출 25% 증가…롯데백화점 패션 20% 증가",
+      "summary": "크리스마스 이후 한파가 이어지며 신세계백화점의 프리미엄 아우터 매출이 전년 대비 25% 늘었다. 롯데백화점 패션 매출은 12월 25일부터 사흘간 전년 대비 20%, 스포츠·아웃도어는 15% 증가했다. 12월 초에는 포근한 날씨로 판매가 부진했다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026122822573532492",
+      "zh": { "title": "寒潮来袭，新世界百货高端外套销售额增长25%，乐天百货时尚销售额增长20%", "summary": "圣诞节后寒潮持续，新世界百货高端外套销售额同比增长25%。乐天百货从12月25日起三天时尚销售额同比增长20%，运动户外增长15%。12月上旬天气温暖，销售一度低迷。", "source": "亚洲经济" },
+      "en": { "title": "Cold snap lifts Shinsegae premium outerwear sales 25%, Lotte fashion sales 20%", "summary": "As the cold continued after Christmas, Shinsegae Department Store's premium outerwear sales rose 25% year on year. Lotte Department Store's fashion sales rose 20% over the three days from Dec. 25, with sports and outdoor up 15%. Mild weather had weighed on sales in early December.", "source": "Asia Economy" }
+    }
+  ]
+}
