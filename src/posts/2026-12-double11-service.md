@@ -1,4 +1,6 @@
 ---
+premium: https://contents.premium.naver.com/chinasignal/chinasignalkr/contents/261231164629062fl
+premiumTitle: 2026 광군제 결산: 성장률 4.8%, 물건 대신 무엇이 팔렸나
 title: 광군제 성장률 4.8%, 물건 대신 서비스가 팔렸다
 slug: double11-service
 thumbText: 광군제 성장률 4.8%
