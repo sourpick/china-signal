@@ -7,7 +7,7 @@
     "deltaUnit": "%p",
     "decimals": 1,
     "source": "国家统计局",
-    "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965839.html",
+    "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966080.html",
     "points": [
       {
         "period": "2026-07",
@@ -24,6 +24,10 @@
       {
         "period": "2026-10",
         "value": 0.4
+      },
+      {
+        "period": "2026-11",
+        "value": 0.5
       }
     ]
   },
@@ -34,8 +38,8 @@
     "unit": "%",
     "deltaUnit": "%p",
     "decimals": 1,
-    "source": "국가데이터처(뉴스1 2026.12.02)",
-    "url": "https://www.fnnews.com/news/202612020832014763",
+    "source": "국가데이터처(뉴시스 2026.12.31)",
+    "url": "https://www.newsis.com/view/NISX20261231_0003930422",
     "points": [
       {
         "period": "2026-08",
@@ -52,6 +56,10 @@
       {
         "period": "2026-11",
         "value": 2.7
+      },
+      {
+        "period": "2026-12",
+        "value": 2.9
       }
     ]
   },
@@ -62,8 +70,8 @@
     "unit": "만 명",
     "deltaUnit": "만 명",
     "decimals": 0,
-    "source": "한국관광공사(연합뉴스 2026.11.26)",
-    "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1445325",
+    "source": "한국관광공사(뉴시스 2026.12.24)",
+    "url": "https://www.newsis.com/view/NISX20261224_0003923380",
     "points": [
       {
         "period": "2026-07",
@@ -80,6 +88,10 @@
       {
         "period": "2026-10",
         "value": 216
+      },
+      {
+        "period": "2026-11",
+        "value": 188
       }
     ]
   }
