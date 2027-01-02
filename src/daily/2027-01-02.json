@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-02",
+  "items": [
+    {
+      "field": "브랜드",
+      "origin": "cn",
+      "title": "중국 의류 브랜드 메이터스방웨이, 주가 1위안 밑에서 상장폐지 위기…2027년 사업 축소 계획",
+      "summary": "메이터스방웨이 주가가 12월 31일 장중 0.37위안까지 내렸고, 1위안 미만 종가가 9거래일째 이어졌습니다. 20거래일 연속이면 강제 상장폐지 대상입니다. 2026년 1~3분기 매출은 2.87억 위안으로 전년 동기 대비 12.77% 줄었고, 상반기에 227개 매장을 닫았습니다.",
+      "source": "지몐뉴스",
+      "url": "https://www.jiemian.com/article/15509534.html",
+      "zh": { "title": "美特斯邦威股价低于1元逼近退市，2027年计划主动收束", "summary": "12月31日美特斯邦威盘中跌至0.37元，收盘价已连续9个交易日低于1元，连续20个交易日将触发强制退市。2026年前三季度营收2.87亿元，同比下降12.77%，上半年关闭227家门店。", "source": "界面新闻" },
+      "en": { "title": "Metersbonwe nears delisting with shares below 1 yuan; plans to scale back in 2027", "summary": "Metersbonwe shares fell to 0.37 yuan intraday on December 31, with closes below 1 yuan for nine straight trading days; 20 in a row triggers forced delisting. Revenue for the first three quarters of 2026 was 287 million yuan, down 12.77% year on year, and it closed 227 stores in the first half.", "source": "Jiemian News" }
+    },
+    {
+      "field": "소비",
+      "origin": "cn",
+      "title": "중국 신년 전야 외식 수요 몰려…하이디라오 새벽 2시 예약, 밤 10시보다 30% 가까이 많아",
+      "summary": "12월 31일 상하이 일부 식당은 오후 5시 전부터 대기가 길었습니다. 하이디라오의 1월 1일 새벽 2시 무렵 예약은 12월 31일 밤 10시 무렵보다 30% 가까이 많았습니다. 메이퇀의 블랙펄 식당 예약은 신정 3일 연휴 동안 전년 대비 11.01% 늘었습니다.",
+      "source": "지몐뉴스",
+      "url": "https://www.jiemian.com/article/15511428.html",
+      "zh": { "title": "跨年夜热门餐厅一座难求，从傍晚旺到凌晨", "summary": "12月31日上海部分餐厅下午5点前就已排起长队。海底捞1月1日凌晨2点左右的预订量比12月31日晚10点左右高出近30%。美团黑珍珠餐厅在元旦3天假期的预订量同比增长11.01%。", "source": "界面新闻" },
+      "en": { "title": "New Year's Eve dining rush in China: Haidilao 2 a.m. bookings nearly 30% above 10 p.m.", "summary": "On December 31, some Shanghai restaurants already had long waits before 5 p.m. Haidilao bookings around 2 a.m. on January 1 were nearly 30% higher than those around 10 p.m. on December 31. Meituan's Black Pearl restaurant bookings rose 11.01% year on year over the three-day New Year holiday.", "source": "Jiemian News" }
+    },
+    {
+      "field": "브랜드",
+      "origin": "kr",
+      "title": "롯데웰푸드, 과자 평균 8.9%·식품 9.0% 가격 인상…꼬깔콘 1,700원에서 1,800원으로",
+      "summary": "롯데웰푸드가 원재료비와 포장·가공비 상승을 이유로 제품 가격을 올린다고 밝혔습니다. 제과류는 2027년 1월 18일부터, 식품류는 3월 1일부터 적용됩니다. 자일리톨(100g 용기)은 6,000원에서 6,300원으로 오릅니다.",
+      "source": "아시아경제",
+      "url": "https://view.asiae.co.kr/article/distribution/2026123110202871587",
+      "zh": { "title": "乐天Wellfood零食平均涨价8.9%、食品涨9.0%，Kkokkalcorn由1700韩元涨至1800韩元", "summary": "乐天Wellfood以原材料及包装、加工成本上升为由宣布涨价。糖果零食自2027年1月18日、食品自3月1日起实施。木糖醇（100克盒装）由6000韩元涨至6300韩元。", "source": "亚洲经济" },
+      "en": { "title": "Lotte Wellfood raises snack prices 8.9% and food prices 9.0% on average; Kkokkalcorn goes from 1,700 to 1,800 won", "summary": "Lotte Wellfood said it will raise prices, citing higher raw material, packaging and processing costs. Confectionery increases take effect January 18, 2027, and food increases March 1. Xylitol (100g container) rises from 6,000 won to 6,300 won.", "source": "Asia Economy" }
+    }
+  ]
+}
